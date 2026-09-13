@@ -1,0 +1,148 @@
+.service-detail { --detail-muted: #6c7091; }
+.service-detail p, .service-scope-body li { color: var(--detail-muted); }
+.service-detail-hero { display: grid; grid-template-columns: .85fr 1.15fr; gap: 40px; align-items: center; padding-top: 30px; padding-bottom: 30px; }
+.service-detail-copy { min-width: 0; }
+.service-breadcrumb ol { display: flex; flex-wrap: wrap; gap: 7px; list-style: none; padding: 0; margin: 0 0 26px; color: #656b91; font-size: 10px; text-transform: uppercase; line-height: 1.7; }
+.service-breadcrumb li + li::before { content: '/'; margin-right: 7px; color: #a2a5bc; }
+.service-breadcrumb a:hover { text-decoration: underline; }
+.service-detail h1 { font-size: 56px; line-height: 1.04; max-width: 540px; overflow-wrap: break-word; }
+.service-detail h1.is-long-title { font-size: 48px; }
+.service-title-line { display: block; }
+.service-detail-subtitle { margin-top: 17px; font-size: 23px; line-height: 1.3; }
+.service-detail-description { margin-top: 15px; max-width: 510px; font-size: 18px; line-height: 1.45; }
+.service-detail-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 16px 24px; margin-top: 29px; }
+.service-detail-actions .btn { padding: 14px 18px; gap: 15px; }
+.service-scope-link { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-size: 11px; font-weight: 500; text-transform: uppercase; }
+.service-scope-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+.service-detail-image { overflow: hidden; min-width: 0; aspect-ratio: 16/9; background: #eef0f5; }
+.service-detail-image img { display: block; width: 100%; height: 100%; object-fit: cover; filter: saturate(.75); }
+.service-detail-hero-image { border-radius: 7px; }
+.service-detail-scope { border-top: 1px solid var(--line); padding: 28px 0 30px; scroll-margin-top: 24px; }
+.service-detail-scope h2 { font-size: 37px; margin-bottom: 20px; }
+.service-scope-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.service-scope-card { min-width: 0; border: 1px solid var(--line); border-radius: 5px; overflow: hidden; background: white; }
+.service-scope-body { padding: 16px 19px 21px; }
+.service-detail-index { display: block; font-size: 11px; color: #656b91; margin-bottom: 6px; }
+.service-scope-body h3 { font-size: 22px; line-height: 1.25; font-weight: 600; }
+.service-scope-body ul { padding-left: 18px; margin: 11px 0 0; font-size: 15px; line-height: 1.55; }
+.service-scope-body li::marker { color: var(--ink); }
+.service-approach { position: relative; overflow: hidden; padding: 34px 0 38px; background: var(--ink); color: white; }
+.service-approach::after { content: ''; position: absolute; right: 2%; top: -150px; width: 330px; height: 330px; background: url('/assets/turbine-blueprint.svg') center/contain no-repeat; opacity: .3; pointer-events: none; }
+.service-approach .container { position: relative; z-index: 1; }
+.service-approach .eyebrow { color: #e3e4ef; margin-bottom: 13px; }
+.service-approach h2 { font-size: 38px; margin-bottom: 31px; }
+.service-approach-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 0; margin: 0; list-style: none; }
+.service-approach-steps li { display: flex; gap: 22px; min-width: 0; padding: 5px 35px 5px 0; }
+.service-approach-steps li + li { padding-left: 35px; border-left: 1px solid #ffffff50; }
+.service-approach-icon { display: grid; place-items: center; width: 60px; height: 60px; flex-shrink: 0; border: 1px solid #eeeef7; border-radius: 50%; }
+.service-approach-steps h3 { font-size: 20px; margin: 4px 0 12px; }
+.service-approach-steps p { color: #d6d7e6; font-size: 15px; line-height: 1.5; max-width: 260px; }
+.service-feature { display: grid; grid-template-columns: 1.18fr 1fr; gap: 42px; align-items: center; padding-top: 30px; padding-bottom: 30px; }
+.service-feature .service-detail-image { border-radius: 6px; }
+.service-feature-rule { display: block; width: 35px; height: 2px; background: #62648f; margin-bottom: 23px; }
+.service-feature h2 { font-size: 43px; max-width: 550px; }
+.service-feature p { font-size: 20px; line-height: 1.45; margin-top: 20px; max-width: 550px; }
+.service-related { background: #f1f3fa; padding: 23px 0; }
+.service-related h2.eyebrow { font-size: 10px; color: #656b91; margin-bottom: 12px; }
+.service-related-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; }
+.service-related-link { display: flex; align-items: center; gap: 18px; padding: 8px; border: 1px solid var(--line); border-radius: 4px; background: white; min-width: 0; transition: border-color .2s; }
+.service-related-link:hover { border-color: #8a8ca8; color: var(--ink); }
+.service-related-link .service-detail-image { width: 42%; flex-shrink: 0; aspect-ratio: 1.8; border-radius: 2px; }
+.service-related-link > span { font-size: 14px; line-height: 1.4; font-weight: 500; min-width: 0; }
+.service-related-link > svg { margin-left: auto; margin-right: 9px; }
+.service-detail-cta { background: #f8f9fd url('/assets/turbines-outline.svg') right bottom/auto 115% no-repeat; }
+.service-detail-cta .container { display: flex; align-items: center; justify-content: space-between; gap: 28px; padding-top: 32px; padding-bottom: 35px; min-height: 155px; }
+.service-detail-cta .eyebrow { font-size: 10px; margin-bottom: 13px; color: #656b91; }
+.service-detail-cta h2 { font-size: 38px; }
+.service-missing { min-height: 60vh; padding-top: 70px; padding-bottom: 70px; }
+.service-missing .btn { margin-top: 30px; }
+.services-menu-head, .corporate-menu-head { display: flex; gap: 6px; align-items: center; }
+.site-header .services-menu-head > a, .site-header .corporate-menu-head > a { font-size: 16px; font-weight: 500; text-transform: uppercase; }
+.site-header .services-menu-toggle, .site-header .corporate-menu-toggle { display: grid; place-items: center; background: transparent; border: 0; width: 30px; min-height: 44px; padding: 0; }
+.services-submenu { width: 365px; max-height: min(560px, calc(100dvh - 170px)); overflow-y: auto; }
+.site-header .services-submenu a { white-space: normal; line-height: 1.35; }
+.services-menu-head > a[aria-current="page"], .corporate-menu-head > a[aria-current="page"] { position: relative; }
+.services-menu-head > a[aria-current="page"]::after, .corporate-menu-head > a[aria-current="page"]::after { content: ''; position: absolute; bottom: -13px; left: 0; right: 0; height: 2px; background: var(--ink); }
+
+@media (max-width: 1150px) {
+  .service-detail-hero { gap: 28px; }
+  .service-detail h1 { font-size: 48px; }
+  .service-detail h1.is-long-title { font-size: 41px; }
+  .service-detail-subtitle { font-size: 21px; }
+  .service-detail-description { font-size: 17px; }
+  .service-detail-actions { gap: 10px 18px; }
+  .service-scope-body { padding: 14px; }
+  .service-scope-body h3 { font-size: 20px; }
+  .service-scope-body ul { font-size: 14px; }
+  .service-approach-steps li { gap: 16px; padding-right: 20px; }
+  .service-approach-steps li + li { padding-left: 20px; }
+  .service-approach-icon { width: 52px; height: 52px; }
+  .service-feature { gap: 32px; }
+  .service-feature h2 { font-size: 36px; }
+  .service-feature p { font-size: 18px; }
+  .service-related-link { gap: 10px; }
+  .service-related-link > span { font-size: 12px; }
+  .service-related-link > svg { margin-right: 3px; }
+}
+
+@media (max-width: 1100px) {
+  .services-submenu { width: auto; max-width: 100%; }
+  .services-menu-head > a[aria-current="page"]::after, .corporate-menu-head > a[aria-current="page"]::after { display: none; }
+  .site-header .services-menu-head > a, .site-header .corporate-menu-head > a { padding: 8px 0; }
+}
+
+@media (max-width: 850px) {
+  .service-detail-hero { grid-template-columns: 1fr; gap: 25px; }
+  .service-detail h1, .service-detail h1.is-long-title { font-size: 47px; max-width: 660px; }
+  .service-detail-description { max-width: 620px; }
+  .service-detail-hero-image { max-height: 410px; }
+  .service-detail-scope h2, .service-approach h2 { font-size: 32px; }
+  .service-scope-grid { gap: 13px; }
+  .service-scope-body h3 { font-size: 18px; }
+  .service-approach-steps li { display: block; }
+  .service-approach-steps h3 { margin-top: 14px; }
+  .service-feature { gap: 25px; }
+  .service-feature h2 { font-size: 30px; }
+  .service-feature p { font-size: 16px; }
+  .service-feature-rule { margin-bottom: 17px; }
+  .service-related-grid { grid-template-columns: 1fr; }
+  .service-related-link .service-detail-image { width: 125px; }
+  .service-related-link > span { font-size: 16px; }
+  .service-detail-cta .container { flex-wrap: wrap; }
+  .service-detail-cta h2 { font-size: 33px; }
+}
+
+@media (max-width: 700px) {
+  .service-scope-grid { grid-template-columns: 1fr; gap: 20px; }
+  .service-scope-body { padding: 17px 19px 20px; }
+  .service-scope-body h3 { font-size: 23px; }
+  .service-scope-body ul { font-size: 16px; }
+  .service-approach-steps { grid-template-columns: 1fr; gap: 22px; }
+  .service-approach-steps li { display: flex; padding: 0; gap: 22px; }
+  .service-approach-steps li + li { border: 0; border-top: 1px solid #ffffff30; padding: 22px 0 0; }
+  .service-approach-steps h3 { margin-top: 3px; }
+  .service-approach-steps p { max-width: none; font-size: 16px; }
+  .service-feature { grid-template-columns: 1fr; }
+  .service-feature h2 { font-size: 35px; }
+  .service-feature p { font-size: 18px; }
+}
+
+@media (max-width: 580px) {
+  .service-detail-hero { padding-top: 24px; }
+  .service-breadcrumb ol { margin-bottom: 20px; font-size: 9px; }
+  .service-detail h1, .service-detail h1.is-long-title { font-size: 41px; }
+  .service-detail-subtitle { font-size: 22px; }
+  .service-detail-description { font-size: 17px; }
+  .service-detail-actions { margin-top: 21px; }
+  .service-detail-scope h2, .service-approach h2 { font-size: 30px; }
+  .service-detail-cta h2 { font-size: 31px; }
+  .service-related-link .service-detail-image { width: 100px; }
+  .service-related-link > span { font-size: 14px; }
+}
+
+@media (max-width: 360px) {
+  .service-detail h1, .service-detail h1.is-long-title { font-size: 35px; }
+  .service-detail-subtitle { font-size: 20px; }
+  .service-feature h2 { font-size: 30px; }
+  .service-related-link .service-detail-image { width: 80px; }
+}

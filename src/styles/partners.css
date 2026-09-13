@@ -1,0 +1,109 @@
+/* Partners page — loaded last so it wins over the older .original-partner rules. */
+
+/* Hero photo now runs through the shared <Photo> frame, so it inherits the house grade. */
+.hero-partners h1{max-width:520px}
+
+/* 01 — approach */
+.partner-intro{display:block;padding-top:8px;padding-bottom:30px}
+.partner-intro-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,700px);gap:30px;align-items:center;border-top:1px solid var(--line);padding-top:24px}
+.partner-intro-copy{min-width:0}
+.partner-intro .group-head{border:0;padding-top:0;margin-bottom:16px}
+.partner-intro-copy>p{font-size:17px;max-width:540px}
+.partner-blueprint-art{display:block;width:100%;height:auto;max-height:190px}
+
+/* 02 — partner cards */
+.partner-section{padding-bottom:34px}
+.original-partners{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.original-partner{display:flex;flex-direction:column;align-items:stretch;gap:0;min-height:0;padding:22px 24px 20px;background:#fff;border:1px solid var(--line);border-radius:5px;text-align:left;transition:border-color .2s,box-shadow .2s}
+.original-partner:hover{border-color:#8a8ca8;box-shadow:0 4px 15px #25244f0d;color:inherit}
+.original-partner>.eyebrow{color:#797b9d;font-size:9px}
+.partner-lifecycle .lifecycle-steps>div{--step-delay:0s}
+.partner-lifecycle .lifecycle-steps>div:nth-child(2){--step-delay:2s}
+.partner-lifecycle .lifecycle-steps>div:nth-child(3){--step-delay:4s}
+.partner-lifecycle .lifecycle-steps>div:nth-child(4){--step-delay:6s}
+
+@media screen and (prefers-reduced-motion:no-preference){
+  .original-partner[data-reveal]{transition:opacity .55s ease-out var(--reveal-delay,0ms),transform .55s ease-out var(--reveal-delay,0ms),border-color .2s,box-shadow .2s}
+  .original-partner[data-reveal="pending"]{opacity:0;transform:translateY(-24px);transition:none}
+  .original-partner[data-reveal]:focus{opacity:1;transform:none;transition:none}
+  .partner-lifecycle .lifecycle-steps>div[data-reveal]{transition:opacity .5s ease-out var(--reveal-delay,0ms),transform .5s ease-out var(--reveal-delay,0ms)}
+  .partner-lifecycle .lifecycle-steps>div[data-reveal="pending"]{opacity:0;transform:translateY(20px) scale(.96);transition:none}
+  .partner-lifecycle .lifecycle-steps:has(>div:last-child[data-reveal="visible"])>div>span{animation:lifecycle-node-pulse 8s ease-in-out calc(1s + var(--step-delay)) infinite both}
+  .partner-lifecycle .lifecycle-steps:has(>div:last-child[data-reveal="visible"])>div>span>svg{animation:lifecycle-icon-lift 8s ease-in-out calc(1s + var(--step-delay)) infinite both}
+  .partner-lifecycle .lifecycle-steps:has(>div:last-child[data-reveal="visible"])>div:not(:last-child)::after{content:'';position:absolute;top:28px;left:calc(50% + 30px);width:calc(100% - 60px);height:2px;background:white;transform-origin:left center;pointer-events:none;animation:lifecycle-link-sweep 8s ease-in-out calc(1s + var(--step-delay)) infinite both}
+}
+@keyframes lifecycle-node-pulse{
+  0%,25%,100%{background:var(--ink);border-color:#ceceda;box-shadow:0 0 0 0 #ffffff00}
+  7%,17%{background:#48476d;border-color:white;box-shadow:0 0 0 5px #ffffff14}
+}
+@keyframes lifecycle-icon-lift{
+  0%,25%,100%{transform:translateY(0) scale(1)}
+  7%,17%{transform:translateY(-4px) scale(1.12)}
+}
+@keyframes lifecycle-link-sweep{
+  0%,8%{transform:scaleX(0);opacity:0}
+  12%{opacity:1}
+  22%{transform:scaleX(1);opacity:1}
+  25%,100%{transform:scaleX(1);opacity:0}
+}
+
+/* One frame, one optical size, one treatment for three very different logo files. */
+.original-partner .partner-logo{display:flex;align-items:center;justify-content:flex-start;height:64px;margin:18px 0 0;gap:0}
+.original-partner .partner-logo img{width:auto;max-width:100%;height:100%;max-height:56px;object-fit:contain;object-position:left center;filter:grayscale(1) contrast(.92) opacity(.78);transition:filter .25s}
+.original-partner:hover .partner-logo img,.original-partner:focus-visible .partner-logo img{filter:none}
+.original-partner .partner-logo.is-light-source img{filter:brightness(0) opacity(.72)}
+.original-partner:hover .partner-logo.is-light-source img,.original-partner:focus-visible .partner-logo.is-light-source img{filter:brightness(0) saturate(100%) invert(15%) sepia(18%) saturate(1700%) hue-rotate(205deg)}
+
+.partner-body{display:block;margin-top:18px;flex:1}
+.partner-name{display:block;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;margin-bottom:9px}
+.partner-summary{display:block;font-size:13px;line-height:1.5;color:var(--muted)}
+.partner-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:20px;padding-top:15px;border-top:1px solid var(--line)}
+.partner-region{font-size:9px;text-transform:uppercase;letter-spacing:.04em;color:#8e90b0}
+.partner-visit{display:flex;align-items:center;gap:9px;font-size:9px;text-transform:uppercase;letter-spacing:.04em;color:var(--ink);white-space:nowrap}
+.partner-visit svg{transition:transform .2s}
+.original-partner:hover .partner-visit svg{transform:translate(2px,-2px)}
+
+/* 03 — why partnership matters */
+.why{padding-top:8px}
+.why .benefits>div{position:relative;min-width:0;border-radius:6px;background:#fff;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+@media(hover:hover) and (pointer:fine){
+  .why .benefits>div:hover{z-index:1;transform:translateY(-6px) scale(1.015);border-color:transparent;box-shadow:0 12px 28px #26254f1f}
+}
+@media(prefers-reduced-motion:reduce){
+  .why .benefits>div:hover{transform:none}
+}
+.hero-partners~.cta h2{max-width:480px}
+
+@media(min-width:1400px){.partner-blueprint-art{max-height:210px}}
+
+@media(max-width:1150px){
+  .partner-intro-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .partner-intro-copy>p{font-size:15px}
+  .original-partners{gap:16px}
+  .original-partner{padding:20px}
+  .original-partner .partner-logo{height:54px}
+  .original-partner .partner-logo img{max-height:48px}
+  .partner-summary{font-size:12px}
+}
+
+@media(max-width:850px){
+  .partner-intro-grid{gap:25px}
+  .partner-blueprint-art{max-height:190px}
+  .original-partners{grid-template-columns:1fr 1fr}
+  .original-partners>.original-partner:last-child{grid-column:1/-1}
+}
+
+@media(max-width:580px){
+  .partner-lifecycle .lifecycle-steps>div:nth-child(even)::after{display:none}
+  .partner-intro{padding-bottom:22px}
+  .partner-intro-grid{grid-template-columns:minmax(0,1fr);gap:24px}
+  .partner-intro-copy>p{font-size:15px}
+  .partner-blueprint-art{max-height:165px}
+  .original-partners{grid-template-columns:1fr;gap:14px}
+  .original-partners>.original-partner:last-child{grid-column:auto}
+  .original-partner .partner-logo{height:60px}
+  .original-partner .partner-logo img{max-height:52px}
+  .partner-summary{font-size:14px}
+  .partner-name{font-size:13px}
+}
+

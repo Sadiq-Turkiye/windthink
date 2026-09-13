@@ -1,0 +1,99 @@
+# Service Image Prompt Set
+
+Tool: built-in `image_gen.imagegen`. Intent: new illustrative photographs based on the supplied service-page layouts. Each prompt produced a separate image, not a collage. Final project assets are `public/assets/services/<name>-640.webp` and `<name>-1280.webp`.
+
+## services-overview
+
+Use case: photorealistic-natural. Asset type: renewable energy engineering services overview hero, single landscape 16:9 photograph, not a website mockup. Broad clear view of a hybrid renewable energy landscape: orderly dark blue solar panel rows fill the lower foreground, several white three-bladed wind turbines stand on a rocky green ridge in the middle distance, a lake and layered mountains beyond. A large complete turbine towards the left and smaller turbines recede across the ridge. Panoramic editorial composition showing both technologies equally clearly, no excessive empty sky, daylight with soft clouds, natural restrained blues, cool gray rocks and sparse green shrubs. Sharp realistic infrastructure detail and believable scale. No people, text, logos, company branding, watermark, overlays or UI. Illustrative energy scene, not a named real project.
+
+## project-team
+
+Use case: photorealistic-natural. Asset type: project and contract management service card photograph, single 16:9 landscape bitmap. Two engineering professionals seen from behind and in three-quarter profile, white hard hats and lime-yellow high visibility vests over navy workwear, standing together in a safe area of a wind energy construction site. They review one large paper engineering drawing held between them. Clear broad context: white three-bladed wind turbines, a distant crane, excavated foundations, low rocky green hills under a light blue sky. Wide editorial photograph, workers and complete upper bodies comfortably inside the frame, no tight crop, authentic collaborative engineering moment, neutral daylight and natural restrained colors. No readable text, company branding, logos, watermark, overlays or UI. Illustrative scene, not identifiable actual WINDTHINK employees or a named real project.
+
+## electrical-substation
+
+Use case: photorealistic-natural. Asset type: electrical engineering service website photograph, single 16:9 landscape bitmap, not a website mockup. A broad, clear view of a modern outdoor high-voltage electrical substation: large gray power transformers, tall ceramic insulators, coherent overhead busbars and galvanized steel gantries, tidy gravel ground, low mountain ridges in background. Wide-angle editorial photograph from outside the equipment area at eye level, complete structures visible within the frame, substantial equipment detail and minimal empty sky. Bright natural daylight, light clouds, restrained blue sky and cool gray steel, realistic clean industrial materials. No people, readable text, branding, watermark, overlays, or UI. Illustrative infrastructure scene, not a named real project.
+
+## collection-grid
+
+Use case: photorealistic-natural. Asset type: collection grid engineering website photograph, one 16:9 landscape bitmap. An open electrical cable trench at a wind farm under construction. Several orderly black medium-voltage power cables rest in parallel groups on prepared fine sand bedding at the bottom of the trench, running into the middle distance. Clear cut trench walls and a safe uncluttered work area; white wind turbines on low hills in the background, sparse green shrubs, natural daylight with a pale blue sky. Medium-wide low viewpoint along the trench, realistic cable dimensions, no workers or unsafe activity. Accurate plausible civil and electrical infrastructure detail, documentary clarity, neutral stone grays and subdued blue-green colors. No labels, logos, text, diagrams, UI or watermarks. Illustrative engineering scene, not a named actual project.
+
+## overhead-lines
+
+Use case: photorealistic-natural. Asset type: overhead transmission line engineering website photograph, single 16:9 landscape bitmap. A clear wide-angle view of a high-voltage overhead power line crossing open rocky hills, three galvanized lattice pylons receding into the landscape. Main tower is fully inside the frame with top and foot visible, precise steel truss geometry, realistic insulator strings, continuous sagging conductors between towers. Mountain ridges behind, gravel and sparse low green vegetation, pale blue sky with small clouds. Editorial documentary photograph in bright natural daylight, cool neutral steel and stone colors, whole infrastructure route legible rather than tightly cropped. No people, labels, logos, diagrams, UI, text or watermark. Illustrative electrical engineering scene, not a named actual project.
+
+## electrical-drawings
+
+Use case: photorealistic-natural. Asset type: electrical engineering execution-support website photograph, single 16:9 landscape bitmap. Detailed electrical engineering plans spread across a portable flat work surface in the safe non-energized visitor area overlooking a modern outdoor substation. A simple black technical pen rests diagonally on the drawings. Gray power transformers, ceramic insulators and galvanized gantries clearly recognizable in the background. Medium-wide editorial view, paper drawings occupy lower half, equipment upper half, realistic schematic linework without legible writing. Natural bright daylight, neutral paper white, cool blue-gray infrastructure, clean composition, moderate depth of field keeping the project context recognizable. No people, readable words, brand marks, logos, overlays, UI or watermarks. Illustrative engineering photograph, not a named actual project.
+
+## site-engineer
+
+Use case: photorealistic-natural. Asset type: wide editorial photograph for an energy engineering services website, NOT a website mockup. Generate a single 16:9 landscape photo. Subject: an engineer seen from behind wearing a white hard hat and muted lime high-visibility vest over navy workwear, holding a clipboard with engineering drawings, inspecting a modern electrical substation under construction. Broad view of steel electrical gantries, transformers and a few cranes, low hills behind, engineer in left third occupying less than 35 percent of the image. All actual equipment clearly visible. Natural daylight, realistic clean European infrastructure site, restrained neutral steel and blue-grey tones with subtle natural green. Documentary photography with detailed textures, moderate depth of field, not heavily blurred. No text, no company branding, no logos, no overlays, no watermarks, no borders. Illustrative scene, not a named real project.
+
+## design-review
+
+Use case: photorealistic-natural. Asset type: wide website editorial photograph, 16:9 landscape, not a mockup. Close-to-medium view of an engineering consultant's hands in navy sleeves checking detailed printed engineering drawings on a bright office desk with a black pen. Rolled blueprints, a clean unbranded white construction helmet on the right, laptop at back, modern office window and subtle distant construction site. Show the complete work surface and professional engineering context, not a tight crop of hands. Natural soft daylight, restrained cool neutral steel and blue-grey palette, high clarity and realistic paper detail. Subtle depth of field. No readable text, logos, branding, watermark, overlay, borders, or fake UI. One single photograph.
+
+## technical-finance
+
+Use case: photorealistic-natural. Single landscape 16:9 editorial photograph for a renewable energy financing consultancy website. An organised white desk with rolled engineering plans, a printed colour photograph of an electrical substation and wind turbines, a few technical report binders, a simple calculator and black pen. Photograph shot from a 40-degree overhead angle, balanced full desk context. No people. Bright soft daylight, steel blue-grey and white palette, naturally coloured photograph inset on the desk, realistic precise paper and matte materials, clear rather than blurred. No readable words, no brand marks, no watermarks, no graphics or overlay. This is one realistic photo, not a collage or website mockup.
+
+## urban-environment
+
+Use case: photorealistic-natural. One 16:9 landscape architectural photograph for a building physics engineering service. A clear wide pedestrian-level view of a contemporary business district with several glass mid-rise and tall towers, a landscaped public plaza and small distant pedestrians. Realistic blue-grey glazing, light concrete, trees and subtle natural green, blue sky with thin cloud. Entire scene clearly framed, no dramatic perspective distortion. Daylight, neutral restrained cool grading, high detail and broad depth of field. No wind graphic overlays, no charts, no titles, no text, no logos, no watermarks. Not a website mockup. Subject is the relationship between buildings and the outdoor pedestrian environment.
+
+## hydro-machinery
+
+Use case: photorealistic-natural. One wide 16:9 landscape industrial editorial photograph. Interior of a clean hydroelectric power station turbine-generator hall, two large blue steel turbine-generator housings with access platforms, silver piping and yellow safety rails, overhead crane and tall windows. Show whole machinery with broad perspective and realistic operational engineering details. Natural daylight mixed with neutral industrial lighting, grey concrete and blue steel, strong detail and clear equipment. No people necessary, no branding, no text, no watermarks, no infographic or UI. Illustrative hydropower engineering image for a corporate website.
+
+## ground-investigation
+
+Use case: photorealistic-natural. Single 16:9 wide landscape engineering photograph for civil and geotechnical services. Foreground: organised open core sample trays containing rows of cylindrical grey rock drill cores. Mid-ground: a geotechnical drilling rig and a realistic construction foundation site with earthworks. Background: low rocky hills and open pale blue sky. Broad composition showing both rock samples and site investigation context, not extreme close-up. Natural bright daylight, cool grey and subdued earthy natural palette, high photographic detail, engineering documentary realism. No labels, no readable text, no logos, no watermark, no graphic overlays. Illustrative not a named project.
+
+## building-model
+
+Use case: photorealistic-natural. One 16:9 wide editorial architectural engineering photograph. A detailed white physical architectural scale model of a modern district, with towers, lower buildings, tiny trees and streets, sits on a desk covered with technical drawings, next to an unbranded black pen and rolled plans. Modern bright engineering office with soft daylight. Medium-wide angle across the complete model, not extreme close-up, buildings fully visible with convincing proportions. Cool neutral white and steel-grey palette, crisp details, realistic paper/card model texture. No readable text, no company logo, no watermarks, no graphic overlays, no mockup UI.
+
+## project-planning
+
+Use case: photorealistic-natural. One clear 16:9 landscape editorial photograph of construction project planning at a renewable energy infrastructure site. In the foreground a wide work table holds detailed blueprints, a clipboard with blank-looking contract sheets, a black pen, rolled drawings and a clean white hard hat on the right. Behind the table a realistic electrical substation under construction, concrete foundations, gantries and cranes are clearly identifiable, with low hills on the horizon. No people. Bright late-afternoon natural light but neutral cool blue-grey grading, not golden orange. Real photographic detail, broad framing, not heavily blurred. No readable words, no logos, no company branding, no watermarks, no drawn overlays, no website UI. Illustrative, not an actual named project.
+
+## indoor-environment
+
+Use case: photorealistic-natural. A single landscape 16:9 architectural photograph of a bright contemporary office atrium, high glazed ceiling and glass curtain walls, multiple balconies, open public circulation space, restrained white concrete and silver structure with indoor trees. Clear wide-angle view with straight verticals and realistic scale, a few small people in the distance. Subject: indoor environment, thermal comfort, ventilation and daylight in a large building. Soft natural daylight, neutral cool-white and blue-grey colour palette with natural green plants. No text, no labels, no graphics, no company branding or watermarks. Not a website mockup.
+
+## project-documents
+
+Use case: photorealistic-natural. One landscape 16:9 editorial photograph for technical due diligence services. On a bright white engineering desk, an orderly stack of thick navy technical-document binders and printed reports is the central subject, with a partially unrolled electrical blueprint in front, a black pen and a small calculator. Office background, soft window daylight, high clarity and realistic paper detail, cool neutral whites and steel-blue tones. Balanced wide view of the materials, no people, no legible words, no logos, no watermark, no UI. The image should communicate technical documents, contracts and detailed project review, not a generic business meeting.
+
+## spillway
+
+Use case: photorealistic-natural. Single 16:9 landscape editorial photograph of a concrete hydroelectric spillway with water flowing over it into a clear river, mountain slopes and natural trees around it. Medium-wide side view that clearly shows the spillway, downstream water flow and engineered concrete channel with safety railings. Realistic bright daylight, subdued natural greens and blue-grey water and concrete, high detail across scene. No people, no signage, no logos, no watermark, no overlaid text or graphics. Illustrative hydraulic-engineering infrastructure, not an identifiable named project.
+
+## foundations
+
+Use case: photorealistic-natural. One 16:9 wide landscape editorial photograph for civil engineering services. A broad construction site for renewable-energy infrastructure in rocky low hills. Clearly visible rectangular reinforced-concrete foundations and upright steel rebar cages in the foreground and centre, access road winding through the works, an excavator and drilling machinery at a distance. Blue sky with soft clouds, clean natural daylight, neutral grey concrete and muted blue-grey hills, documentary realism. Show the complete engineering context from a wide angle, no tight crop. No text, no branding, no watermarks, no overlays, no website UI. Illustrative scene, not an actual named WINDTHINK project.
+
+## wind-measurement
+
+Use case: photorealistic-natural. Asset type: wind engineering service website photograph, single landscape 16:9 bitmap, not a webpage. A galvanized lattice wind measurement mast with a small black cup anemometer and wind vane stands in the foreground on a rocky mountain ridge, a broad landscape of several correctly proportioned three-bladed wind turbines on distant ridgelines behind it. Clear visible instruments and believable engineering equipment. Wide-angle editorial photograph, daylight with scattered clouds, natural subdued blue sky, gray rocks and sparse green shrubs. Deep enough focus to inspect the mast and see the surrounding wind farm. Keep complete mast instruments within the frame, not cropped. No people, logos, labels, readable text, illustration, UI or watermark. This is illustrative renewable-energy imagery, not a named actual project.
+
+## wind-anemometer
+
+Use case: photorealistic-natural. Asset type: landscape 16:9 engineering service photograph, not a webpage. An accurate three-cup black anemometer on a short aluminum sensor mount attached to a galvanized wind measurement mast, clearly visible in the foreground. All three hemispherical cups connect to three thin horizontal arms equally spaced around one vertical spindle, realistic instrument construction. Mountain wind farm behind with distant white three-bladed turbines and rocky green ridges. Medium-wide editorial photography, enough context to inspect the instrument and recognize the wind project; instrument fully within frame. Natural daylight, restrained blue and gray tones, slight background depth of field, sharply detailed sensor. No people, words, branding, UI, diagram or watermark. Illustrative imagery, not a named actual project.
+
+## wind-layout
+
+Use case: photorealistic-natural. Asset type: wind farm layout engineering website photograph, single 16:9 landscape. A wide panoramic view across a rocky mountain ridge with six realistically spaced white three-bladed wind turbines, winding service roads and hardstands clearly visible, distant blue-gray mountain ridges and a lake on the horizon. No measurement equipment in foreground. Slightly elevated editorial camera angle, engineering site layout legible, land and turbines occupy most of frame with only upper quarter sky. Clear natural daylight with light clouds, subdued true-to-life blues, stone grays and sparse green shrubs. Turbine blades sharp, full turbines within frame. No people, text, branding, annotations, UI or watermark. Illustrative energy engineering photograph, not a named actual project.
+
+## solar-array
+
+Use case: photorealistic-natural. Asset type: solar engineering service website photograph, single 16:9 landscape image, not a website mockup. Broad utility-scale solar photovoltaic farm on level gravel ground, orderly long rows of dark blue crystalline panels on low galvanized steel supports, a straight service aisle running into the distance, rugged gray mountains along the horizon. View from a modestly elevated wide-angle camera, panel faces and layout clear, array occupies most of the image and sky only the upper quarter. Clean natural daylight, restrained realistic colors, pale blue sky, subtle green scrub at the site edges. Detailed modules, coherent repeating geometry, no people, labels, branding, text, UI or watermark. Illustrative project photograph, not a named real project.
+
+## solar-measurement
+
+Use case: photorealistic-natural. Asset type: solar resource assessment website photograph, single landscape 16:9 image. A compact professional solar monitoring weather station beside a photovoltaic farm: two white louvered temperature radiation shields on a galvanized pole, a small hemispherical glass-dome pyranometer on a horizontal level mounting arm clearly exposed to sky, neatly routed cables and a small white data-logger enclosure below. Dark blue solar panel rows, low rocky mountains and pale blue sky behind. Medium-wide editorial photograph with the full monitoring assembly visible and solar installation recognizable. Bright natural daylight, clean precise engineering materials, neutral gray and muted natural blue palette. No people, branding, writing, labels, diagrams, UI or watermark. Illustrative renewable energy measurement imagery.
+
+## solar-inverters
+
+Use case: photorealistic-natural. Asset type: solar plant engineering photograph for a website, single landscape 16:9 bitmap. A clear medium-wide view underneath a utility-scale photovoltaic array showing a large light-gray rectangular string inverter fixed to a galvanized steel support column. Several tidy black cable loops and weatherproof connectors exit the base, believable mounting brackets and conduit. More inverter units recede in the background beneath aligned solar panel backs and steel rails; gravel ground and glimpses of mountain countryside. Main enclosure and full lower cable connections clearly inside the frame. Natural daylight filtered beneath panels, neutral cool grays and muted blue, crisp editorial photography with authentic equipment detail. No people, readable labels, brand marks, text, UI or watermark. Illustrative energy infrastructure image, not a named project.

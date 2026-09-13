@@ -1,0 +1,15 @@
+node_modules
+dist
+.DS_Store
+*.local
+artifacts/
+test-results/
+server.log
+server-error.log
+.env
+.env.*
+!.env.example
+*.log
+playwright-report/
+.claude/
+.codex/
