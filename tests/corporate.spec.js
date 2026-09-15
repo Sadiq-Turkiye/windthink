@@ -39,8 +39,7 @@ for (const width of [1440, 1024, 768, 390, 320]) {
     await page.screenshot({ path: `artifacts/corporate-${width}.png`, fullPage: true })
     await page.locator('.corporate-link-card[href="/references"]').click()
     await expect(page.locator('.reference-stats')).toHaveCount(0)
-    if (width < 1100) await page.getByRole('button', { name: 'Toggle menu' }).click()
-    await page.getByRole('navigation').getByRole('link', { name: 'CORPORATE', exact: true }).click()
+    await page.goBack()
     await expect(page).toHaveURL(/corporate$/)
   })
 }
@@ -59,7 +58,7 @@ test('corporate destination cards, exploration and enquiry links work', async ({
   await page.locator('.corporate-company').getByRole('link', { name: 'Explore our services' }).click()
   await expect(page).toHaveURL(/\/services$/)
   await expect(page.locator('.service-card')).toHaveCount(11)
-  for (const selector of ['.corporate-hero', '.corporate-page .service-detail-cta']) {
+  for (const selector of ['.corporate-hero']) {
     await page.goto('/corporate')
     await page.locator(selector).getByRole('link', { name: 'Discuss your project' }).click()
     await expect(page).toHaveURL(/\/contact#contact$/)

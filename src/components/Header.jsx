@@ -1,11 +1,20 @@
 import { useEffect, useRef, useState } from 'react'
+import { Check, ChevronRight, ClipboardCheck, Ruler, Wind } from 'lucide-react'
 import { Caret, Logo } from './Icons.jsx'
-import { CORPORATE_LINKS } from '../data/site.js'
-import PageScanners from './PageScanners.jsx'
-import { SERVICE_PAGES, servicePath } from '../data/servicePages.js'
+import { SERVICE_CATEGORIES, SERVICE_CATALOGUE } from '../data/services.js'
 
-const MENUS = [
-  { id: 'corporate', label: 'CORPORATE', href: '/corporate', links: CORPORATE_LINKS.filter(link => ['/about', '/partners', '/references'].includes(link.href)), match: /^\/(corporate|about|partners|references)(?:\/|$)/ }
+const SERVICE_GROUP_ICONS = { 'renewable-energy': Wind, 'engineering-design': Ruler, 'project-advisory': ClipboardCheck }
+const SERVICE_MENU_GROUPS = SERVICE_CATEGORIES.filter(category => category.id !== 'expertise').map(category => ({
+  ...category,
+  Icon: SERVICE_GROUP_ICONS[category.id],
+  services: SERVICE_CATALOGUE.filter(service => service.category === category.id),
+}))
+
+const PAGE_LINKS = [
+  { label: 'About Us', href: '/about' },
+  { label: 'Partners', href: '/partners' },
+  { label: 'References', href: '/references' },
+  { label: 'Contact Us', href: '/contact' },
 ]
 
 export default function Header() {
@@ -14,7 +23,7 @@ export default function Header() {
   const [scrolled, setScrolled] = useState(false)
   const headerRef = useRef(null)
   const servicesToggleRef = useRef(null)
-  const corporateToggleRef = useRef(null)
+  const currentPath = window.location.pathname.replace(/\/$/, '') || '/'
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8)
@@ -44,7 +53,7 @@ export default function Header() {
   const toggle = (id) => setOpenMenu((cur) => (cur === id ? null : id))
 
   return (
-    <>{/^\/about\/?$/.test(window.location.pathname) && <PageScanners />}<header className={scrolled ? 'site-header is-scrolled' : 'site-header'} id="top" ref={headerRef}>
+    <header className={scrolled ? 'site-header is-scrolled' : 'site-header'} id="top" ref={headerRef}>
       <div className="container header-inner">
         <a href="/" className="logo" aria-label="WindThink home">
           <span aria-hidden="true"><Logo /></span>
@@ -52,32 +61,29 @@ export default function Header() {
 
         <nav className={mobileOpen ? 'nav is-open' : 'nav'} aria-label="Main">
           <ul className="nav-list">
-            <li><a href="/" aria-current={window.location.pathname === '/' ? 'page' : undefined} onClick={() => setMobileOpen(false)}>HOME</a></li>
-            <li className={openMenu === 'services' ? 'has-menu is-open' : 'has-menu'}>
+            <li><a href="/" aria-current={currentPath === '/' ? 'page' : undefined} onClick={() => setMobileOpen(false)}>Home</a></li>
+            <li className={openMenu === 'services' ? 'has-menu services-nav-item is-open' : 'has-menu services-nav-item'}>
               <div className="services-menu-head">
                 <a href="/services" aria-current={/^\/services(?:\/|$)/.test(window.location.pathname) ? 'page' : undefined} onClick={() => setMobileOpen(false)}>Services</a>
                 <button ref={servicesToggleRef} type="button" className="services-menu-toggle" aria-label="Services menu" aria-expanded={openMenu === 'services'} aria-controls="services-submenu" onClick={() => toggle('services')}><Caret /></button>
               </div>
-              <ul className="submenu services-submenu" id="services-submenu" onKeyDown={event => { if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); setOpenMenu(null); servicesToggleRef.current?.focus() } }}>
-                {[...SERVICE_PAGES].sort((a, b) => a.name.length - b.name.length).map(service => <li key={service.id}><a href={servicePath(service)} aria-current={window.location.pathname.replace(/\/$/, '') === servicePath(service) ? 'page' : undefined}>{service.name}</a></li>)}
-              </ul>
+              <div className="submenu services-submenu" id="services-submenu" onKeyDown={event => { if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); setOpenMenu(null); servicesToggleRef.current?.focus() } }}>
+                {SERVICE_MENU_GROUPS.map(({ id, label, Icon, services }) => <div className="services-menu-group" key={id}>
+                  <p className="services-menu-group-title" id={`services-menu-${id}`}><Icon size={18} strokeWidth={1.5} aria-hidden="true" />{label}</p>
+                  <ul aria-labelledby={`services-menu-${id}`}>
+                    {services.map(service => {
+                      const isCurrent = window.location.pathname.replace(/\/$/, '') === service.href
+                      const Indicator = isCurrent ? Check : ChevronRight
+                      return <li key={service.id}><a href={service.href} aria-current={isCurrent ? 'page' : undefined}><span>{service.name}</span><Indicator className="services-menu-indicator" size={16} strokeWidth={1.6} aria-hidden="true" /></a></li>
+                    })}
+                  </ul>
+                </div>)}
+              </div>
             </li>
 
-            {MENUS.map((menu) => (
-              <li key={menu.id} className={openMenu === menu.id ? 'has-menu is-open' : 'has-menu'}>
-                <div className="corporate-menu-head">
-                  <a href={menu.href} aria-current={menu.match.test(window.location.pathname.replace(/\/$/, '')) ? 'page' : undefined} onClick={() => setMobileOpen(false)}>{menu.label}</a>
-                  <button ref={corporateToggleRef} type="button" className="corporate-menu-toggle" aria-label="Corporate menu" aria-expanded={openMenu === menu.id} aria-controls="corporate-submenu" onClick={() => toggle(menu.id)}><Caret /></button>
-                </div>
-                <ul className="submenu" id="corporate-submenu" onKeyDown={event => { if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); setOpenMenu(null); corporateToggleRef.current?.focus() } }}>
-                  {menu.links.map((link) => (
-                    <li key={link.label}><a href={link.href}>{link.label}</a></li>
-                  ))}
-                </ul>
-              </li>
-            ))}
-
-            <li><a href="/contact" className={window.location.pathname.endsWith('/contact') ? 'is-active' : ''} aria-current={window.location.pathname.endsWith('/contact') ? 'page' : undefined} onClick={() => setMobileOpen(false)}>Contact Us</a></li>
+            {PAGE_LINKS.map(link => <li key={link.href}>
+              <a href={link.href} aria-current={currentPath === link.href || currentPath.startsWith(link.href + '/') ? 'page' : undefined} onClick={() => setMobileOpen(false)}>{link.label}</a>
+            </li>)}
           </ul>
         </nav>
 
@@ -91,6 +97,6 @@ export default function Header() {
           <span /><span /><span />
         </button>
       </div>
-    </header></>
+    </header>
   )
 }

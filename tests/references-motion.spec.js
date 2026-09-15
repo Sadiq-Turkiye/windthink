@@ -1,27 +1,22 @@
 import { test, expect } from '@playwright/test'
 
 for (const width of [1440, 390]) {
-  test(`reference cards reveal on scroll and expertise appears in sequence at ${width}px`, async ({ page }) => {
+  test(`reference cards still reveal on scroll after removing the expertise section at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 })
     await page.goto('/references')
     const lastCard = page.locator('.project-card').last()
-    const expertise = page.locator('.reference-expertise ul')
-    await expect(expertise).toHaveAttribute('data-reveal', 'pending')
+    await expect(page.locator('.reference-expertise')).toHaveCount(0)
+    await expect(page.getByRole('heading', { name: 'Behind every project' })).toHaveCount(0)
     await expect(lastCard).toHaveAttribute('data-reveal', 'pending')
     await expect(lastCard).toHaveCSS('opacity', '0')
     await expect(lastCard).toHaveCSS('transition-property', 'none')
     await lastCard.scrollIntoViewIfNeeded()
     await expect(lastCard).toHaveAttribute('data-reveal', 'visible')
     await expect(lastCard).toHaveCSS('opacity', '1')
+    await page.screenshot({ path: `artifacts/references-ending-${width}.png` })
     await page.evaluate(() => window.scrollTo(0, 0))
     await expect(lastCard).toHaveAttribute('data-reveal', 'visible')
 
-    await expertise.scrollIntoViewIfNeeded()
-    await expect(expertise).toHaveAttribute('data-reveal', 'visible')
-    const items = expertise.locator('li')
-    expect(await items.evaluateAll(nodes => nodes.map(node => getComputedStyle(node).animationDelay)))
-      .toEqual(['0s', '0.14s', '0.28s', '0.42s'])
-    for (const item of await items.all()) await expect(item).toHaveCSS('opacity', '1')
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
     await page.screenshot({ path: `artifacts/references-motion-${width}.png` })
 
@@ -71,7 +66,7 @@ test('offscreen keyboard targets are immediately visible on focus', async ({ pag
 test('reduced motion keeps all content visible without reveal animations', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/references')
-  for (const item of await page.locator('.project-card, .reference-expertise li').all()) {
+  for (const item of await page.locator('.project-card').all()) {
     await expect(item).toHaveCSS('opacity', '1')
     await expect(item).toHaveCSS('animation-name', 'none')
   }
@@ -89,10 +84,10 @@ test('changing motion preferences reveals pending content immediately', async ({
   await expect(card).toHaveCSS('opacity', '1')
 })
 
-test('missing scroll observer leaves references and expertise readable', async ({ page }) => {
+test('missing scroll observer leaves references readable', async ({ page }) => {
   await page.addInitScript(() => { delete window.IntersectionObserver })
   await page.goto('/references')
-  for (const item of await page.locator('.project-card, .reference-expertise li').all()) {
+  for (const item of await page.locator('.project-card').all()) {
     await expect(item).toHaveCSS('opacity', '1')
   }
 })

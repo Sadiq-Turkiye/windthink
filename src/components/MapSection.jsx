@@ -15,7 +15,7 @@ export default function MapSection() {
   }, [])
 
   return (
-    <section className="section map-section">
+    <section className="section map-section" id="office" tabIndex={-1} aria-label="Office location">
       <div className="container">
         <div className="section-head">
           <h2>Visit us in İstanbul</h2>
@@ -41,5 +41,4 @@ export default function MapSection() {
     </section>
   )
 }
-
 

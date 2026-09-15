@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { ClipboardList, FileSearch, HardHat, Wind, X } from 'lucide-react'
+import { X } from 'lucide-react'
 import { PROJECTS, SERVICE_FILTERS, getProject } from '../data/projects.js'
 import ProjectCard from './ProjectCard.jsx'
 import ProjectContent from './ProjectContent.jsx'
@@ -54,10 +54,9 @@ export default function References() {
   const [state, setState] = useState(locationState)
   const opener = useRef(null)
   const projectGrid = useRef(null)
-  const expertise = useRef(null)
   useLayoutEffect(() => {
     const grid = projectGrid.current
-    const targets = [...grid.querySelectorAll('.project-card'), expertise.current]
+    const targets = [...grid.querySelectorAll('.project-card')]
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
     let observer
     const reveal = node => {
@@ -109,7 +108,7 @@ export default function References() {
   const projects = PROJECTS.filter(project => state.filter === 'all' || project.categories.includes(state.filter))
   return <>
     <ReferenceMetadata project={state.project} invalid={state.invalid} />
-    <section className="container references section">
+    <section className="container references section" id="projects" tabIndex={-1}>
       {state.invalid && <div className="reference-not-found"><h2>Project not found</h2><a href="/references">Browse all references</a></div>}
       <div className="section-head">
         <h2>Selected references</h2>
@@ -119,7 +118,6 @@ export default function References() {
         </div>
       </div>
       <div className="reference-grid-caption">
-        <p>Photography is illustrative and does not depict the named project sites.</p>
         <p role="status" aria-live="polite" aria-atomic="true">{projects.length} {projects.length === 1 ? 'reference' : 'references'}</p>
       </div>
       <div className="project-grid" ref={projectGrid}>{projects.map(project => <ProjectCard key={project.slug} project={project} filter={state.filter}
@@ -130,10 +128,6 @@ export default function References() {
           navigate(event.currentTarget.href, { referenceModal: true })
         }} />)}</div>
     </section>
-    <section className="reference-expertise" aria-label="Reference project experience"><div className="container">
-      <h2>Behind every project</h2>
-      <ul ref={expertise}>{[[Wind, 'Wind measurement & energy yield'], [FileSearch, 'Technical & financial review'], [ClipboardList, 'Design & contract review'], [HardHat, 'Construction monitoring']].map(([Icon, label]) => <li key={label}><Icon size={26} strokeWidth={1.4} aria-hidden="true" /><span>{label}</span></li>)}</ul>
-    </div></section>
     {state.project && <ProjectDialog key={state.project.slug} project={state.project} onClose={close} opener={opener.current} />}
   </>
 }

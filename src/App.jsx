@@ -1,11 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowRight, Wind, Zap, HardHat, Settings, FileSearch, ChartNoAxesColumnIncreasing, Globe, Users, Search, ClipboardList, X, Waves, Mountain, Sun } from 'lucide-react'
+import { ArrowRight, Settings, ChartNoAxesColumnIncreasing, Globe, Users, Search, ClipboardList, X } from 'lucide-react'
 import { ArrowUpRight } from './components/Icons.jsx'
 import Header from './components/Header.jsx'
 import Footer from './components/Footer.jsx'
 import QuickContact from './components/QuickContact.jsx'
 import WorldMap from './components/WorldMap.jsx'
-import ContactClosing from './components/ContactClosing.jsx'
 import ContactHero from './components/Hero.jsx'
 import ContactSection from './components/ContactSection.jsx'
 import MapSection from './components/MapSection.jsx'
@@ -17,34 +16,53 @@ import { getServicePage } from './data/servicePages.js'
 import useServiceMetadata from './hooks/useServiceMetadata.js'
 import References from './components/References.jsx'
 import PartnerBlueprint from './components/PartnerBlueprint.jsx'
-import CtaEnergyArtwork from './components/CtaEnergyArtwork.jsx'
+import HeroActions from './components/HeroActions.jsx'
+import AboutTimeline from './components/AboutTimeline.jsx'
 import useStaggeredReveal from './hooks/useStaggeredReveal.js'
 import { PARTNERS } from './data/partners.js'
 
 const photo = '/assets/wind-farm.jpg'
-const disciplines = [[Wind, 'Wind Assessment', 'Resource analysis and energy yield assessment.'], [Zap, 'Electrical Engineering', 'Grid connection, substations and infrastructure design.'], [HardHat, 'Civil & Geotechnical', 'Foundations, roads and geotechnical solutions.'], [Settings, 'Project Management', 'From concept to ready-to-build.'], [FileSearch, 'Due Diligence', 'Technical, commercial and environmental assessments.'], [ChartNoAxesColumnIncreasing, 'Financial Consultancy', 'Bankable solutions and investment support.']]
 function Note({ children }) { return <span className="note"><i />{children}</span> }
-function Photo({ className = '', label, src = photo, srcSet, sizes, alt = 'Wind turbines producing renewable energy across a mountain landscape', position }) { return <div className={'photo ' + className}><img src={src} srcSet={srcSet} sizes={sizes} alt={alt} style={{ objectPosition: position }} /><span className="photo-label">{label}</span><span className="photo-rings" /></div> }
+function Photo({ className = '', label, src = photo, srcSet, sizes, alt = 'Wind turbines producing renewable energy across a mountain landscape', position, decorative = true }) { return <div className={'photo ' + className}><img src={src} srcSet={srcSet} sizes={sizes} alt={alt} style={{ objectPosition: position }} />{label && <span className="photo-label">{label}</span>}{decorative && <span className="photo-rings" />}</div> }
 function Hero({ page }) {
   const data = {
-    about: ['About Us', 'Engineering energy projects from every angle.', 'Multidisciplinary expertise, international standards and local presence—working together from greenfield to ready-to-build.', 'Renewable energy · Engineering · A cleaner tomorrow', 'Expertise in motion'],
-    partners: ['Partners', 'Better projects, built together.', 'We collaborate with specialist organisations to extend our expertise and deliver stronger outcomes throughout the energy-project lifecycle.', '', ''],
-    services: ['Services', 'Engineering every stage of energy.', 'From early development to ready-to-build, our multidisciplinary team brings technical clarity to complex renewable-energy projects.', '', 'One team · complete project support'],
-    references: ['References', 'Proven work. Measurable impact.', 'Selected wind-energy, engineering and due-diligence assignments delivered across markets and project stages.', '', ''],
+    about: ['About Us', <>Energy expertise<br />One connected team</>, 'Multidisciplinary expertise, international standards and local presence working together from greenfield to ready to build.', '', ''],
+    partners: ['Partners', <>Better projects,<br />built together</>, 'We collaborate with specialist organisations to extend our expertise and deliver stronger outcomes throughout the energy project lifecycle.', '', ''],
+    services: ['Services', 'Engineering every stage of energy', 'From early development to ready-to-build, our multidisciplinary team brings technical clarity to complex renewable-energy projects.', '', 'One team · complete project support'],
+    references: ['References', <>Proven work<br />Measurable impact</>, 'Selected wind energy, engineering and due diligence assignments delivered across markets and project stages.', '', ''],
   }[page]
-  return <section className={'container hero hero-' + page}><div>{!['references', 'partners'].includes(page) && <p className="eyebrow">{page === 'services' ? 'Services' : 'Corporate'} / {page === 'services' ? 'WINDTHINK' : data[0]}</p>}<h1>{data[1]}</h1>{data[2] && <p className="intro">{data[2]}</p>}{data[3] && <div className="hero-note"><Note>{data[3]}</Note></div>}</div>{page === 'partners' ? <Photo className="partners-hero-photo" src="/assets/partners-aerial.jpg" alt="Aerial view of solar panels and wind turbines with mountains in the background" label={data[4]} /> : <Photo label={data[4]} srcSet={page === 'references' ? '/assets/reference-hero-640.webp 640w, /assets/reference-hero-1280.webp 1280w' : undefined} sizes={page === 'references' ? '(max-width: 580px) calc(100vw - 40px), (max-width: 1150px) 50vw, 700px' : undefined} src={page === 'references' ? '/assets/reference-hero-1280.webp' : photo} alt={page === 'references' ? 'Illustrative wind turbines across a rocky mountain landscape' : undefined} position={page === 'references' ? '50% 40%' : undefined} />}</section>
-}
-function Cta({ page, onContact }) {
-  const content = page === 'services' ? ['Let’s move your project forward', 'Need the right expertise?', 'Tell us where your project stands. We’ll bring the team to move it forward.'] : page === 'partners' ? ['Work with WindThink', 'Let’s build stronger projects together.', 'Talk to us about collaboration or project delivery.'] : page === 'references' ? ['Your project could be next', 'Let’s create the next reference.', 'Bring our international engineering experience to your project.'] : ['Let’s build a cleaner tomorrow together', 'Ready to build what’s next?', 'Talk to the multidisciplinary engineering team.']
-  const animated = page === 'partners' || page === 'references'
-  return <section className={`cta${animated ? ' animated-cta' : ''}${page === 'partners' ? ' partner-cta' : ''}`}><div className="container cta-inner"><div className="cta-copy"><p className="eyebrow">{content[0]}</p><h2>{content[1]}</h2><p>{content[2]}</p></div>{animated && <CtaEnergyArtwork />}<button className="btn btn-solid" onClick={onContact}>{page === 'references' || page === 'services' ? 'Discuss your project' : 'Start a conversation'}<ArrowRight size={19} /></button></div></section>
+  const explore = page === 'partners' ? { label: 'Meet our partners', href: '#partners' } : page === 'references' ? { label: 'Explore projects', href: '#projects' } : { label: 'About our team', href: '#who' }
+  return <section className={'container hero hero-' + page + (page !== 'services' ? ' hero-aligned' : '')}>
+    <div className={page !== 'services' ? 'hero-copy' : undefined}>
+      {page === 'services' && <p className="eyebrow">Services / WINDTHINK</p>}
+      <h1>{data[1]}</h1>
+      {data[2] && <p className="intro">{data[2]}</p>}
+      {data[3] && <div className="hero-note"><Note>{data[3]}</Note></div>}
+      <HeroActions primary={{ label: page === 'references' ? 'Discuss your project' : 'Start a conversation', href: '/contact#contact' }} secondary={explore} />
+    </div>
+    {page === 'partners' ? <Photo className="partners-hero-photo" src="/assets/partners-aerial.jpg" alt="Aerial view of solar panels and wind turbines with mountains in the background" label={data[4]} /> : <Photo label={data[4]} decorative={page !== 'about'} srcSet={page === 'references' ? '/assets/reference-hero-640.webp 640w, /assets/reference-hero-1280.webp 1280w' : undefined} sizes={page === 'references' ? '(max-width: 580px) calc(100vw - 40px), (max-width: 1150px) 50vw, 700px' : undefined} src={page === 'references' ? '/assets/reference-hero-1280.webp' : photo} alt={page === 'references' ? 'Illustrative wind turbines across a rocky mountain landscape' : undefined} position={page === 'references' ? '50% 40%' : undefined} />}
+  </section>
 }
 function About() { return <>
-  <section className="container who" id="who"><Photo className="engineering-photo" src="/assets/engineering.jpg" label="Turning potential into real progress" /><div><h2>Who we are</h2><p>WINDTHINK is an engineering service provider specialised in energy projects. Our goal is to be the one-stop shop for engineering services across the complete project lifecycle.</p><p>We combine wind assessment, electrical, civil, structural, geotechnical and financial expertise to turn complex requirements into realistic, buildable solutions.</p><Note>Same expertise. A brighter tomorrow.</Note></div></section>
-  <section className="container section" id="approach"><div className="section-head"><h2>From greenfield to ready-to-build</h2><Note>A clearer path to a cleaner tomorrow.</Note></div><div className="timeline">{[['Site selection', 'Identify the right opportunities.'], ['Pre-feasibility', 'Assess technical, environmental and economic viability.'], ['Resource assessment', 'Measure and analyse wind and solar resources.'], ['Engineering & design', 'Develop optimised, buildable solutions.'], ['Owner’s engineering', 'Support procurement, construction and commissioning.']].map(([name, text], i) => <div key={name}><span className="timeline-dot" /><span className="step-number">0{i + 1}</span><h3>{name}</h3><p>{text}</p></div>)}</div></section>
-  <section className="container experience"><div className="section-head"><h2>Experience that moves projects forward</h2><Note>Proven capability. Real impact.</Note></div><div className="stats">{[['2+ GW', 'Project portfolio'], ['600+ MW', 'Development support'], ['1,000 MW', 'Solar EBOP design'], ['72 KM', 'Wind-farm access roads'], ['80+', 'Hardstands'], ['592 MW', 'Technical due diligence']].map(([n,t]) => <div key={n}><strong>{n}</strong><p>{t}</p></div>)}</div></section>
-  <section className="container section" id="disciplines"><div className="section-head"><h2>Multidisciplinary by design</h2><Note>Different disciplines. A stronger tomorrow.</Note></div><div className="disciplines">{disciplines.map(([Icon, name, text]) => <div key={name}><Icon strokeWidth={1} size={39} /><h3>{name}</h3><p>{text}</p></div>)}</div></section>
-  <section className="container international"><div className="section-head"><h2>International standards. Local presence.</h2><Note>Energy knows no borders.</Note></div><div className="international-grid"><div><p>We deliver projects across Europe, the Middle East, Central Asia and Africa, combining international standards with local knowledge.</p><Note>Local insight<br />Global impact</Note></div><WorldMap /><ul>{['Belarus', 'Bosnia and Herzegovina', 'Democratic Republic of Congo', 'Germany', 'Kosovo', 'Montenegro', 'Romania', 'Saudi Arabia', 'Türkiye', 'Ukraine'].map(c => <li key={c}>{c}</li>)}</ul></div></section>
+  <section className="container who" id="who"><Photo className="engineering-photo" src="/assets/engineering.jpg" decorative={false} alt="Solar panels beneath a cloudy sky" /><div><h2>Who we are</h2><p>WIND THINK is an engineering service provider specialised in energy projects. Our goal is to be the one-stop shop for engineering services across the complete project lifecycle.</p><p>We combine wind assessment, electrical, civil, structural, geotechnical and financial expertise to turn complex requirements into realistic, buildable solutions.</p></div></section>
+  <AboutTimeline />
+  <section className="container experience about-experience" aria-labelledby="about-experience-heading">
+    <div className="section-head"><h2 id="about-experience-heading">Experience that moves projects forward</h2></div>
+    <dl className="stats experience-metrics">
+      {[
+        ['2+', 'GW', 'Project portfolio'],
+        ['600+', 'MW', 'Development support'],
+        ['1,000', 'MW', 'Solar EBOP design'],
+        ['72', 'KM', 'Wind-farm access roads'],
+        ['80+', '', 'Hardstands'],
+        ['592', 'MW', 'Technical due diligence'],
+      ].map(([value, unit, label]) => <div className="experience-metric" key={label}>
+        <dt>{label}</dt>
+        <dd><span className="experience-value">{value}</span>{unit && <span className="experience-unit"> {unit}</span>}</dd>
+      </div>)}
+    </dl>
+  </section>
+  <WorldMap />
 </> }
 function Partners() {
   const partnerCards = useStaggeredReveal()
@@ -55,14 +73,14 @@ function Partners() {
       <PartnerBlueprint />
       <div className="partner-intro-copy">
         <div className="group-head">
-          <h2>Specialist expertise.<br />One coordinated team.</h2>
+          <h2>Specialist expertise<br />One coordinated team</h2>
         </div>
-        <p>Our partnerships bring complementary technical knowledge, market experience and local insight to complex renewable-energy assignments — delivered as one team, under one point of contact.</p>
+        <p>Our partnerships bring complementary technical knowledge, market experience and local insight to complex renewable energy assignments  delivered as one team, under one point of contact.</p>
       </div>
     </div>
   </section>
 
-  <section className="container section partner-section">
+  <section className="container section partner-section" id="partners" tabIndex={-1}>
     <div className="group-head">
       <h2>Complementary expertise, one delivery team.</h2>
     </div>
@@ -105,7 +123,7 @@ function Partners() {
 function Modal({ data, close }) {
   const ref = useRef(null)
   useEffect(() => { ref.current.showModal(); const previous = document.body.style.overflow; document.body.style.overflow = 'hidden'; return () => { document.body.style.overflow = previous } }, [])
-  return <dialog ref={ref} className="detail-modal" onCancel={close} onClick={e => { if(e.target === e.currentTarget) close() }}><button className="close-button" onClick={close} aria-label="Close dialog"><X /></button>{data.service ? <><p className="eyebrow">{data.group}</p><h2>{data.service.name}</h2><p>{data.service.summary}</p><h3>What we deliver</h3><p>{data.service.detail}</p><a className="btn btn-solid" href={'mailto:info@wind-think.com?subject=' + encodeURIComponent('Service enquiry: ' + data.service.name)}>Discuss this service <ArrowRight size={18} /></a></> : data.partner ? <><p className="eyebrow">{data.category} partner</p><h2>{data.partner}</h2><p>Specialist expertise supporting coordinated renewable-energy project delivery.</p><a className="btn btn-solid" href={'mailto:info@wind-think.com?subject=' + encodeURIComponent('Partnership enquiry: ' + data.partner)}>Enquire about collaboration <ArrowRight size={18} /></a></> : <><p className="eyebrow">Work with WindThink</p><h2>Start a conversation</h2><p>Talk to our team about your renewable energy project.</p><a className="contact-link" href="mailto:info@wind-think.com">info@wind-think.com <ArrowRight size={20} /></a><a className="contact-link" href="tel:+902124970982">+90 212 497 09 82</a><p>Anadolu Mah. Yıldırım Beyazıt Cad.<br />Karaduman Sk. No:1 D:3, Arnavutköy<br />Istanbul, Türkiye</p></>}</dialog>
+  return <dialog ref={ref} className="detail-modal" onCancel={close} onClick={e => { if(e.target === e.currentTarget) close() }}><button className="close-button" onClick={close} aria-label="Close dialog"><X /></button>{data.service ? <><p className="eyebrow">{data.group}</p><h2>{data.service.name}</h2><p>{data.service.summary}</p><h3>What we deliver</h3><p>{data.service.detail}</p><a className="btn btn-solid" href={'mailto:info@wind-think.com?subject=' + encodeURIComponent('Service enquiry: ' + data.service.name)}>Discuss this service <ArrowRight size={18} /></a></> : data.partner ? <><p className="eyebrow">{data.category} partner</p><h2>{data.partner}</h2><p>Specialist expertise supporting coordinated renewable-energy project delivery.</p><a className="btn btn-solid" href={'mailto:info@wind-think.com?subject=' + encodeURIComponent('Partnership enquiry: ' + data.partner)}>Enquire about collaboration <ArrowRight size={18} /></a></> : <><h2>Start a conversation</h2><p>Talk to our team about your renewable energy project.</p><a className="contact-link" href="mailto:info@wind-think.com">info@wind-think.com <ArrowRight size={20} /></a><a className="contact-link" href="tel:+902124970982">+90 212 497 09 82</a><p>Anadolu Mah. Yıldırım Beyazıt Cad.<br />Karaduman Sk. No:1 D:3, Arnavutköy<br />Istanbul, Türkiye</p></>}</dialog>
 }
 export default function App() {
   const path = window.location.pathname.replace(/\/$/, '')
@@ -116,15 +134,13 @@ export default function App() {
   useServiceMetadata(service, page === 'services')
   return <>
     <Header />
-    <main className={page === 'contact' ? 'contact-page' : ''}>
-      {page === 'home' ? <Home /> : page === 'services' ? <Services /> : page === 'service-detail' ? <ServiceDetail service={service} /> : page === 'corporate' ? <Corporate /> : page === 'contact' ? <><ContactHero /><ContactSection /><MapSection /><ContactClosing /></> : <>
+    <main className={page === 'contact' ? 'contact-page' : page === 'about' ? 'about-page' : ''}>
+      {page === 'home' ? <Home /> : page === 'services' ? <Services /> : page === 'service-detail' ? <ServiceDetail service={service} /> : page === 'corporate' ? <Corporate /> : page === 'contact' ? <><ContactHero /><ContactSection /><MapSection /></> : <>
         <Hero page={page} />
         {page === 'about' ? <About /> : page === 'partners' ? <Partners /> : <References />}
-        <Cta page={page} onContact={() => window.location.assign('/contact#contact')} />
       </>}
     </main>
     <Footer /><QuickContact />
     {modal && <Modal data={modal} close={() => setModal(null)} />}
   </>
 }
-

@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
-import { ArrowDown, ArrowRight, FileSearch, Settings, ShieldCheck, MessagesSquare } from 'lucide-react'
+import { ArrowRight, FileSearch, Settings, ShieldCheck, MessagesSquare } from 'lucide-react'
 import { SERVICE_CATALOGUE, SERVICE_CATEGORIES, OVERVIEW_STEPS } from '../data/services.js'
 import { ServiceImage } from './ServiceDetail.jsx'
+import HeroActions from './HeroActions.jsx'
 
 function ServiceCard({ service }) {
   return <a id={service.id} href={service.href} className="service-card" aria-labelledby={service.id + '-title'}>
@@ -53,22 +54,19 @@ export default function Services() {
   return <article className="services-overview">
     <section className="container services-overview-hero">
       <div className="services-overview-copy">
-        <nav className="service-breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">Services</li></ol></nav>
-        <p className="eyebrow">Engineering &amp; consultancy</p>
         <h1>Our services</h1>
         <p className="services-overview-subtitle">Expertise for every stage of your project.</p>
         <p className="services-overview-description">Renewable energy, engineering design and project consultancy from one multidisciplinary team.</p>
-        <div className="service-detail-actions">
-          <a className="btn btn-solid" href="#expertise">Explore our services <ArrowDown size={17} aria-hidden="true" /></a>
-          <a className="service-scope-link" href="/contact#contact">Discuss your project <ArrowRight size={17} aria-hidden="true" /></a>
-        </div>
+        <HeroActions className="service-detail-actions"
+          primary={{ label: 'Explore our services', href: '#expertise' }}
+          secondary={{ label: 'Discuss your project', href: '/contact#contact' }}
+        />
       </div>
       <ServiceImage image="services-overview" className="services-overview-hero-image" priority />
     </section>
 
     <section className="services-catalogue" aria-labelledby="expertise-heading">
       <div className="container" id="expertise">
-        <p className="eyebrow">Our expertise</p>
         <h2 id="expertise-heading" tabIndex={-1}>{SERVICE_CATALOGUE.length} services. One engineering partner.</h2>
         <p className="services-catalogue-intro">Explore the expertise your project needs.</p>
         <div className="service-filters" role="group" aria-label="Filter services">
@@ -89,7 +87,6 @@ export default function Services() {
 
     <section className="service-approach" aria-labelledby="services-approach-heading">
       <div className="container">
-        <p className="eyebrow">Our engineering approach</p>
         <h2 id="services-approach-heading">Support from concept to completion.</h2>
         <ol className="service-approach-steps">{OVERVIEW_STEPS.map((step, index) => {
           const Icon = icons[index]
@@ -98,11 +95,5 @@ export default function Services() {
       </div>
     </section>
 
-    <section className="service-detail-cta">
-      <div className="container">
-        <div><p className="eyebrow">Let's move your project forward</p><h2>Let's discuss your next project.</h2></div>
-        <a className="btn btn-solid" href="/contact#contact">Discuss your project <ArrowRight size={18} aria-hidden="true" /></a>
-      </div>
-    </section>
   </article>
 }

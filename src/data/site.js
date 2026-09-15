@@ -3,7 +3,7 @@ export const CORPORATE_LINKS = [
   { label: 'Partners', href: '/partners' },
   { label: 'References', href: '/references' },
   { label: 'Our Approach', href: '/about#approach' },
-  { label: 'Our Expertise', href: '/about#disciplines' }
+  { label: 'Project footprint', href: '/about#project-footprint' }
 ]
 
 export const SERVICE_LINKS = [

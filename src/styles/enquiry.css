@@ -12,7 +12,7 @@
 .enquiry-form .select-wrap>.caret{top:24px;right:12px}
 .enquiry-form .field textarea{min-height:165px}
 .enquiry-form .field :is(input,select,textarea):focus{outline:2px solid #6c73b5;outline-offset:2px}
-.enquiry-form .has-error :is(input,textarea){border-color:#a23242}
+.enquiry-form .has-error :is(input,select,textarea){border-color:#a23242}
 .enquiry-form .check{align-items:flex-start;font-size:13.5px;line-height:1.65;gap:12px;margin-top:2px;color:#5d5f7d}
 .enquiry-form .check input{width:19px;height:19px;margin-top:2px}
 @media(min-width:851px){.contact-page .contact-grid{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr)}}
@@ -21,10 +21,8 @@
 
 
 .enquiry-form .form-foot{display:flex;align-items:center;justify-content:flex-start;gap:18px;flex-wrap:wrap}
-.enquiry-form .form-note{font-size:12.5px;line-height:1.5;color:#6e7091;margin:0;max-width:260px}
 .enquiry-form .form-success{font-size:13.5px;line-height:1.6}
 /* Icons stay brand marks until a profile URL exists, so they must not read as links. */
 .socials .is-inert{display:inline-flex;cursor:default;color:inherit}
 .socials a:hover{opacity:.75}
-@media(max-width:580px){.enquiry-form .form-foot{flex-direction:column;align-items:stretch;gap:14px}.enquiry-form .form-note{max-width:none}}
-
+@media(max-width:580px){.enquiry-form .form-foot{flex-direction:column;align-items:stretch;gap:14px}}

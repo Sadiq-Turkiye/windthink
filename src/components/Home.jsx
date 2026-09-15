@@ -1,9 +1,10 @@
 import { useRef, useState } from 'react'
-import { ArrowRight, Pause, Play } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { HOME_CATEGORIES, HOME_PORTFOLIO, HOME_PROJECTS, HOME_SERVICE_COUNT, homeMetadata } from '../data/home.js'
 import usePageMetadata from '../hooks/usePageMetadata.js'
 import useHomepageMotion from '../hooks/useHomepageMotion.js'
 import { HomeTurbine, ServiceScene, WindTrails } from './HomeArtwork.jsx'
+import HeroActions from './HeroActions.jsx'
 import '../styles/home.css'
 import '../styles/home-motion.css'
 
@@ -21,7 +22,6 @@ export default function Home() {
   const tabs = useRef([])
   const [selected, setSelected] = useState(0)
   const motion = useHomepageMotion(root)
-  const motionLabel = motion.reduced ? 'Motion disabled by reduced-motion preference' : motion.paused ? 'Play animations' : 'Pause animations'
   const changeTab = (event, index) => {
     let next
     if (event.key === 'ArrowDown' || event.key === 'ArrowRight') next = (index + 1) % HOME_CATEGORIES.length
@@ -43,14 +43,11 @@ export default function Home() {
       <div className="container home-hero-inner">
         <h1 id="home-heading" aria-label="WINDTHINK. Think forward."><span>Think</span><span>forward.</span></h1>
         <p>Renewable energy. Engineered with clarity.</p>
-        <div className="home-hero-actions">
-          <a className="btn btn-solid" href="#home-services">Explore services <ArrowRight size={21} aria-hidden="true" /></a>
-          <a className="home-text-link" href="/contact#contact">Let's talk <ArrowRight size={23} aria-hidden="true" /></a>
-        </div>
+        <HeroActions className="home-hero-actions"
+          primary={{ label: 'Explore services', href: '#home-services' }}
+          secondary={{ label: "Let's talk", href: '/contact#contact' }}
+        />
       </div>
-      <button className="home-motion-toggle" type="button" aria-label={motionLabel} title={motionLabel} aria-pressed={motion.paused} disabled={motion.reduced} onClick={motion.toggle}>
-        {motion.paused || motion.reduced ? <Play size={17} aria-hidden="true" /> : <Pause size={17} aria-hidden="true" />}
-      </button>
     </section>
 
     <section className="home-services" id="home-services" aria-labelledby="home-services-heading" tabIndex={-1} data-home-parallax-region data-home-reveal="initial">
@@ -87,11 +84,5 @@ export default function Home() {
       </div>
     </section>
 
-    <section className="home-next" aria-labelledby="home-next-heading" data-home-reveal="initial">
-      <div className="container home-next-inner">
-        <h2 id="home-next-heading">What's next?</h2>
-        <a className="home-next-link" href="/contact#contact"><span className="home-next-arrow"><ArrowRight size={62} strokeWidth={1.2} aria-hidden="true" /></span><span>Let's talk</span></a>
-      </div>
-    </section>
   </article>
 }

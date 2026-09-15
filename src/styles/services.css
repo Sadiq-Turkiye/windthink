@@ -13,8 +13,6 @@
 .services-overview h1 { font-size: 64px; line-height: 1.06; }
 .services-overview-subtitle { font-size: 31px; line-height: 1.2; color: #454674; margin-top: 12px; max-width: 440px; }
 .services-overview-description { font-size: 18px; line-height: 1.4; color: var(--overview-muted); margin-top: 17px; max-width: 470px; }
-.services-overview .service-detail-actions { gap: 12px 20px; margin-top: 29px; }
-.services-overview .service-detail-actions .btn { padding-inline: 19px; }
 .services-overview-hero-image { border-radius: 6px; }
 .services-catalogue { border-top: 1px solid var(--line); padding: 30px 0 34px; }
 .services-catalogue .eyebrow { margin-bottom: 10px; }
@@ -43,8 +41,14 @@
 .service-help h3 { font-size: 23px; line-height: 1.25; }
 .service-help p { color: var(--overview-muted); font-size: 16px; line-height: 1.4; margin-top: 12px; }
 .service-help .btn { margin-top: 24px; width: 100%; justify-content: center; }
-.services-overview .service-approach .eyebrow { color: #e3e4ef; }
+.services-overview .service-approach { background: #fff; color: var(--ink); }
+.services-overview .service-approach .eyebrow, .services-overview .service-approach-steps p { color: var(--overview-muted); }
+.services-overview .service-approach-steps li + li { border-color: var(--line); }
+.services-overview .service-approach-icon { border-color: #8e93ac; }
 .services-overview .service-detail-cta .eyebrow { color: #656b91; }
+@media (hover: hover) and (pointer: fine) {
+  .services-overview .service-approach-steps li:hover > .service-approach-icon { box-shadow: 0 8px 20px #26254f1a; }
+}
 
 @media (max-width: 1150px) {
   .group-head h2 { font-size: 32px; }
@@ -77,7 +81,6 @@
   .services-overview h1 { font-size: 46px; }
   .services-overview-subtitle { font-size: 26px; }
   .services-overview-description { font-size: 17px; }
-  .services-overview .service-detail-actions { margin-top: 24px; }
   .services-catalogue { padding-top: 26px; }
   .services-catalogue h2 { font-size: 31px; }
   .services-catalogue-intro { font-size: 17px; }

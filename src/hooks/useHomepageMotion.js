@@ -1,10 +1,9 @@
 import { useEffect, useState } from 'react'
 
 export default function useHomepageMotion(rootRef) {
-  const [paused, setPaused] = useState(false)
   const [reduced, setReduced] = useState(() => typeof window === 'undefined' || window.matchMedia('(prefers-reduced-motion: reduce)').matches)
   const [hidden, setHidden] = useState(() => typeof document === 'undefined' || document.hidden)
-  const running = !paused && !reduced && !hidden
+  const running = !reduced && !hidden
 
   useEffect(() => {
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -87,5 +86,5 @@ export default function useHomepageMotion(rootRef) {
     }
   }, [running, rootRef])
 
-  return { running, paused, reduced, toggle: () => setPaused(value => !value) }
+  return { running, reduced }
 }

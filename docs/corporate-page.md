@@ -2,7 +2,7 @@
 
 ## Layout and Navigation
 
-`/corporate` follows the supplied Corporate main-page design: turbine hero, About Us / References / Partners destination cards, three-part approach band, company introduction, published project experience and closing enquiry link.
+`/corporate` follows the supplied Corporate main-page design: turbine hero, About Us / References / Partners destination cards, three-part approach band, company introduction and published project experience. The hero uses the shared equal-size Explore WINDTHINK and Discuss your project buttons; the separate closing enquiry banner is removed.
 
 The shared header, footer and quick-contact rail are retained. Floating scanner objects and the previous country-map section do not render on this page. Explore WINDTHINK scrolls to the destination cards; enquiry links open `/contact#contact`; the company introduction links to `/services`.
 
@@ -49,4 +49,3 @@ Destination cards are native links with visible keyboard focus. Hover motion is 
 `tests/corporate.spec.js` covers 1440, 1024, 768, 390 and 320 pixel widths, card order, image loading and dimensions, text and horizontal overflow, navigation, exploration/enquiry links, keyboard access, reduced motion, automated accessibility and prerendered content without JavaScript.
 
 After implementation, `npm run build` succeeded and the full Playwright suite passed all 167 tests. Desktop and mobile screenshots are saved under `artifacts/corporate-*.png`.
-

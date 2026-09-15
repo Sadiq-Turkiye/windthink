@@ -10,10 +10,6 @@
 .service-title-line { display: block; }
 .service-detail-subtitle { margin-top: 17px; font-size: 23px; line-height: 1.3; }
 .service-detail-description { margin-top: 15px; max-width: 510px; font-size: 18px; line-height: 1.45; }
-.service-detail-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 16px 24px; margin-top: 29px; }
-.service-detail-actions .btn { padding: 14px 18px; gap: 15px; }
-.service-scope-link { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-size: 11px; font-weight: 500; text-transform: uppercase; }
-.service-scope-link:hover { text-decoration: underline; text-underline-offset: 4px; }
 .service-detail-image { overflow: hidden; min-width: 0; aspect-ratio: 16/9; background: #eef0f5; }
 .service-detail-image img { display: block; width: 100%; height: 100%; object-fit: cover; filter: saturate(.75); }
 .service-detail-hero-image { border-radius: 7px; }
@@ -37,12 +33,22 @@
 .service-approach-icon { display: grid; place-items: center; width: 60px; height: 60px; flex-shrink: 0; border: 1px solid #eeeef7; border-radius: 50%; }
 .service-approach-steps h3 { font-size: 20px; margin: 4px 0 12px; }
 .service-approach-steps p { color: #d6d7e6; font-size: 15px; line-height: 1.5; max-width: 260px; }
+.service-approach-steps li > div { min-width: 0; transition: transform .22s ease; }
+.service-approach-steps .service-approach-icon { transition: transform .22s ease, background-color .22s ease, color .22s ease, box-shadow .22s ease; }
+@media (hover: hover) and (pointer: fine) {
+  .service-approach-steps li:hover > div { transform: translateY(-6px); }
+  .service-approach-steps li:hover > .service-approach-icon { transform: translateY(-6px) scale(1.08); background: #fff; color: var(--ink); box-shadow: 0 8px 20px #10113550; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .service-approach-steps li > div, .service-approach-steps .service-approach-icon { transition: none; }
+  .service-approach-steps li:hover > div, .service-approach-steps li:hover > .service-approach-icon { transform: none; }
+}
 .service-feature { display: grid; grid-template-columns: 1.18fr 1fr; gap: 42px; align-items: center; padding-top: 30px; padding-bottom: 30px; }
 .service-feature .service-detail-image { border-radius: 6px; }
 .service-feature-rule { display: block; width: 35px; height: 2px; background: #62648f; margin-bottom: 23px; }
 .service-feature h2 { font-size: 43px; max-width: 550px; }
 .service-feature p { font-size: 20px; line-height: 1.45; margin-top: 20px; max-width: 550px; }
-.service-related { background: #f1f3fa; padding: 23px 0; }
+.service-related { background: #fff; padding: 23px 0; }
 .service-related h2.eyebrow { font-size: 10px; color: #656b91; margin-bottom: 12px; }
 .service-related-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; }
 .service-related-link { display: flex; align-items: center; gap: 18px; padding: 8px; border: 1px solid var(--line); border-radius: 4px; background: white; min-width: 0; transition: border-color .2s; }
@@ -70,7 +76,6 @@
   .service-detail h1.is-long-title { font-size: 41px; }
   .service-detail-subtitle { font-size: 21px; }
   .service-detail-description { font-size: 17px; }
-  .service-detail-actions { gap: 10px 18px; }
   .service-scope-body { padding: 14px; }
   .service-scope-body h3 { font-size: 20px; }
   .service-scope-body ul { font-size: 14px; }
@@ -133,7 +138,6 @@
   .service-detail h1, .service-detail h1.is-long-title { font-size: 41px; }
   .service-detail-subtitle { font-size: 22px; }
   .service-detail-description { font-size: 17px; }
-  .service-detail-actions { margin-top: 21px; }
   .service-detail-scope h2, .service-approach h2 { font-size: 30px; }
   .service-detail-cta h2 { font-size: 31px; }
   .service-related-link .service-detail-image { width: 100px; }

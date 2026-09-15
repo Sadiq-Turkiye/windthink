@@ -1,6 +1,7 @@
-import { ArrowDown, ArrowRight, UsersRound, ClipboardCheck, Globe } from 'lucide-react'
+import { ArrowRight, UsersRound, ClipboardCheck, Globe } from 'lucide-react'
 import { CORPORATE_MEDIA, CORPORATE_DESTINATIONS, CORPORATE_APPROACH, CORPORATE_STATS, corporateMetadata } from '../data/corporate.js'
 import usePageMetadata from '../hooks/usePageMetadata.js'
+import HeroActions from './HeroActions.jsx'
 import '../styles/corporate.css'
 
 const metadata = corporateMetadata(import.meta.env.VITE_SITE_URL || 'https://wind-think.com')
@@ -24,10 +25,10 @@ export default function Corporate() {
         <h1>Corporate</h1>
         <p className="corporate-subtitle">The expertise behind your project.</p>
         <p className="corporate-intro">Discover our company, explore our project experience and meet the partners we work with.</p>
-        <div className="service-detail-actions">
-          <a className="btn btn-solid" href="#explore-windthink">Explore WINDTHINK <ArrowDown size={17} aria-hidden="true" /></a>
-          <a className="service-scope-link" href="/contact#contact">Discuss your project <ArrowRight size={17} aria-hidden="true" /></a>
-        </div>
+        <HeroActions className="service-detail-actions"
+          primary={{ label: 'Explore WINDTHINK', href: '#explore-windthink' }}
+          secondary={{ label: 'Discuss your project', href: '/contact#contact' }}
+        />
       </div>
       <CorporateImage image="hero" className="corporate-hero-image" priority />
     </section>
@@ -79,11 +80,5 @@ export default function Corporate() {
       </div>
     </section>
 
-    <section className="service-detail-cta">
-      <div className="container">
-        <div><p className="eyebrow">Let's move your project forward</p><h2>Let's discuss your next project.</h2></div>
-        <a className="btn btn-solid" href="/contact#contact">Discuss your project <ArrowRight size={18} aria-hidden="true" /></a>
-      </div>
-    </section>
   </article>
 }

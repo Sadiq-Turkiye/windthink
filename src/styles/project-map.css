@@ -1,0 +1,75 @@
+.project-footprint {
+  padding: 38px 0 18px;
+  margin-top: 24px;
+  background: #fff;
+  border-top: 1px solid #e1e8eb;
+}
+.footprint-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; }
+.footprint-heading h2 { font-size: 34px; }
+.footprint-count { color: #566978; font-size: 14px; white-space: nowrap; }
+.footprint-map-stage { position: relative; aspect-ratio: 1200 / 680; margin-top: 14px; }
+.footprint-map-canvas { position: absolute; inset: 0; }
+.footprint-map { display: block; width: 100%; height: 100%; overflow: hidden; }
+.footprint-land path { fill: #d6e3e5; stroke: #fff; stroke-width: .7; }
+.footprint-land .is-project-country { fill: #7498a3; }
+.footprint-land .is-selected-country { fill: var(--ink); }
+.footprint-routes path { fill: none; stroke: #437e8f; stroke-width: 2; stroke-linecap: round; }
+.footprint-routes .is-selected-route { stroke: var(--ink); stroke-width: 3; }
+.footprint-leaders path { fill: none; stroke: #858ba4; stroke-width: 1; }
+.footprint-marker-ring { fill: #fff; stroke: #477d8b; stroke-width: 2; }
+.footprint-marker-dot { fill: #477d8b; }
+.is-selected-marker .footprint-marker-ring { stroke: var(--ink); stroke-width: 3; }
+.is-selected-marker .footprint-marker-dot { fill: var(--ink); }
+.footprint-hub-logo { position: absolute; transform: translate(10px, -50%); width: 82px; height: 28px; padding: 0 6px; display: flex; align-items: center; justify-content: center; background: #fff; border: 1px solid #abb8c5; border-radius: 3px; pointer-events: none; }
+.footprint-hub-logo::before { content: ''; position: absolute; top: 50%; right: 100%; width: 11px; height: 1px; background: var(--ink); }
+.footprint-hub-logo .logo-mark { font-size: 12px; }
+.footprint-hub-logo .logo-a { color: #70707c; }
+.footprint-label {
+  position: absolute;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 44px;
+  max-width: 194px;
+  padding: 4px 6px;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  font-size: 15px;
+  line-height: 1.35;
+  font-weight: 500;
+  color: #26254f;
+  text-shadow: 0 0 4px #fff, 0 0 4px #fff, 0 0 4px #fff;
+}
+.footprint-label.is-left { transform: translate(-100%, -50%); align-items: flex-end; text-align: right; }
+.footprint-label small { font-size: 12px; color: #455a69; margin-top: 2px; font-weight: 400; }
+.footprint-label.is-hub { font-weight: 700; font-size: 18px; }
+.footprint-label:hover > span, .footprint-label[aria-pressed="true"] > span { text-decoration: underline; text-underline-offset: 5px; }
+.footprint-label:focus-visible { outline-color: var(--ink); }
+.footprint-country-control { display: none; }
+@media (max-width: 1100px) {
+  .footprint-label { max-width: 160px; font-size: 14px; }
+  .footprint-label.is-hub { font-size: 16px; }
+}
+@media (max-width: 1100px) {
+  .project-footprint { padding-top: 28px; padding-bottom: 26px; }
+  .footprint-heading { align-items: center; gap: 16px; }
+  .footprint-heading h2 { font-size: 26px; }
+  .footprint-count { font-size: 12px; }
+  .footprint-country-control { display: block; margin-top: 22px; }
+  .footprint-country-control label { display: block; color: #455a69; font-size: 13px; margin-bottom: 8px; }
+  .footprint-select { position: relative; }
+  .footprint-select select { width: 100%; min-height: 46px; padding: 12px 42px 12px 14px; appearance: none; border: 1px solid #b1bec9; border-radius: 3px; color: var(--ink); background: #fff; font: inherit; font-size: 14px; }
+  .footprint-select svg { position: absolute; right: 14px; top: 14px; pointer-events: none; }
+  .footprint-select select:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  .footprint-map-stage { aspect-ratio: 4 / 3; overflow: hidden; margin-top: 20px; }
+  .footprint-map-canvas { inset: 0 auto auto 50%; width: auto; height: 100%; aspect-ratio: 1200 / 680; transform: translateX(-50%); }
+  .footprint-hub-logo { width: 72px; height: 24px; padding: 0 4px; transform: translate(10px, -30%); }
+  .footprint-hub-logo::before { top: 30%; }
+  .footprint-hub-logo .logo-mark { font-size: 11px; }
+  .footprint-labels, .footprint-leaders { display: none; }
+  .footprint-marker-ring { stroke-width: 3; }
+  .is-selected-marker .footprint-marker-ring { r: 16px; stroke-width: 4; }
+}

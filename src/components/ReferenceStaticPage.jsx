@@ -1,5 +1,6 @@
 import ProjectContent from './ProjectContent.jsx'
 import ProjectCard from './ProjectCard.jsx'
+import HeroActions from './HeroActions.jsx'
 import { PROJECTS } from '../data/projects.js'
 
 export default function ReferenceStaticPage({ project }) {
@@ -8,10 +9,10 @@ export default function ReferenceStaticPage({ project }) {
     <ProjectContent project={project} headingLevel={1} />
   </main>
   return <main className="container references section">
-    <h1>Proven work. Measurable impact.</h1>
+    <h1>Proven work Measurable impact</h1>
     <p className="intro">Selected wind-energy, engineering and due-diligence assignments delivered across markets and project stages.</p>
-    <h2>Selected references</h2>
-    <p>Photography is illustrative and does not depict the named project sites.</p>
+    <HeroActions primary={{ label: 'Discuss your project', href: '/contact#contact' }} secondary={{ label: 'Explore projects', href: '#projects' }} />
+    <h2 id="projects" tabIndex={-1}>Selected references</h2>
     <div className="project-grid">{PROJECTS.map(item => <ProjectCard key={item.slug} project={item} />)}</div>
   </main>
 }

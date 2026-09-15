@@ -3,7 +3,6 @@
 @media(max-width:850px){.contact-hero h1{font-size:38px}.contact-page .section-head h2{font-size:32px}.contact-page .kicker{display:none}.hero-grid{gap:24px}.contact-grid{grid-template-columns:1fr}.info-card{min-height:365px}.info-inner{padding:30px}.info-foot{padding-top:35px}.info-divider{width:40%;margin:18px 0}.info-divider.is-short{width:30%;margin-top:20px}.info-label{margin-bottom:20px}.info-blueprint{right:0;height:100%}.form-foot{flex-wrap:nowrap}.contact-page .hero-media{aspect-ratio:1.15}}
 @media(max-width:580px){.hero-grid{grid-template-columns:1fr}.contact-hero{padding-top:29px;padding-bottom:20px}.contact-hero h1{font-size:41px}.contact-hero .intro{font-size:16px}.contact-page .hero-media{aspect-ratio:1.75}.tagline{font-size:8px}.tagline b{margin:0 3px}.rule{margin:23px 0 17px}.contact-page .section-head h2{font-size:31px}.contact-grid{gap:20px}.info-inner{padding:28px}.info-row p{font-size:13px}.info-row h3{font-size:14px}.info-blueprint{right:-70px;opacity:.65}.info-card{min-height:470px}.info-divider{width:75%}.info-divider.is-short{width:48%}.info-foot{padding-top:55px}.form-card{padding:23px 20px}.field-row{grid-template-columns:1fr;gap:0}.field{margin-bottom:22px}.field input,.field select,.field textarea{font-size:16px}.form-foot{flex-direction:column;align-items:flex-start;gap:15px}.form-foot .btn{width:100%}.check{font-size:11px}.map-section .section-head{align-items:flex-start;flex-wrap:wrap;gap:18px}.map-section .btn{font-size:10px}.map{height:320px}.contact-page .cta h2{font-size:36px}.hero-tag-top{font-size:7px;top:17px;right:17px}.hero-tag-bottom{font-size:8px;bottom:17px;left:17px}}
 .live-map { width:100%; height:100%; border:0; display:block; }
-.contact-page .contact-closing h2 { font-size:34px; }
 .nav-list > li > a, .nav-list > li > .nav-trigger { text-transform:uppercase; }
 
 /* Map: a labelled placeholder instead of a bare grey box while tiles load. */
@@ -19,3 +18,5 @@
   .contact-page .contact-grid>.info-card{order:2}
 }
 
+.contact-hero .intro{color:#686c8c}
+.map-section#office{scroll-margin-top:25px}

@@ -19,38 +19,29 @@ test('rotors spin on a 19-second loop independently of stationary masts', async 
   await expect.poll(() => particle.evaluate(node => getComputedStyle(node).offsetDistance)).not.toBe(offset)
 })
 
-test('Pause and Play freeze and resume all homepage motion', async ({ page }) => {
-  await page.goto('/')
-  await page.getByRole('button', { name: 'Pause animations', exact: true }).click()
-  await expect(page.locator('#windthink-homepage')).toHaveAttribute('data-motion', 'paused')
-  const rotor = page.locator('.home-turbine--hero [data-home-rotor]')
-  const frozen = await transform(rotor)
-  for (const element of await page.locator('.home-motion').all()) await expect(element).toHaveCSS('animation-play-state', 'paused')
-  await page.waitForTimeout(300)
-  expect(await transform(rotor)).toBe(frozen)
-  await page.getByRole('tab', { name: 'Consultancy' }).click()
-  const document = page.locator('.home-document')
-  const documentBefore = await transform(document)
-  await page.waitForTimeout(250)
-  expect(await transform(document)).toBe(documentBefore)
-  await page.getByRole('button', { name: 'Play animations', exact: true }).click()
-  await expect.poll(() => transform(rotor)).not.toBe(frozen)
+test('homepage motion runs without pause or play buttons', async ({ page }) => {
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 900 })
+    await page.goto('/')
+    await expect(page.locator('.home-motion-toggle')).toHaveCount(0)
+    await expect(page.getByRole('button', { name: /(?:pause|play) animations/i })).toHaveCount(0)
+    await expect(page.locator('#windthink-homepage')).toHaveAttribute('data-motion', 'running')
+  }
 })
 
 test('system reduced motion disables motion and parallax without hiding content', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/')
   await expect(page.locator('#windthink-homepage')).toHaveAttribute('data-motion', 'paused')
-  await expect(page.getByRole('button', { name: 'Motion disabled by reduced-motion preference' })).toBeDisabled()
+  await expect(page.locator('.home-motion-toggle')).toHaveCount(0)
   for (const item of await page.locator('.home-motion').all()) await expect(item).toHaveCSS('animation-name', 'none')
   await page.getByRole('tab', { name: 'Engineering' }).click()
   await expect(page.getByRole('tabpanel')).toHaveAttribute('data-scene', 'engineering')
   await page.emulateMedia({ reducedMotion: 'no-preference' })
-  await expect(page.getByRole('button', { name: 'Pause animations', exact: true })).toBeEnabled()
   await expect(page.locator('#windthink-homepage')).toHaveAttribute('data-motion', 'running')
 })
 
-test('visibility changes pause motion without losing the user pause choice', async ({ page }) => {
+test('visibility changes pause motion while respecting reduced-motion preferences', async ({ page }) => {
   await page.goto('/')
   const visibility = async hidden => page.evaluate(value => {
     Object.defineProperty(document, 'hidden', { configurable: true, get: () => value })
@@ -59,12 +50,13 @@ test('visibility changes pause motion without losing the user pause choice', asy
   await visibility(true)
   await expect(page.locator('#windthink-homepage')).toHaveAttribute('data-motion', 'paused')
   const rotor = page.locator('.home-turbine--hero [data-home-rotor]')
+  await rotor.evaluate(node => Promise.all(node.getAnimations().map(animation => animation.ready)))
   const frozen = await transform(rotor)
   await page.waitForTimeout(200)
   expect(await transform(rotor)).toBe(frozen)
   await visibility(false)
   await expect(page.locator('#windthink-homepage')).toHaveAttribute('data-motion', 'running')
-  await page.getByRole('button', { name: 'Pause animations', exact: true }).click()
+  await page.emulateMedia({ reducedMotion: 'reduce' })
   await visibility(true)
   await visibility(false)
   await expect(page.locator('#windthink-homepage')).toHaveAttribute('data-motion', 'paused')
@@ -111,7 +103,7 @@ test('touch selects artwork without navigating away or enabling parallax', async
   } finally { await context.close() }
 })
 
-test('mouse parallax is clamped, wide-screen only and resets on pause', async ({ page }) => {
+test('mouse parallax is clamped, wide-screen only and resets for reduced motion', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto('/')
   await expect(page.locator('#home-services')).toHaveAttribute('data-home-reveal', 'visible')
@@ -121,10 +113,10 @@ test('mouse parallax is clamped, wide-screen only and resets on pause', async ({
   const offsets = await root.evaluate(node => ['x', 'y'].map(axis => parseFloat(getComputedStyle(node).getPropertyValue(`--home-parallax-${axis}`))))
   expect(Math.abs(offsets[0])).toBeLessThanOrEqual(3.5)
   expect(Math.abs(offsets[1])).toBeLessThanOrEqual(2.5)
-  await page.getByRole('button', { name: 'Pause animations', exact: true }).click()
+  await page.emulateMedia({ reducedMotion: 'reduce' })
   await expect(root).toHaveCSS('--home-parallax-x', '0px')
   await expect(root).toHaveCSS('--home-parallax-y', '0px')
-  await page.getByRole('button', { name: 'Play animations', exact: true }).click()
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
   await page.setViewportSize({ width: 768, height: 900 })
   await page.mouse.move(730, 450)
   await expect(root).toHaveCSS('--home-parallax-x', '0px')
@@ -139,8 +131,8 @@ test('SVG references are local and unique and entrance transitions leave the her
   })
   expect(result).toEqual({ unique: true, local: true })
   await expect(page.locator('.home-hero h1')).toHaveCSS('animation-name', 'none')
-  await page.locator('.home-next').scrollIntoViewIfNeeded()
-  await expect(page.locator('.home-next')).toHaveAttribute('data-home-reveal', 'visible')
+  await page.locator('.home-proof').scrollIntoViewIfNeeded()
+  await expect(page.locator('.home-proof')).toHaveAttribute('data-home-reveal', 'visible')
 })
 
 test('home controls survive leaving, returning and reloading the route', async ({ page }) => {
@@ -154,8 +146,8 @@ test('home controls survive leaving, returning and reloading the route', async (
     await page.goBack()
     await expect(page.locator('#windthink-homepage')).toBeVisible()
     await page.reload()
-    await page.getByRole('button', { name: 'Pause animations', exact: true }).click()
-    await expect(page.locator('#windthink-homepage')).toHaveAttribute('data-motion', 'paused')
+    await expect(page.locator('#windthink-homepage')).toHaveAttribute('data-motion', 'running')
+    await expect(page.locator('.home-motion-toggle')).toHaveCount(0)
     await page.getByRole('tab', { name: 'Engineering' }).click()
     await expect(page.getByRole('tabpanel')).toHaveAttribute('data-scene', 'engineering')
   }
@@ -170,10 +162,13 @@ for (const width of [1440, 390]) {
       if (response.url().includes('/assets/') && response.status() >= 400) missingAssets.push(response.url())
     })
     await page.goto('/')
-    await page.getByRole('button', { name: 'Pause animations', exact: true }).click()
+    await page.emulateMedia({ reducedMotion: 'reduce' })
     for (const name of ['Energy', 'Engineering', 'Consultancy']) {
       await page.getByRole('tab', { name, exact: true }).click()
-      const panel = page.getByRole('tabpanel')
+      // Keep scrolling from hovering a different tab under the stationary pointer.
+      await page.mouse.move(0, 0)
+      const panel = page.getByRole('tabpanel', { name, exact: true })
+      await expect(panel).toBeVisible()
       await panel.scrollIntoViewIfNeeded()
       const bounds = await panel.boundingBox()
       expect(bounds.width).toBeGreaterThan(200)
@@ -194,11 +189,7 @@ test('capture a short homepage motion recording', async ({ browser }) => {
   try {
     await page.goto(base + '/')
     await page.waitForTimeout(2500)
-    await page.getByRole('button', { name: 'Pause animations', exact: true }).click()
-    await page.waitForTimeout(700)
-    await page.getByRole('button', { name: 'Play animations', exact: true }).click()
-    await page.waitForTimeout(900)
-    await page.locator('.home-hero-actions .btn').click()
+    await page.locator('.home-hero-actions .btn-solid').click()
     await page.waitForTimeout(1800)
     for (const name of ['Engineering', 'Consultancy', 'Energy']) {
       await page.getByRole('tab', { name, exact: true }).click()

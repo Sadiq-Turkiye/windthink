@@ -1,0 +1,33 @@
+.page-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin-top: 28px;
+}
+.page-hero-actions > a.btn.hero-action {
+  flex: 0 1 200px;
+  width: 200px;
+  max-width: 100%;
+  height: 46px;
+  min-height: 46px;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 16px;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: left;
+  white-space: normal;
+  border: 1px solid var(--ink);
+  border-radius: 3px;
+}
+.page-hero-actions > .hero-action.btn-solid { background: var(--ink); color: #fff; }
+.page-hero-actions > .hero-action.btn-ghost { background: #fff; color: var(--ink); box-shadow: none; }
+.page-hero-actions > .hero-action.btn-solid:hover { background: #42416b; }
+.page-hero-actions > .hero-action.btn-ghost:hover { background: #f0f1f9; }
+.page-hero-actions > .hero-action svg { width: 19px; height: 19px; }
+@media (max-width: 580px) {
+  .page-hero-actions > a.btn.hero-action { flex-basis: 100%; width: 100%; }
+}

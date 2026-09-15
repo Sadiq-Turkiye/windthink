@@ -19,7 +19,11 @@ for (const width of [1440, 1024, 768, 390, 320]) {
     await expect(page.locator('.partner-intro-copy h2')).toContainText('Specialist expertise.')
     if (width > 580) {
       expect(Math.abs(illustration.x - heroText.x)).toBeLessThan(2)
-      expect(Math.abs(copy.x - heroImage.x)).toBeLessThan(2)
+      if (width > 1100) expect(Math.abs(copy.x - heroImage.x)).toBeLessThan(2)
+      else {
+        expect(Math.abs(heroText.x - heroImage.x)).toBeLessThan(2)
+        expect(heroImage.y).toBeGreaterThan(heroText.y + heroText.height)
+      }
       expect(illustration.x + illustration.width).toBeLessThan(copy.x)
       expect(copy.y).toBeGreaterThan(heroImage.y + heroImage.height)
     } else {

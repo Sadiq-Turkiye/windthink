@@ -15,7 +15,8 @@ for (const [width, height] of [[1920, 1080], [1440, 900], [1024, 900], [768, 900
     await expect(page.locator('.home-portfolio')).toContainText('2+ GW')
     await expect(page.locator('.energy-object')).toHaveCount(0)
     await page.evaluate(() => document.fonts.ready)
-    await page.getByRole('button', { name: 'Pause animations', exact: true }).click()
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await expect(page.locator('.home-motion-toggle')).toHaveCount(0)
     await expect(page.locator('.home-hero-image img')).toHaveAttribute('fetchpriority', 'high')
     for (const image of await page.locator('.home-page img:visible').all()) {
       await image.scrollIntoViewIfNeeded()
@@ -44,12 +45,12 @@ for (const [width, height] of [[1920, 1080], [1440, 900], [1024, 900], [768, 900
 
     const nav = page.getByRole('navigation', { name: 'Main' })
     if (width < 1100) await page.getByRole('button', { name: 'Toggle menu' }).click()
-    await expect(nav.getByRole('link', { name: 'HOME', exact: true })).toHaveAttribute('aria-current', 'page')
-    await nav.getByRole('link', { name: 'CORPORATE', exact: true }).click()
-    await expect(page).toHaveURL(/\/corporate$/)
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Corporate')
+    await expect(nav.getByRole('link', { name: 'Home', exact: true })).toHaveAttribute('aria-current', 'page')
+    await nav.getByRole('link', { name: 'About Us', exact: true }).click()
+    await expect(page).toHaveURL(/\/about$/)
+    await expect(page.locator('.hero-about')).toBeVisible()
     if (width < 1100) await page.getByRole('button', { name: 'Toggle menu' }).click()
-    await nav.getByRole('link', { name: 'HOME', exact: true }).click()
+    await nav.getByRole('link', { name: 'Home', exact: true }).click()
     await expect(page).toHaveURL(/\/$/)
     await expect(page.locator('.home-page')).toBeVisible()
     expect(errors).toEqual([])
@@ -82,7 +83,7 @@ test('home featured projects preserve the published facts and open their details
 
 test('home actions, logo links and breadcrumbs reach their destinations', async ({ page }) => {
   await page.goto('/')
-  await page.locator('.home-hero-actions .btn').click()
+  await page.locator('.home-hero-actions .btn-solid').click()
   await expect(page).toHaveURL(/#home-services$/)
   await expect(page.locator('#home-services-heading')).toBeInViewport()
   for (const selector of ['.home-services .home-text-link']) {
@@ -93,13 +94,13 @@ test('home actions, logo links and breadcrumbs reach their destinations', async 
   await page.goto('/')
   await page.locator('.home-projects > a').click()
   await expect(page).toHaveURL(/\/references$/)
-  for (const selector of ['.home-hero-actions .home-text-link', '.home-next-link']) {
+  for (const selector of ['.home-hero-actions .btn-ghost']) {
     await page.goto('/')
     await page.locator(selector).click()
     await expect(page).toHaveURL(/\/contact#contact$/)
     await expect(page.locator('#service')).toHaveValue('')
   }
-  for (const route of ['/services', '/services/wind-energy', '/corporate']) {
+  for (const route of ['/services/wind-energy', '/corporate']) {
     await page.goto(route)
     await page.getByRole('navigation', { name: 'Breadcrumb' }).getByRole('link', { name: 'Home' }).click()
     await expect(page.locator('.home-page')).toBeVisible()

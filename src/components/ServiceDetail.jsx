@@ -1,5 +1,6 @@
 import { ArrowRight, FileSearch, Settings, ClipboardCheck } from 'lucide-react'
 import { SERVICE_MEDIA, relatedService, serviceEnquiryPath, serviceImagePath } from '../data/servicePages.js'
+import HeroActions from './HeroActions.jsx'
 
 export function ServiceImage({ image, className = '', priority = false, sizes }) {
   return <div className={'service-detail-image ' + className}>
@@ -21,10 +22,10 @@ export default function ServiceDetail({ service }) {
         <h1 className={service.name.length > 28 ? 'is-long-title' : undefined}>{service.headingLines ? service.headingLines.map(line => <span className="service-title-line" key={line}>{line}{' '}</span>) : service.name}</h1>
         <p className="service-detail-subtitle">{service.subtitle}</p>
         <p className="service-detail-description">{service.description}</p>
-        <div className="service-detail-actions">
-          <a className="btn btn-solid" href={enquiry}>Discuss your project <ArrowRight size={17} /></a>
-          <a className="service-scope-link" href="#scope">Explore our scope <ArrowRight size={17} /></a>
-        </div>
+        <HeroActions className="service-detail-actions"
+          primary={{ label: 'Discuss your project', href: enquiry }}
+          secondary={{ label: 'Explore our scope', href: '#scope' }}
+        />
       </div>
       <ServiceImage image={service.hero} className="service-detail-hero-image" priority />
     </section>
@@ -47,7 +48,6 @@ export default function ServiceDetail({ service }) {
 
     <section className="service-approach" aria-labelledby="approach-heading">
       <div className="container">
-        <p className="eyebrow">Our engineering approach</p>
         <h2 id="approach-heading">{service.approachTitle || 'Expertise through every project stage.'}</h2>
         <ol className="service-approach-steps">
           {service.steps.map((step, index) => {
@@ -78,11 +78,5 @@ export default function ServiceDetail({ service }) {
       </div>
     </section>
 
-    <section className="service-detail-cta">
-      <div className="container">
-        <div><p className="eyebrow">Let's move your project forward</p><h2>{service.ctaTitle || "Let's discuss your next project."}</h2></div>
-        <a className="btn btn-solid" href={enquiry}>Discuss your project <ArrowRight size={18} /></a>
-      </div>
-    </section>
   </article>
 }

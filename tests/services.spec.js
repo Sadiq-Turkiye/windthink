@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test'
+import AxeBuilder from '@axe-core/playwright'
 import { getServicePage, servicePath } from '../src/data/servicePages.js'
 import { SERVICE_CATALOGUE, SERVICE_CATEGORIES } from '../src/data/services.js'
 
@@ -8,8 +9,32 @@ for (const width of [1440, 1024, 768, 390, 320]) {
     await page.goto('/services')
     await page.evaluate(() => document.fonts.ready)
     await expect(page.locator('h1')).toHaveText('Our services')
+    await expect(page.locator('.services-overview .service-breadcrumb')).toHaveCount(0)
+    for (const label of ['Engineering & consultancy', 'Our expertise', 'Our engineering approach']) {
+      await expect(page.locator('.services-overview').getByText(label, { exact: true })).toHaveCount(0)
+    }
+    await expect(page.locator('#expertise-heading')).toHaveText('11 services. One engineering partner.')
+    await expect(page.locator('#services-approach-heading')).toHaveText('Support from concept to completion.')
+    const approach = page.locator('.services-overview .service-approach')
+    await expect(approach).toHaveCSS('background-color', 'rgb(255, 255, 255)')
+    await expect(approach.locator('h2')).toHaveCSS('color', 'rgb(38, 37, 79)')
+    for (const icon of await approach.locator('.service-approach-icon').all()) {
+      await expect(icon).toHaveCSS('color', 'rgb(38, 37, 79)')
+      await expect(icon).toHaveCSS('border-color', 'rgb(142, 147, 172)')
+    }
+    for (const paragraph of await approach.locator('p').all()) await expect(paragraph).toHaveCSS('color', 'rgb(104, 110, 145)')
+    for (const step of await approach.locator('li + li').all()) await expect(step).toHaveCSS('border-color', 'rgb(224, 226, 238)')
     await expect(page.locator('.service-card')).toHaveCount(11)
     await expect(page.locator('.service-help')).toHaveCount(1)
+    const heroActions = page.locator('.services-overview-hero .service-detail-actions')
+    await expect(heroActions.locator('.lucide-arrow-right')).toHaveCount(2)
+    await expect(heroActions.locator('.lucide-arrow-down')).toHaveCount(0)
+    for (const icon of await heroActions.locator('svg').all()) {
+      await expect(icon).toHaveCSS('width', '19px')
+      await expect(icon).toHaveCSS('height', '19px')
+      await expect(icon).toHaveAttribute('aria-hidden', 'true')
+    }
+    if (width === 1440 || width === 390) await heroActions.screenshot({ path: `artifacts/services-hero-arrows-${width}.png` })
     await expect(page.locator('.services-overview-hero-image img')).toHaveAttribute('fetchpriority', 'high')
     for (const image of await page.locator('.services-overview img').all()) {
       await image.scrollIntoViewIfNeeded()
@@ -26,9 +51,22 @@ for (const width of [1440, 1024, 768, 390, 320]) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
     await expect(page.locator('.energy-object, .service-stats, .services-intro')).toHaveCount(0)
     await page.evaluate(() => window.scrollTo(0, 0))
-    if (width === 1440 || width === 390) await page.screenshot({path:`artifacts/services-${width}.png`,fullPage:true})
+    if (width === 1440 || width === 390) {
+      await page.screenshot({ path: `artifacts/services-${width}.png`, fullPage: true })
+      await approach.screenshot({ path: `artifacts/services-light-approach-${width}.png` })
+    }
   })
 }
+
+test('light overview approach passes accessibility checks', async ({ page }) => {
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 900 })
+    await page.goto('/services')
+    await page.locator('.service-approach').scrollIntoViewIfNeeded()
+    const results = await new AxeBuilder({ page }).include('.service-approach').withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze()
+    expect(results.violations).toEqual([])
+  }
+})
 
 test('all services open the matching details', async ({ page }) => {
   await page.goto('/services')
@@ -43,7 +81,7 @@ test('all services open the matching details', async ({ page }) => {
     await expect(page.getByRole('dialog')).toHaveCount(0)
     await page.goBack()
   }
-  await page.locator('.service-detail-cta').getByRole('link', {name:'Discuss your project'}).click()
+  await page.locator('.page-hero-actions').getByRole('link', {name:'Discuss your project'}).click()
   await expect(page).toHaveURL(/contact#contact$/)
 })
 
@@ -96,7 +134,7 @@ test('service filters support keyboard, refresh, history and legacy anchors', as
 })
 
 test('overview enquiries open the contact form without a preselected service', async ({ page }) => {
-  for (const selector of ['.services-overview-hero', '.service-help', '.service-detail-cta']) {
+  for (const selector of ['.services-overview-hero', '.service-help']) {
     await page.goto('/services')
     await page.locator(selector).getByRole('link', { name: /Discuss your project|Let's talk/ }).click()
     await expect(page).toHaveURL(/contact#contact$/)

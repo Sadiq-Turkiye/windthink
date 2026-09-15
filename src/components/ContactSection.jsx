@@ -15,8 +15,8 @@ function validate(values) {
   if (!values.name.trim()) errors.name = 'Please enter your name.'
   if (!values.email.trim()) errors.email = 'Please enter your email address.'
   else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(values.email.trim())) errors.email = 'Please enter a valid email address.'
-  if (!values.message.trim()) errors.message = 'Please tell us briefly about your project.'
-  else if (values.message.trim().length < 10) errors.message = 'Please add a little more detail.'
+  if (!values.company.trim()) errors.company = 'Please enter your company name.'
+  if (!ENQUIRY_SERVICES.includes(values.service)) errors.service = 'Please select a service.'
   if (!values.consent) errors.consent = 'Please agree to the use of your details to respond to your enquiry.'
   return errors
 }
@@ -62,10 +62,6 @@ export default function ContactSection() {
       <div className="container">
         <div className="section-head">
           <h2>Start a conversation</h2>
-          <p className="kicker">
-            SAME EXPERTISE. A BRIGHTER TOMORROW.
-            <span className="dash" />
-          </p>
         </div>
 
         <div className="contact-grid">
@@ -111,13 +107,6 @@ export default function ContactSection() {
                 })}
               </div>
 
-              <p className="info-foot">
-                PEOPLE
-                <br />
-                TECHNOLOGY
-                <br />
-                A CLEANER TOMORROW
-              </p>
             </div>
           </aside>
 
@@ -145,12 +134,13 @@ export default function ContactSection() {
               </div>
 
               <div className="field-row">
-                <div className="field">
-                  <label htmlFor="company">Company</label>
+                <div className={fieldClass('company')}>
+                  <label htmlFor="company">Company <span className="required-mark">*</span></label>
                   <div className="input-wrap"><Building2 aria-hidden="true" />
-                  <input id="company" name="company" type="text" placeholder="Company name" autoComplete="organization"
+                  <input id="company" name="company" type="text" placeholder="Company name" autoComplete="organization" required aria-invalid={Boolean(errors.company)} aria-describedby={errors.company ? 'company-error' : undefined}
                     value={values.company} onChange={update('company')} />
                   </div>
+                  {errors.company && <small className="err" id="company-error">{errors.company}</small>}
                 </div>
 
                 <div className="field">
@@ -167,25 +157,25 @@ export default function ContactSection() {
                 </div>
               </div>
 
-              <div className="field">
-                <label htmlFor="service">Services</label>
+              <div className={fieldClass('service')}>
+                <label htmlFor="service">Services <span className="required-mark">*</span></label>
                 <div className="select-wrap input-wrap">
                   <BriefcaseBusiness aria-hidden="true" />
-                  <select id="service" name="service" value={values.service} onChange={update('service')}>
+                  <select id="service" name="service" required aria-invalid={Boolean(errors.service)} aria-describedby={errors.service ? 'service-error' : undefined} value={values.service} onChange={update('service')}>
                     <option value="">Select a service</option>
                     {ENQUIRY_SERVICES.map(service => <option key={service} value={service}>{service}</option>)}
                   </select>
                   <Caret />
                 </div>
+                {errors.service && <small className="err" id="service-error">{errors.service}</small>}
               </div>
 
-              <div className={fieldClass('message')}>
-                <label htmlFor="message">Project description <span className="required-mark">*</span></label>
+              <div className="field">
+                <label htmlFor="message">Project description</label>
                 <div className="input-wrap textarea-wrap"><PencilLine aria-hidden="true" />
-                <textarea id="message" name="message" rows="5" placeholder="Describe your project." required aria-invalid={Boolean(errors.message)}
+                <textarea id="message" name="message" rows="5" placeholder="Describe your project."
                   value={values.message} onChange={update('message')} />
                 </div>
-                {errors.message && <small className="err">{errors.message}</small>}
               </div>
 
               <label className={errors.consent ? 'check has-error' : 'check'}>
@@ -196,11 +186,10 @@ export default function ContactSection() {
               {errors.consent && <small className="err err-block">{errors.consent}</small>}
 
               <div className="form-foot">
-                <button type="submit" className="btn btn-solid btn-send" aria-describedby="send-note">
+                <button type="submit" className="btn btn-solid btn-send">
                   SEND MESSAGE
                   <ArrowRight />
                 </button>
-                <p className="form-note" id="send-note">Opens a pre-filled draft in your email app.</p>
               </div>
 
               {sent && (

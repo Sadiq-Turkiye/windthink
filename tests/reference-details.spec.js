@@ -10,6 +10,8 @@ for (const width of [1440, 390]) {
       await page.locator('.project-card').nth(index).click()
       const dialog = page.getByRole('dialog')
       await expect(dialog).toBeVisible()
+      await expect(dialog.locator('.project-detail-figure figcaption')).toHaveCount(0)
+      await expect(dialog.locator('.project-detail-figure img')).toHaveAttribute('alt', detail.image.alt)
       await expect(dialog).toHaveAccessibleName(detail.title)
       await expect(dialog.locator('.reference-client')).toHaveText(detail.client)
       if (detail.logo) {

@@ -12,6 +12,8 @@ import './styles/partners.css'
 import './styles/references.css'
 import './styles/quick-contact.css'
 import './styles/service-detail.css'
+import './styles/hero-layout.css'
+import './styles/about.css'
 
 createRoot(document.getElementById('root')).render(
   <React.StrictMode>

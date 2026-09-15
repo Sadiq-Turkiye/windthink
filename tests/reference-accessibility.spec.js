@@ -10,8 +10,7 @@ for (const width of [1440, 390]) {
       await card.scrollIntoViewIfNeeded()
       await expect(card).toHaveCSS('opacity', '1')
     }
-    await page.locator('.reference-expertise').scrollIntoViewIfNeeded()
-    for (const item of await page.locator('.reference-expertise li').all()) await expect(item).toHaveCSS('opacity', '1')
+    await expect(page.locator('.reference-expertise')).toHaveCount(0)
     const grid = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze()
     expect(grid.violations.map(item => ({ id: item.id, nodes: item.nodes.map(node => ({ target: node.target, summary: node.failureSummary })) }))).toEqual([])
     await page.locator('.project-card').nth(4).click()
