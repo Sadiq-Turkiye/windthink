@@ -14,6 +14,7 @@ import './styles/quick-contact.css'
 import './styles/service-detail.css'
 import './styles/hero-layout.css'
 import './styles/about.css'
+import './styles/polish.css'
 
 createRoot(document.getElementById('root')).render(
   <React.StrictMode>

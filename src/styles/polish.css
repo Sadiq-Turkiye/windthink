@@ -1,0 +1,109 @@
+/* Shared reading rhythm and finishing details across the public pages. */
+:root {
+  --muted: #626982;
+  --section-space: clamp(32px, 4vw, 56px);
+}
+
+/* Justify prose, with a natural final line and hyphenation for narrow columns. */
+:is(main, .reference-modal) :is(
+  .intro,
+  .services-overview-description,
+  .service-detail-description,
+  .who p,
+  .partner-intro-copy > p,
+  .partner-summary,
+  .service-summary,
+  .service-help p,
+  .service-feature p,
+  .corporate-intro,
+  .corporate-link-card p,
+  .corporate-company-copy > p:not(.eyebrow),
+  .reference-description p:not(.reference-client)
+) {
+  text-align: justify;
+  text-align-last: start;
+  text-justify: inter-word;
+  hyphens: auto;
+  hyphenate-limit-chars: 7 3 3;
+  overflow-wrap: break-word;
+  line-height: 1.6;
+}
+
+/* Hero rows retain their shared alignment; short supporting copy stays compact. */
+main .hero.hero-aligned .intro { line-height: 1.5; }
+main :is(h2, h3) { text-wrap: balance; }
+main :is(.service-detail-subtitle, .services-overview-subtitle, .corporate-subtitle) {
+  text-wrap: pretty;
+}
+main :is(.about-timeline p, .service-approach-steps p, .benefits p) {
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+main :is(.partner-summary, .benefits p) { font-size: 16px; }
+main :is(.service-scope-body ul, .reference-description ul) { line-height: 1.7; }
+main :is(.service-scope-body li, .reference-description li) + li { margin-top: 6px; }
+
+/* Consistent section breathing room without changing the page structure. */
+main :is(
+  .services-catalogue,
+  .service-detail-scope,
+  .service-feature,
+  .corporate-directory,
+  .corporate-company,
+  .corporate-stats,
+  .service-approach,
+  .partner-section,
+  .why,
+  .references.section,
+  .contact.section
+) { padding-block: var(--section-space); }
+main .who { padding-block: 16px var(--section-space); }
+main .service-related { padding-block: 28px; border-top: 1px solid var(--line); }
+main .service-catalogue-grid { gap: 24px; }
+main :is(.services-overview .service-card, .service-help, .service-scope-card, .corporate-link-card, .original-partner, .project-card) {
+  border-radius: 8px;
+}
+main :is(.services-overview .service-body, .service-scope-body, .corporate-link-body) {
+  padding: 22px 24px 24px;
+}
+main .service-body .service-name { line-height: 1.3; }
+main .service-body .service-summary { max-width: none; }
+main :is(.service-num, .service-detail-index, .corporate-index) { margin-bottom: 9px; }
+main .service-body .explore { font-size: 12px; font-weight: 500; }
+main .original-partner .partner-region { color: #626982; font-size: 11px; }
+main .original-partner .partner-visit { font-size: 11px; }
+main .original-partner .partner-foot { flex-wrap: wrap; }
+
+/* Keep contact fields and their supporting text easy to distinguish. */
+.enquiry-form .field :is(input, select, textarea) { border-color: #bfc4d4; }
+.enquiry-form .field :is(input, textarea)::placeholder { color: #6d7287; }
+.enquiry-form .has-error :is(input, select, textarea) { border-color: #a23242; }
+
+/* The footer now ends cleanly after the directory and contact information. */
+.site-footer { padding-block: 48px; }
+.footer-grid > * { min-width: 0; }
+.site-footer .footer-brand p { line-height: 1.7; }
+.site-footer .footer-col h4 { font-size: 12px; margin-bottom: 18px; }
+.site-footer .footer-col li { font-size: 14px; line-height: 1.7; margin-bottom: 8px; }
+.site-footer .footer-col a { display: inline-block; padding-block: 3px; overflow-wrap: anywhere; }
+.site-footer .footer-contact li { gap: 12px; align-items: flex-start; }
+.site-footer .footer-contact .ico { padding-top: 6px; }
+.site-footer .socials { gap: 12px; }
+.site-footer .socials a {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #ffffff45;
+  border-radius: 50%;
+}
+.site-footer a:hover { color: #fff; }
+.site-footer .footer-col a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.site-footer a:focus-visible { outline-color: #fff; }
+
+@media (max-width: 700px) {
+  main :is(.services-overview .service-body, .service-scope-body, .corporate-link-body) { padding: 20px; }
+  main .service-catalogue-grid { gap: 20px; }
+  .site-footer { padding-block: 36px; }
+  .site-footer .footer-grid { row-gap: 32px; }
+}

@@ -17,6 +17,7 @@ const origin = process.env.VITE_SITE_URL || env.VITE_SITE_URL || 'https://wind-t
 if (!/^https?:$/.test(new URL(origin).protocol)) throw new Error('VITE_SITE_URL must be an HTTP(S) URL')
 const manifest = JSON.parse(await readFile(path.join(root, 'dist/.vite/manifest.json'), 'utf8'))
 const entry = manifest['index.html']
+const appShell = await readFile(path.join(root, 'dist/index.html'), 'utf8')
 const server = await createServer({
   root,
   server: { middlewareMode: true },
@@ -89,12 +90,20 @@ ${(entry.css || []).map(css => '<link rel="stylesheet" href="/' + escape(css) + 
     await writeFile(path.join(directory, 'index.html'), html)
     if (route !== '/') await writeFile(path.join(root, 'dist', route + '.html'), html)
   }
+  // Give the remaining public routes real entry files on static hosts.
+  for (const route of ['about', 'partners', 'contact']) {
+    const directory = path.join(root, 'dist', route)
+    await mkdir(directory, { recursive: true })
+    await writeFile(path.join(directory, 'index.html'), appShell)
+    await writeFile(path.join(root, 'dist', route + '.html'), appShell)
+  }
   const urls = ['/', '/about', '/corporate', '/services', '/partners', '/references', '/contact', ...PROJECTS.map(projectPath), ...SERVICE_PAGES.map(servicePath)]
   await writeFile(path.join(root, 'dist/sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + urls.map(url => '<url><loc>' + escape(new URL(url, origin).href) + '</loc></url>').join('') + '</urlset>')
   console.log('Pre-rendered References and ' + PROJECTS.length + ' project pages, with metadata and sitemap.')
   console.log('Pre-rendered the Services overview and ' + SERVICE_PAGES.length + ' service detail pages.')
   console.log('Pre-rendered the Corporate overview.')
   console.log('Pre-rendered the Home page.')
+  console.log('Created static entry files for About, Partners and Contact.')
 } finally {
   await server.close()
 }

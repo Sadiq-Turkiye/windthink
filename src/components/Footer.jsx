@@ -64,10 +64,6 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="footer-bar">
-          <p>Copyright &copy; 2026 Wind-Think. All rights reserved.</p>
-          <a href="mailto:info@wind-think.com?subject=Privacy%20policy%20enquiry">Privacy Policy</a>
-        </div>
       </div>
     </footer>
   )
