@@ -44,7 +44,7 @@ function Hero({ page }) {
   </section>
 }
 function About() { return <>
-  <section className="container who" id="who"><WhoVisual /><div><h1 className="who-title">Who we are</h1><p>WIND THINK is an engineering service provider specialised in energy projects. Our goal is to be the one-stop shop for engineering services across the complete project lifecycle.</p><p>We combine wind assessment, electrical, civil, structural, geotechnical and financial expertise to turn complex requirements into realistic, buildable solutions.</p></div></section>
+  <section className="container who" id="who"><div><h1 className="who-title">Who we are</h1><p>WIND THINK is an engineering service provider specialised in energy projects. Our goal is to be the one-stop shop for engineering services across the complete project lifecycle.</p><p>We combine wind assessment, electrical, civil, structural, geotechnical and financial expertise to turn complex requirements into realistic, buildable solutions.</p></div><WhoVisual /></section>
   <AboutTimeline />
   <WorldMap />
   <LifecycleBand />
