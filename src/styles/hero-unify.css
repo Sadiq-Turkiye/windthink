@@ -65,9 +65,9 @@ section.container:is(.services-overview-hero, .service-detail-hero, .corporate-h
 
 /* References hero: "+5 GW" counter in the space beside the heading. */
 .hero.hero-aligned.hero-references { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
-.gw-counter { --gw-size: 150px; display: grid; justify-items: center; gap: 14px; color: var(--ink); padding: 18px 28px 20px; border-left: 1px solid var(--line); }
+.gw-counter { --gw-size: 104px; display: grid; justify-items: center; gap: 14px; color: var(--ink); padding: 18px 28px 20px; border-left: 1px solid var(--line); }
 .gw-figure { display: flex; align-items: center; gap: 4px; line-height: .9; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.gw-figure .gw-plus, .gw-figure .gw-unit { font-size: calc(var(--gw-size) * .34); font-weight: 500; color: #424f68; line-height: 1; }
+.gw-figure .gw-plus, .gw-figure .gw-unit { font-size: calc(var(--gw-size) * .42); font-weight: 500; color: #424f68; line-height: 1; }
 .gw-figure .gw-value { font-size: var(--gw-size); font-weight: 600; letter-spacing: -.04em; line-height: .9; display: inline-block; min-width: .6em; text-align: center; animation: gw-in .45s ease-out both; }
 .gw-steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; width: 100%; max-width: 220px; }
 .gw-steps span { height: 4px; border-radius: 2px; background: var(--line); transition: background-color .35s ease; }
@@ -75,8 +75,8 @@ section.container:is(.services-overview-hero, .service-detail-hero, .corporate-h
 .gw-caption { margin: 0; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #8d9baa; }
 @keyframes gw-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .gw-figure .gw-value { animation: none; } .gw-steps span { transition: none; } }
-@media (max-width: 1439px) { .gw-counter { --gw-size: 120px; } }
+@media (max-width: 1439px) { .gw-counter { --gw-size: 92px; } }
 @media (max-width: 1100px) {
   .hero.hero-aligned.hero-references { grid-template-columns: minmax(0, 1fr); }
-  .gw-counter { --gw-size: 96px; justify-self: start; justify-items: start; border-left: 0; padding: 0; }
+  .gw-counter { --gw-size: 80px; justify-self: start; justify-items: start; border-left: 0; padding: 0; }
 }
