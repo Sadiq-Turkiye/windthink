@@ -157,3 +157,8 @@ section.container:is(.services-overview-hero, .service-detail-hero, .corporate-h
 .partner-join-icon { height: 60px; margin-top: 10px; display: grid; place-items: center; }
 .partner-join-icon svg { width: 46px; height: 46px; padding: 10px; border-radius: 50%; background: var(--fill); color: #fff; transition: transform .2s; }
 .partner-join:hover .partner-join-icon svg { transform: rotate(90deg); }
+
+/* About Us opens directly with "Who we are" (no hero). */
+:root main.about-page .who { padding-top: 56px; }
+.about-page .who .who-title { font-size: 35px; line-height: 1.12; font-weight: 600; margin-bottom: 13px; }
+@media (max-width: 850px) { .about-page .who .who-title { font-size: 28px; } :root main.about-page .who { padding-top: 36px; } }
