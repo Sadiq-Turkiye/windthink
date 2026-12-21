@@ -27,5 +27,6 @@ export const CONTACT = {
   whatsappHref: '',
   email: 'info@wind-think.com',
   emailHref: 'mailto:info@wind-think.com',
-  directions: 'https://www.google.com/maps/search/?api=1&query=Arnavutk%C3%B6y%20%C4%B0stanbul'
+  // Route to the same point as the map pin on the Contact page.
+  directions: 'https://www.google.com/maps/dir/?api=1&destination=41.187002%2C28.741667&travelmode=driving'
 }

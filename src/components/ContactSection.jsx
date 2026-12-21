@@ -1,9 +1,10 @@
 import { useState } from 'react'
-import { UserRound, Mail as EmailIcon, Building2, Globe2, PencilLine, BriefcaseBusiness } from 'lucide-react'
+import { UserRound, Mail as EmailIcon, Building2, PencilLine, BriefcaseBusiness } from 'lucide-react'
 import { ArrowRight, Caret, Instagram, LinkedIn, Mail, Phone, Pin } from './Icons.jsx'
 import { CONTACT, SOCIALS } from '../data/site.js'
 import { COUNTRIES } from '../data/countries.js'
 import { ENQUIRY_SERVICES } from '../data/enquiryServices.js'
+import CountrySelect from './CountrySelect.jsx'
 import AnimatedTurbine from './AnimatedTurbine.jsx'
 import { getProject, projectPath } from '../data/projects.js'
 import { getServicePage } from '../data/servicePages.js'
@@ -145,15 +146,7 @@ export default function ContactSection() {
 
                 <div className="field">
                   <label htmlFor="country">Country</label>
-                  <div className="select-wrap input-wrap"><Globe2 className="field-icon" aria-hidden="true" />
-                    <select id="country" name="country" autoComplete="country" value={values.country} onChange={update('country')}>
-                      <option value="">Select your country</option>
-                      {COUNTRIES.map((country) => (
-                        <option key={country.code} value={country.code}>{country.name}</option>
-                      ))}
-                    </select>
-                    <Caret />
-                  </div>
+                  <CountrySelect id="country" name="country" value={values.country} onChange={code => update('country')({ target: { type: 'text', value: code } })} />
                 </div>
               </div>
 

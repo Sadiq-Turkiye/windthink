@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { ArrowUpRight } from './Icons.jsx'
+import { Navigation } from 'lucide-react'
 import { CONTACT } from '../data/site.js'
 
 /* Google Maps "Share -> Embed a map" iframe for the office address: keyless, drops a pin on the place. */
@@ -19,9 +19,9 @@ export default function MapSection() {
       <div className="container">
         <div className="section-head">
           <h2>Visit us in İstanbul</h2>
-          <a className="btn btn-ghost" href={CONTACT.directions} target="_blank" rel="noopener noreferrer">
+          <a className="btn btn-solid map-directions" href={CONTACT.directions} target="_blank" rel="noopener noreferrer" aria-label="Get directions to the WINDTHINK office in Google Maps (opens in a new tab)">
+            <Navigation aria-hidden="true" />
             Get directions
-            <ArrowUpRight />
           </a>
         </div>
 

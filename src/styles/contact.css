@@ -20,3 +20,9 @@
 
 .contact-hero .intro{color:#424f68}
 .map-section#office{scroll-margin-top:25px}
+/* Get directions: a clear primary action beside the map heading. */
+.map-section .section-head{align-items:center}
+.map-section .btn.map-directions{gap:10px;min-height:48px;padding:12px 22px;border-radius:8px;font-size:14px;font-weight:500;text-transform:none;transition:background-color .18s ease,box-shadow .18s ease,transform .18s ease}
+.map-section .btn.map-directions svg{width:18px;height:18px}
+.map-section .btn.map-directions:hover,.map-section .btn.map-directions:focus-visible{background:var(--fill-hover);border-color:var(--fill-hover);color:#fff;transform:translateY(-1px);box-shadow:0 8px 18px #20234426}
+@media(max-width:580px){.map-section .btn.map-directions{width:100%}}

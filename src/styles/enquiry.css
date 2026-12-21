@@ -24,5 +24,26 @@
 .enquiry-form .form-success{font-size:13.5px;line-height:1.6}
 /* Icons stay brand marks until a profile URL exists, so they must not read as links. */
 .socials .is-inert{display:inline-flex;cursor:default;color:inherit}
-.socials a:hover{opacity:.75}
+.socials a{transition:transform .18s ease}
+.socials a:hover,.socials a:focus-visible{transform:translateY(-3px) scale(1.1);color:#fff}
 @media(max-width:580px){.enquiry-form .form-foot{flex-direction:column;align-items:stretch;gap:14px}}
+.info-card a:hover,.info-card a:focus-visible{color:#fff}
+.info-row a{text-underline-offset:4px;text-decoration-thickness:1px}
+.info-row a:hover,.info-row a:focus-visible{text-decoration:underline}
+/* Searchable country picker. */
+.country-select .country-clear{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:36px;height:36px;display:grid;place-items:center;border:0;background:none;color:#8d9baa;border-radius:50%}
+.country-select .country-clear:hover,.country-select .country-clear:focus-visible{color:var(--ink);background:#f7f8fa}
+.country-select .country-clear svg{width:16px;height:16px}
+.enquiry-form .country-select input{width:100%;padding-right:44px;cursor:pointer}
+.enquiry-form .country-select.is-open input{cursor:text;border-color:#424f68;border-radius:3px 3px 0 0}
+.enquiry-form .country-select>.caret{position:absolute;top:24px;right:15px;pointer-events:none;transition:transform .18s ease}
+.country-select.is-open>.caret{transform:rotate(180deg)}
+.country-list{position:absolute;z-index:30;left:0;right:0;top:100%;margin:0;padding:6px 0;list-style:none;max-height:288px;overflow-y:auto;overscroll-behavior:contain;background:#fff;border:1px solid #424f68;border-top:0;border-radius:0 0 6px 6px;box-shadow:0 14px 30px #20234418}
+.country-group{padding:10px 16px 6px;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#8d9baa}
+.country-group:not(:first-child){margin-top:6px;border-top:1px solid var(--line);padding-top:14px}
+.country-option{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:42px;padding:9px 16px;font-size:15px;color:var(--ink);cursor:pointer}
+.country-option small{font-size:11px;font-weight:500;letter-spacing:.04em;color:#8d9baa}
+.country-option svg{width:16px;height:16px;color:#424f68}
+.country-option.is-active{background:#f2f4f7}
+.country-option.is-selected{font-weight:600}
+.country-empty{padding:14px 16px;font-size:14px;color:#8d9baa}
