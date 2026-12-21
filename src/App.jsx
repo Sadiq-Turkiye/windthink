@@ -62,9 +62,9 @@ function About() { return <>
       </div>)}
     </dl>
   </section>
-  <PartnerGrid />
-  <LifecycleBand />
   <WorldMap />
+  <LifecycleBand />
+  <PartnerGrid />
 </> }
 function PartnerGrid() {
   const partnerCards = useStaggeredReveal()
