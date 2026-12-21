@@ -96,3 +96,12 @@ main:has(.references) > .cta p { color:#424f68; }
 /* The 5 GW note sits on one line where there is room. */
 .references-head p { max-width:none; }
 @media (min-width:1300px) { .references-head p { white-space:nowrap; } }
+/* Logos centred in the white box and balanced to a similar visual size (trimmed artwork). */
+.references .project-grid > .project-card > .project-logo-slot { justify-content:center; align-items:center; height:96px; }
+.references .project-grid > .project-card .project-logo-slot .project-client-logo { width:auto; max-width:250px; object-fit:contain; object-position:center; }
+.references .project-grid > .project-card .logo-for-ivan-sedlo .project-client-logo { height:58px; }
+.references .project-grid > .project-card .logo-for-rohrsheim .project-client-logo { height:84px; }
+.references .project-grid > .project-card .logo-for-gaziosmanpasa .project-client-logo { height:54px; }
+.references .project-grid > .project-card .logo-for-sanko-lender .project-client-logo { height:26px; }
+.references .project-grid > .project-card .logo-for-volovets .project-client-logo { height:52px; }
+.references .project-grid > .project-card .logo-for-guney-1 .project-client-logo { height:33px; }

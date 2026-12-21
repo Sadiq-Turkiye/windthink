@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 
-// "+5 GW" for the References hero: the number counts 1 → 5 when it comes into view.
-// The pre-rendered page shows 5, so it reads correctly without JavaScript.
-export default function GigawattCounter({ to = 5, stepMs = 260 }) {
+// "+5 GW" for the References hero: counts 1 → 5, holds, then starts again while on screen.
+// The pre-rendered page shows 5, and visitors who prefer reduced motion see 5 without counting.
+export default function GigawattCounter({ to = 5, stepMs = 700, holdMs = 2200 }) {
   const ref = useRef(null)
   const [value, setValue] = useState(to)
 
@@ -10,30 +10,30 @@ export default function GigawattCounter({ to = 5, stepMs = 260 }) {
     const node = ref.current
     if (!node || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     let timer
-    let started = false
-    const run = () => {
-      started = true
-      let n = 1
+    let running = false
+    let n = 1
+
+    const tick = () => {
       setValue(n)
-      timer = setInterval(() => {
-        n += 1
-        setValue(n)
-        if (n >= to) clearInterval(timer)
-      }, stepMs)
+      const atEnd = n >= to
+      n = atEnd ? 1 : n + 1
+      timer = setTimeout(tick, atEnd ? holdMs : stepMs)
     }
-    setValue(1)
-    if (!('IntersectionObserver' in window)) { run(); return () => clearInterval(timer) }
+    const start = () => { if (running) return; running = true; n = 1; tick() }
+    const stop = () => { running = false; clearTimeout(timer); setValue(to) }
+
+    if (!('IntersectionObserver' in window)) { start(); return () => clearTimeout(timer) }
     const observer = new IntersectionObserver(entries => {
-      if (!started && entries.some(entry => entry.isIntersecting)) { observer.disconnect(); run() }
+      entries.forEach(entry => (entry.isIntersecting ? start() : stop()))
     }, { threshold: 0.4 })
     observer.observe(node)
-    return () => { observer.disconnect(); clearInterval(timer) }
-  }, [to, stepMs])
+    return () => { observer.disconnect(); clearTimeout(timer) }
+  }, [to, stepMs, holdMs])
 
   return (
     <div className="gw-counter" ref={ref} role="img" aria-label={`Over ${to} GW`}>
       <span className="gw-plus" aria-hidden="true">+</span>
-      <span className="gw-value" aria-hidden="true">{value}</span>
+      <span className="gw-value" key={value} aria-hidden="true">{value}</span>
       <span className="gw-unit" aria-hidden="true">GW</span>
     </div>
   )

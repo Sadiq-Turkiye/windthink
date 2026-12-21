@@ -4,7 +4,7 @@ import { projectPath } from '../data/projects.js'
 export default function ProjectCard({ project, filter = 'all', onOpen }) {
   const href = projectPath(project) + (filter === 'all' ? '' : '?service=' + encodeURIComponent(filter))
   return <a className="project-card" href={href} onClick={onOpen} aria-label={'View project: ' + project.name}>
-    <span className={'project-logo-slot logo-' + project.logoKind}>
+    <span className={'project-logo-slot logo-' + project.logoKind + ' logo-for-' + project.slug}>
       <img className="project-client-logo" src={project.logo} alt={project.logoAlt} loading="lazy" decoding="async" width="240" height="100" />
     </span>
     <div className="project-tags">
