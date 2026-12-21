@@ -19,7 +19,7 @@
   flex-shrink: 0;
   border: 1px solid #ffffff35;
   border-radius: 50%;
-  background: var(--ink);
+  background: var(--fill);
   color: #fff;
   box-shadow: 0 4px 14px #26254f24;
   transition: background-color .2s, box-shadow .2s;
@@ -37,7 +37,7 @@
   transform: translateY(-50%);
   padding: 10px 14px;
   border-radius: 4px;
-  background: var(--ink);
+  background: var(--fill);
   color: white;
   white-space: nowrap;
   font-size: 14px;

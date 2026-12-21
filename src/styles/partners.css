@@ -33,7 +33,7 @@
   .partner-lifecycle .lifecycle-steps:has(>div:last-child[data-reveal="visible"])>div:not(:last-child)::after{content:'';position:absolute;top:28px;left:calc(50% + 30px);width:calc(100% - 60px);height:2px;background:white;transform-origin:left center;pointer-events:none;animation:lifecycle-link-sweep 8s ease-in-out calc(1s + var(--step-delay)) infinite both}
 }
 @keyframes lifecycle-node-pulse{
-  0%,25%,100%{background:var(--ink);border-color:#ceceda;box-shadow:0 0 0 0 #ffffff00}
+  0%,25%,100%{background:var(--fill);border-color:#ceceda;box-shadow:0 0 0 0 #ffffff00}
   7%,17%{background:#48476d;border-color:white;box-shadow:0 0 0 5px #ffffff14}
 }
 @keyframes lifecycle-icon-lift{

@@ -22,7 +22,7 @@
 .service-filters { display: flex; flex-wrap: wrap; gap: 10px; margin: 19px 0 24px; }
 .service-filters button { min-height: 44px; padding: 10px 22px; background: white; border: 1px solid #b9bed8; border-radius: 3px; color: #3e426e; font-size: 14px; transition: background .2s, color .2s, border-color .2s; }
 .service-filters button:hover { background: #f1f3fa; border-color: #757d9f; }
-.service-filters button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: white; }
+.service-filters button[aria-pressed="true"] { background: var(--fill); border-color: var(--ink); color: white; }
 .service-catalogue-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; align-items: stretch; }
 .services-overview .service-card { display: flex; flex-direction: column; min-width: 0; overflow: hidden; background: white; border: 1px solid var(--line); border-radius: 5px; color: var(--ink); transition: border-color .2s, box-shadow .2s; }
 .services-overview .service-card:hover, .services-overview .service-card:focus-visible { border-color: #777c9e; box-shadow: 0 4px 15px #25244f0d; }
@@ -106,4 +106,4 @@
 
 /* Header: the menu underline follows the active section. */
 .site-header .nav-list>.has-menu>.nav-trigger:after { display: none; }
-.site-header .nav-list>.has-menu>.nav-trigger[aria-current="page"]:after { content: ''; display: block; position: absolute; bottom: 3px; left: 0; width: 72%; height: 2px; background: var(--ink); }
+.site-header .nav-list>.has-menu>.nav-trigger[aria-current="page"]:after { content: ''; display: block; position: absolute; bottom: 3px; left: 0; width: 72%; height: 2px; background: var(--fill); }

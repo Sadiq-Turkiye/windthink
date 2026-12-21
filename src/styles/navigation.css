@@ -7,7 +7,7 @@
 @media(min-width:851px) and (max-width:1100px){
   .site-header .header-inner{display:flex}
   .site-header .burger{display:flex;width:32px;height:30px;flex-direction:column;justify-content:center;gap:5px;background:none;border:0;margin-left:auto}
-  .site-header .burger span{width:23px;height:1px;background:var(--ink)}
+  .site-header .burger span{width:23px;height:1px;background:var(--fill)}
   .site-header .nav{display:none;position:absolute;top:84px;left:0;right:0;background:white;border-bottom:1px solid var(--line);padding:16px 32px}
   .site-header .nav.is-open{display:block}
   .site-header .nav-list{display:block}

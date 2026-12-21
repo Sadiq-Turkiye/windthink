@@ -21,7 +21,7 @@
 .is-selected-marker .footprint-marker-ring { stroke: var(--ink); stroke-width: 3; }
 .is-selected-marker .footprint-marker-dot { fill: var(--ink); }
 .footprint-hub-logo { position: absolute; transform: translate(10px, -50%); width: 82px; height: 28px; padding: 0 6px; display: flex; align-items: center; justify-content: center; background: #fff; border: 1px solid #abb8c5; border-radius: 3px; pointer-events: none; }
-.footprint-hub-logo::before { content: ''; position: absolute; top: 50%; right: 100%; width: 11px; height: 1px; background: var(--ink); }
+.footprint-hub-logo::before { content: ''; position: absolute; top: 50%; right: 100%; width: 11px; height: 1px; background: var(--fill); }
 .footprint-hub-logo .logo-mark { font-size: 12px; }
 .footprint-hub-logo .logo-a { color: #70707c; }
 .footprint-label {
