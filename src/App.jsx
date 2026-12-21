@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowRight, Settings, ChartNoAxesColumnIncreasing, Globe, Users, Search, ClipboardList, X } from 'lucide-react'
+import { ArrowRight, X } from 'lucide-react'
 import { ArrowUpRight, Logo } from './components/Icons.jsx'
 import Header from './components/Header.jsx'
 import Footer from './components/Footer.jsx'
@@ -44,10 +44,9 @@ function Hero({ page }) {
   </section>
 }
 function About() { return <>
-  <section className="container who" id="who"><div><h1 className="who-title">Who we are</h1><p>WIND THINK is an engineering service provider specialised in energy projects. Our goal is to be the one-stop shop for engineering services across the complete project lifecycle.</p><p>We combine wind assessment, electrical, civil, structural, geotechnical and financial expertise to turn complex requirements into realistic, buildable solutions.</p></div><WhoVisual /></section>
+  <section className="container who" id="who"><div><h1 className="who-title">Who We Are</h1><p>WIND THINK is a multidisciplinary engineering and consultancy service provider specialising in energy projects. Our goal is to be a trusted, one-stop engineering partner, delivering comprehensive solutions across the entire project lifecycle.</p><p>We combine wind resource assessment, electrical, civil, structural, geotechnical and financial expertise to transform complex requirements into practical, reliable and economically viable solutions.</p><p>Through engineering excellence, innovation and technical expertise, we help our clients minimise risks, optimise project performance and deliver sustainable energy solutions worldwide.</p></div><WhoVisual /></section>
   <AboutTimeline />
   <WorldMap />
-  <LifecycleBand />
   <PartnerGrid />
 </> }
 function PartnerGrid() {
@@ -78,21 +77,6 @@ function PartnerGrid() {
         <span className="partner-join-text">Bring your specialist expertise to renewable-energy projects with a coordinated delivery team.</span>
         <span className="partner-join-button">Get in touch <ArrowRight size={16} aria-hidden="true" /></span>
       </a>
-    </div>
-  </section>
-  </>
-}
-function LifecycleBand() {
-  const lifecycleSteps = useStaggeredReveal()
-  return <>
-  <section className="lifecycle partner-lifecycle">
-    <div className="container">
-      <div className="section-head">
-        <h2>Connected expertise<br />across the project lifecycle.</h2>
-      </div>
-      <div className="lifecycle-steps" ref={lifecycleSteps}>{[[Search, 'Resource assessment'], [ClipboardList, 'Project development'], [Settings, 'Engineering & design'], [ChartNoAxesColumnIncreasing, 'Technical advisory']].map(([Icon, title]) =>
-        <div key={title}><span><Icon size={29} strokeWidth={1.2} /></span><h3>{title}</h3><i /></div>
-      )}</div>
     </div>
   </section>
   </>
