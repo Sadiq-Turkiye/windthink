@@ -1,0 +1,64 @@
+/* One hero standard for every inner page (Home keeps its full-screen opening):
+   387px tall on desktop, 56px heading, 20px intro, 312px visual, even space below. */
+:root { --hero-visual-h: 312px; }
+
+/* Photo-led heroes on About and Partners, plus References and Contact. */
+@media (min-width: 1101px) {
+  .hero.hero-aligned .hero-copy { grid-template-rows: none; min-height: var(--hero-visual-h); align-content: center; gap: 20px; }
+  .hero.hero-aligned .photo { height: var(--hero-visual-h); }
+}
+
+/* Services, service detail and Corporate heroes use the same measurements. */
+section.container:is(.services-overview-hero, .service-detail-hero, .corporate-hero) {
+  --hero-heading-size: 56px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 700px);
+  gap: 40px;
+  padding-top: 40px;
+  padding-bottom: 35px;
+  align-items: center;
+}
+section.container:is(.services-overview-hero, .service-detail-hero, .corporate-hero) h1 {
+  font-size: var(--hero-heading-size);
+  line-height: 1.08;
+  font-weight: 600;
+  margin: 0 0 16px;
+}
+section.container:is(.services-overview-hero, .service-detail-hero, .corporate-hero) :is(.services-overview-subtitle, .service-detail-subtitle, .corporate-subtitle) {
+  font-size: 20px; line-height: 1.5; font-weight: 500; color: var(--ink); margin: 0 0 6px; max-width: 560px;
+}
+section.container:is(.services-overview-hero, .service-detail-hero, .corporate-hero) :is(.services-overview-description, .service-detail-description, .corporate-intro) {
+  font-size: 20px; line-height: 1.5; color: #424f68; margin: 0 0 20px; max-width: 560px;
+}
+section.container:is(.services-overview-hero, .service-detail-hero, .corporate-hero) .page-hero-actions { margin-top: 0; }
+section.container:is(.services-overview-hero, .service-detail-hero, .corporate-hero) > :is(.services-overview-hero-image, .service-detail-hero-image, .corporate-hero-image) {
+  width: 100%; height: var(--hero-visual-h); max-height: none; aspect-ratio: auto; object-fit: cover; overflow: hidden;
+}
+section.container:is(.services-overview-hero, .service-detail-hero, .corporate-hero) > :is(.services-overview-hero-image, .service-detail-hero-image, .corporate-hero-image) img {
+  width: 100%; height: 100%; object-fit: cover;
+}
+@media (max-width: 1439px) {
+  section.container:is(.services-overview-hero, .service-detail-hero, .corporate-hero) { --hero-heading-size: 48px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 1100px) {
+  section.container:is(.services-overview-hero, .service-detail-hero, .corporate-hero) { --hero-heading-size: 44px; grid-template-columns: minmax(0, 1fr); gap: 28px; }
+}
+@media (max-width: 580px) {
+  section.container:is(.services-overview-hero, .service-detail-hero, .corporate-hero) { --hero-heading-size: 40px; padding-top: 29px; padding-bottom: 28px; }
+  section.container:is(.services-overview-hero, .service-detail-hero, .corporate-hero) :is(.services-overview-subtitle, .service-detail-subtitle, .corporate-subtitle, .services-overview-description, .service-detail-description, .corporate-intro) { font-size: 18px; }
+  section.container:is(.services-overview-hero, .service-detail-hero, .corporate-hero) > :is(.services-overview-hero-image, .service-detail-hero-image, .corporate-hero-image) { height: 245px; }
+}
+@media (max-width: 360px) {
+  section.container:is(.services-overview-hero, .service-detail-hero, .corporate-hero) { --hero-heading-size: 36px; }
+}
+
+/* The two longest service names stay on two lines. */
+section.container.service-detail-hero h1.is-long-title { font-size: min(var(--hero-heading-size), 44px); }
+
+/* Same 56px from the bottom of every hero to the next heading. */
+.container.references.section#projects { margin-top: 19px; }
+section.container.corporate-hero + * { margin-top: -25px; }
+.hero.hero-about + .who { margin-top: -5px; }
+
+/* Hero intros read left-aligned everywhere (no justified word gaps). */
+.hero.hero-aligned .intro,
+section.container:is(.services-overview-hero, .service-detail-hero, .corporate-hero) p { text-align: left; }

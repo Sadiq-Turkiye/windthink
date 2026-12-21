@@ -29,7 +29,7 @@ function Hero({ page }) {
     about: ['About Us', <>Energy expertise<br />One connected team</>, 'Multidisciplinary expertise, international standards and local presence working together from greenfield to ready to build.', '', ''],
     partners: ['Partners', <>Better projects,<br />built together</>, 'We collaborate with specialist organisations to extend our expertise and deliver stronger outcomes throughout the energy project lifecycle.', '', ''],
     services: ['Services', 'Engineering every stage of energy', 'From early development to ready-to-build, our multidisciplinary team brings technical clarity to complex renewable-energy projects.', '', 'One team · complete project support'],
-    references: ['References', <>Proven work<br />Measurable impact</>, 'Selected wind energy, engineering and due diligence assignments delivered across markets and project stages.', '', ''],
+    references: ['References', 'Proven work, measurable impact', 'Selected wind energy, engineering and due diligence assignments delivered across markets and project stages.', '', ''],
   }[page]
   const explore = page === 'partners' ? { label: 'Meet our partners', href: '#partners' } : page === 'references' ? { label: 'Explore projects', href: '#projects' } : { label: 'About our team', href: '#who' }
   return <section className={'container hero hero-' + page + (page !== 'services' ? ' hero-aligned' : '')}>

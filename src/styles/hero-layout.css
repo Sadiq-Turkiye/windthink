@@ -95,3 +95,10 @@
 .contact-hero-art .lag-3 .partner-blades { animation-delay: -5.5s; }
 /* Contact hero: the active button is always slate blue, never navy. */
 .contact-hero .page-hero-actions > a.btn.hero-action.btn-solid:is(:hover,:focus-visible) { background: #424f68; border-color: #424f68; color: #fff; box-shadow: 0 6px 16px #424f6833; }
+/* References hero: same compact single-column layout as the Contact hero. */
+.hero.hero-aligned.hero-references { grid-template-columns: minmax(0, 1fr); }
+.hero.hero-aligned.hero-references .hero-copy { grid-template-rows: none; min-height: 0; }
+.hero.hero-aligned.hero-references h1 { white-space: nowrap; }
+.hero.hero-aligned.hero-references .intro { max-width: 720px; }
+@media (max-width: 1100px) { .hero.hero-aligned.hero-references h1 { white-space: normal; } }
+@media (min-width: 761px) { .hero.hero-aligned.hero-references .hero-copy { min-height: 312px; align-content: center; } }

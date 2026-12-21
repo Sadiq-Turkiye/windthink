@@ -9,7 +9,7 @@ export default function ReferenceStaticPage({ project }) {
     <ProjectContent project={project} headingLevel={1} />
   </main>
   return <main className="container references section">
-    <h1>Proven work Measurable impact</h1>
+    <h1>Proven work, measurable impact</h1>
     <p className="intro">Selected wind-energy, engineering and due-diligence assignments delivered across markets and project stages.</p>
     <HeroActions primary={{ label: 'Discuss your project', href: '/contact#contact' }} secondary={{ label: 'Explore projects', href: '#projects' }} />
     <div className="references-head"><h2 id="projects" tabIndex={-1}>Selected references</h2><p>Our experience spans over 5 GW of wind energy projects. Due to client confidentiality obligations, only selected references are presented below.</p></div>
