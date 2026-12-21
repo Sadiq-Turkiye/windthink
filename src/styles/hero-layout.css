@@ -93,3 +93,7 @@
 .contact-hero-art .lag-1 .partner-blades { animation-delay: -1.5s; }
 .contact-hero-art .lag-2 .partner-blades { animation-delay: -3.5s; }
 .contact-hero-art .lag-3 .partner-blades { animation-delay: -5.5s; }
+/* Contact hero: both actions share one look; the hovered one fills dark. */
+.contact-hero .page-hero-actions > a.btn.hero-action:is(.btn-solid,.btn-ghost) { background: #fff; border-color: #e7ebf0; color: var(--ink); box-shadow: none; }
+.contact-hero .page-hero-actions > a.btn.hero-action:is(.btn-solid,.btn-ghost):hover,
+.contact-hero .page-hero-actions > a.btn.hero-action:is(.btn-solid,.btn-ghost):focus-visible { background: #424f68; border-color: #424f68; color: #fff; }
