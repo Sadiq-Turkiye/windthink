@@ -6,9 +6,7 @@ export default function Hero() {
       <div className="hero-grid">
         <div className="hero-copy">
           <h1>
-            Let&rsquo;s engineer
-            <br />
-            what&rsquo;s next.
+            Let&rsquo;s engineer what&rsquo;s next.
           </h1>
 
           <p className="intro">

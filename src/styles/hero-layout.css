@@ -61,3 +61,6 @@
 /* Contact hero has no photo: text only, full width. */
 .hero.hero-aligned.contact-hero .hero-grid { grid-template-columns: minmax(0, 1fr); }
 .hero.hero-aligned.contact-hero .hero-copy { grid-template-rows: none; min-height: 0; }
+.contact-page .hero.hero-aligned.contact-hero h1 { white-space: nowrap; }
+.contact-page .hero.hero-aligned.contact-hero .intro { max-width: 720px; }
+@media (max-width: 760px) { .contact-page .hero.hero-aligned.contact-hero h1 { white-space: normal; } }
