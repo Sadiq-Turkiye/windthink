@@ -23,9 +23,9 @@
   border: 1px solid var(--ink);
   border-radius: 3px;
 }
-.page-hero-actions > .hero-action.btn-solid { background: var(--ink); color: #fff; }
+.page-hero-actions > .hero-action.btn-solid { background: #4f5072; border-color: #4f5072; color: #fff; }
 .page-hero-actions > .hero-action.btn-ghost { background: #fff; color: var(--ink); box-shadow: none; }
-.page-hero-actions > .hero-action.btn-solid:hover { background: #42416b; }
+.page-hero-actions > .hero-action.btn-solid:hover { background: #5f6084; border-color: #5f6084; }
 .page-hero-actions > .hero-action.btn-ghost:hover { background: #f0f1f9; }
 .page-hero-actions > .hero-action svg { width: 19px; height: 19px; }
 @media (max-width: 580px) {
