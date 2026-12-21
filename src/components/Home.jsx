@@ -6,6 +6,7 @@ import useHomepageMotion from '../hooks/useHomepageMotion.js'
 import { HomeTurbine, ServiceScene, WindTrails } from './HomeArtwork.jsx'
 import HeroActions from './HeroActions.jsx'
 import StrongerTogether from './StrongerTogether.jsx'
+import Experience from './Experience.jsx'
 import '../styles/home.css'
 import '../styles/home-motion.css'
 
@@ -85,6 +86,7 @@ export default function Home() {
       </div>
     </section>
 
+    <Experience />
     <StrongerTogether />
   </article>
 }

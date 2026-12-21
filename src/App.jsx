@@ -46,22 +46,6 @@ function Hero({ page }) {
 function About() { return <>
   <section className="container who" id="who"><WhoVisual /><div><h1 className="who-title">Who we are</h1><p>WIND THINK is an engineering service provider specialised in energy projects. Our goal is to be the one-stop shop for engineering services across the complete project lifecycle.</p><p>We combine wind assessment, electrical, civil, structural, geotechnical and financial expertise to turn complex requirements into realistic, buildable solutions.</p></div></section>
   <AboutTimeline />
-  <section className="container experience about-experience" aria-labelledby="about-experience-heading">
-    <div className="section-head"><h2 id="about-experience-heading">Experience that moves projects forward</h2></div>
-    <dl className="stats experience-metrics">
-      {[
-        ['2+', 'GW', 'Project portfolio'],
-        ['600+', 'MW', 'Development support'],
-        ['1,000', 'MW', 'Solar EBOP design'],
-        ['72', 'KM', 'Wind-farm access roads'],
-        ['80+', '', 'Hardstands'],
-        ['592', 'MW', 'Technical due diligence'],
-      ].map(([value, unit, label]) => <div className="experience-metric" key={label}>
-        <dt>{label}</dt>
-        <dd><span className="experience-value">{value}</span>{unit && <span className="experience-unit"> {unit}</span>}</dd>
-      </div>)}
-    </dl>
-  </section>
   <WorldMap />
   <LifecycleBand />
   <PartnerGrid />

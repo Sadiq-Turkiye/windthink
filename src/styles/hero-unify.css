@@ -139,7 +139,8 @@ section.container:is(.services-overview-hero, .service-detail-hero, .corporate-h
 @keyframes who-pulse { 0% { transform: scale(1); opacity: .22; } 100% { transform: scale(1.7); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .who-orbit, .who-link, .who-pulse { animation: none; } }
 @media (max-width: 1100px) { .who-visual { height: 260px; } }
-.home-page .why { padding-top: 56px; padding-bottom: 64px; }
+.home-page .experience { background: none; border-radius: 0; padding: 56px 0 8px; margin-bottom: 0; }
+.home-page .why { padding-top: 32px; padding-bottom: 64px; }
 
 /* About Us hero: the WINDTHINK logo in place of the photo. */
 .about-hero-logo { position: relative; height: var(--hero-visual-h); border-radius: 12px; background: #f3f6fa; border: 1px solid #e7ebf0; display: grid; place-items: center; overflow: hidden; }
@@ -162,3 +163,5 @@ section.container:is(.services-overview-hero, .service-detail-hero, .corporate-h
 :root main.about-page .who { padding-top: 56px; }
 .about-page .who .who-title { font-size: 35px; line-height: 1.12; font-weight: 600; margin-bottom: 13px; }
 @media (max-width: 850px) { .about-page .who .who-title { font-size: 28px; } :root main.about-page .who { padding-top: 36px; } }
+.home-page .about-experience .section-head h2 { font-size: 37px; max-width: none; }
+@media (max-width: 850px) { .home-page .about-experience .section-head h2 { font-size: 28px; } }
