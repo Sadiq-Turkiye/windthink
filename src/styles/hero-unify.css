@@ -112,3 +112,14 @@ section.container:is(.services-overview-hero, .service-detail-hero, .corporate-h
 :root main :is(.hero.hero-aligned .intro, .services-overview-hero p, .service-detail-hero p, .corporate-hero p, .partner-grid .original-partner .partner-summary) {
   text-align: left; hyphens: manual;
 }
+
+
+.not-found { padding: 96px 0 120px; display: grid; gap: 20px; justify-items: start; }
+.not-found h1 { font-size: 56px; }
+.not-found .page-hero-actions { margin-top: 8px; }
+
+/* About Us is text led: no hero photo and no photo beside "Who we are". */
+.hero.hero-about { grid-template-columns: minmax(0, 1fr); }
+.hero.hero-about .intro { max-width: 720px; }
+.about-page .who.is-text-only { grid-template-columns: minmax(0, 1fr); }
+.about-page .who.is-text-only > div { max-width: 820px; }

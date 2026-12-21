@@ -104,10 +104,6 @@ ${(entry.css || []).map(css => '<link rel="stylesheet" href="/' + escape(css) + 
   console.log('Pre-rendered the Corporate overview.')
   console.log('Pre-rendered the Home page.')
   // The Partners page now lives on About Us: old links redirect there.
-  const partnersRedirect = '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Partners | WINDTHINK</title><link rel="canonical" href="' + escape(new URL('/about#partners', origin).href) + '"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=/about#partners"><script>location.replace("/about#partners")</script></head><body><a href="/about#partners">Our partners are now on the About Us page.</a></body></html>'
-  await mkdir(path.join(root, 'dist', 'partners'), { recursive: true })
-  await writeFile(path.join(root, 'dist', 'partners', 'index.html'), partnersRedirect)
-  await writeFile(path.join(root, 'dist', 'partners.html'), partnersRedirect)
   console.log('Created static entry files for About and Contact, and a redirect from Partners.')
 } finally {
   await server.close()
