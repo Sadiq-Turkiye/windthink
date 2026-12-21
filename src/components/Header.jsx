@@ -12,7 +12,6 @@ const SERVICE_MENU_GROUPS = SERVICE_CATEGORIES.filter(category => category.id !=
 
 const PAGE_LINKS = [
   { label: 'About Us', href: '/about' },
-  { label: 'Partners', href: '/partners' },
   { label: 'References', href: '/references' },
   { label: 'Contact Us', href: '/contact' },
 ]

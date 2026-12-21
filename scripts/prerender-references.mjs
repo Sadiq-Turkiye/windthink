@@ -91,19 +91,24 @@ ${(entry.css || []).map(css => '<link rel="stylesheet" href="/' + escape(css) + 
     if (route !== '/') await writeFile(path.join(root, 'dist', route + '.html'), html)
   }
   // Give the remaining public routes real entry files on static hosts.
-  for (const route of ['about', 'partners', 'contact']) {
+  for (const route of ['about', 'contact']) {
     const directory = path.join(root, 'dist', route)
     await mkdir(directory, { recursive: true })
     await writeFile(path.join(directory, 'index.html'), appShell)
     await writeFile(path.join(root, 'dist', route + '.html'), appShell)
   }
-  const urls = ['/', '/about', '/corporate', '/services', '/partners', '/references', '/contact', ...PROJECTS.map(projectPath), ...SERVICE_PAGES.map(servicePath)]
+  const urls = ['/', '/about', '/corporate', '/services', '/references', '/contact', ...PROJECTS.map(projectPath), ...SERVICE_PAGES.map(servicePath)]
   await writeFile(path.join(root, 'dist/sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + urls.map(url => '<url><loc>' + escape(new URL(url, origin).href) + '</loc></url>').join('') + '</urlset>')
   console.log('Pre-rendered References and ' + PROJECTS.length + ' project pages, with metadata and sitemap.')
   console.log('Pre-rendered the Services overview and ' + SERVICE_PAGES.length + ' service detail pages.')
   console.log('Pre-rendered the Corporate overview.')
   console.log('Pre-rendered the Home page.')
-  console.log('Created static entry files for About, Partners and Contact.')
+  // The Partners page now lives on About Us: old links redirect there.
+  const partnersRedirect = '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Partners | WINDTHINK</title><link rel="canonical" href="' + escape(new URL('/about#partners', origin).href) + '"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=/about#partners"><script>location.replace("/about#partners")</script></head><body><a href="/about#partners">Our partners are now on the About Us page.</a></body></html>'
+  await mkdir(path.join(root, 'dist', 'partners'), { recursive: true })
+  await writeFile(path.join(root, 'dist', 'partners', 'index.html'), partnersRedirect)
+  await writeFile(path.join(root, 'dist', 'partners.html'), partnersRedirect)
+  console.log('Created static entry files for About and Contact, and a redirect from Partners.')
 } finally {
   await server.close()
 }

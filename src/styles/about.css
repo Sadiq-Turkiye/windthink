@@ -80,3 +80,6 @@
   .about-timeline .timeline-progress i { transform: scaleY(0); }
   .about-timeline.has-started .timeline-progress i { animation-name: about-timeline-down; }
 }
+
+/* Lifecycle band keeps its dark background on About Us. */
+.about-page > section.lifecycle.partner-lifecycle { background: var(--fill); }

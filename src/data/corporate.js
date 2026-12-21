@@ -9,7 +9,7 @@ export const CORPORATE_MEDIA = {
 export const CORPORATE_DESTINATIONS = [
   { id: 'about', title: 'About Us', href: '/about', text: 'Learn about our multidisciplinary expertise and how we support energy projects.', action: 'About our company' },
   { id: 'references', title: 'References', href: '/references', text: 'Explore selected assignments and the engineering services we have delivered.', action: 'View our references' },
-  { id: 'partners', title: 'Partners', href: '/partners', text: 'Discover the specialist companies we collaborate with.', action: 'Meet our partners' },
+  { id: 'partners', title: 'Partners', href: '/about#partners', text: 'Discover the specialist companies we collaborate with.', action: 'Meet our partners' },
 ]
 
 export const CORPORATE_APPROACH = [

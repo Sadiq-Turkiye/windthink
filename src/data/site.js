@@ -1,6 +1,6 @@
 export const CORPORATE_LINKS = [
   { label: 'About Us', href: '/about' },
-  { label: 'Partners', href: '/partners' },
+  { label: 'Partners', href: '/about#partners' },
   { label: 'References', href: '/references' },
   { label: 'Our Approach', href: '/about#approach' },
   { label: 'Project footprint', href: '/about#project-footprint' }
