@@ -31,10 +31,16 @@ export default function GigawattCounter({ to = 5, stepMs = 700, holdMs = 2200 })
   }, [to, stepMs, holdMs])
 
   return (
-    <div className="gw-counter" ref={ref} role="img" aria-label={`Over ${to} GW`}>
-      <span className="gw-plus" aria-hidden="true">+</span>
-      <span className="gw-value" key={value} aria-hidden="true">{value}</span>
-      <span className="gw-unit" aria-hidden="true">GW</span>
+    <div className="gw-counter" ref={ref} role="img" aria-label={`Over ${to} GW of wind energy project experience`}>
+      <div className="gw-figure" aria-hidden="true">
+        <span className="gw-plus">+</span>
+        <span className="gw-value" key={value}>{value}</span>
+        <span className="gw-unit">GW</span>
+      </div>
+      <div className="gw-steps" aria-hidden="true">
+        {Array.from({ length: to }, (_, index) => <span key={index} className={index < value ? 'is-on' : undefined} />)}
+      </div>
+      <p className="gw-caption" aria-hidden="true">Wind energy project experience</p>
     </div>
   )
 }
