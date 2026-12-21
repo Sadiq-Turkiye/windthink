@@ -1,9 +1,9 @@
 .cta.animated-cta{background:#f7f8fa;color:var(--ink)}
 .cta.animated-cta .cta-inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,300px) minmax(0,1fr);align-items:center;gap:32px;min-height:238px;padding-top:26px;padding-bottom:26px}
 .cta.animated-cta .cta-copy{min-width:0;max-width:none}
-.cta.animated-cta .cta-copy .eyebrow{color:#505d78;font-size:10px;line-height:1.5;margin:0 0 10px}
+.cta.animated-cta .cta-copy .eyebrow{color:#424f68;font-size:10px;line-height:1.5;margin:0 0 10px}
 .cta.animated-cta .cta-copy h2{max-width:none;margin:0;font-size:36px;font-weight:600;line-height:1.12;text-transform:none}
-.cta.animated-cta .cta-copy p:not(.eyebrow){color:#505d78;font-size:17px;line-height:1.45;margin:8px 0 0}
+.cta.animated-cta .cta-copy p:not(.eyebrow){color:#424f68;font-size:17px;line-height:1.45;margin:8px 0 0}
 .cta.animated-cta .btn{flex-direction:row;width:226px;max-width:100%;min-height:52px;margin:0;padding:15px 25px;gap:19px;font-size:11px;font-weight:500;line-height:1.4;white-space:normal;text-align:center;justify-self:end;background:var(--fill);border-color:var(--ink);color:white}
 .cta.animated-cta .btn:hover{background:var(--fill-hover)}
 .cta.animated-cta .cta-energy-art{width:100%;max-width:300px;aspect-ratio:32/19;pointer-events:none;justify-self:center}

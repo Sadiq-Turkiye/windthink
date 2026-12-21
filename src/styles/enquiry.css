@@ -11,9 +11,9 @@
 .enquiry-form .field select{padding-right:32px;text-overflow:ellipsis}
 .enquiry-form .select-wrap>.caret{top:24px;right:12px}
 .enquiry-form .field textarea{min-height:165px}
-.enquiry-form .field :is(input,select,textarea):focus{outline:2px solid #505d78;outline-offset:2px}
+.enquiry-form .field :is(input,select,textarea):focus{outline:2px solid #424f68;outline-offset:2px}
 .enquiry-form .has-error :is(input,select,textarea){border-color:#a23242}
-.enquiry-form .check{align-items:flex-start;font-size:13.5px;line-height:1.65;gap:12px;margin-top:2px;color:#505d78}
+.enquiry-form .check{align-items:flex-start;font-size:13.5px;line-height:1.65;gap:12px;margin-top:2px;color:#424f68}
 .enquiry-form .check input{width:19px;height:19px;margin-top:2px}
 @media(min-width:851px){.contact-page .contact-grid{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr)}}
 @media(max-width:1100px) and (min-width:851px){.enquiry-form .field-row{grid-template-columns:1fr;gap:0}}

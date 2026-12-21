@@ -28,7 +28,7 @@
 @media(max-width:850px){:root{--page-gutter:32px}}
 @media(max-width:580px){:root{--page-gutter:20px}}
 body{position:relative}
-.energy-objects{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1;color:#505d78}
+.energy-objects{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1;color:#424f68}
 .energy-object{position:absolute;opacity:.28;transform-origin:center}
 .energy-turn{animation:energy-turn 24s linear infinite}
 .energy-drift{animation:energy-drift 7s ease-in-out infinite alternate}

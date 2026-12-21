@@ -34,7 +34,7 @@
 }
 @keyframes lifecycle-node-pulse{
   0%,25%,100%{background:var(--fill);border-color:#e7ebf0;box-shadow:0 0 0 0 #ffffff00}
-  7%,17%{background:#505d78;border-color:white;box-shadow:0 0 0 5px #ffffff14}
+  7%,17%{background:#424f68;border-color:white;box-shadow:0 0 0 5px #ffffff14}
 }
 @keyframes lifecycle-icon-lift{
   0%,25%,100%{transform:translateY(0) scale(1)}

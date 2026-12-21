@@ -5,7 +5,7 @@ import '../styles/cta-energy.css'
 export default function CtaEnergyArtwork() {
   return <div className="cta-energy-art" aria-hidden="true">
     <svg viewBox="2.5 8.5 320 190" fill="none" focusable="false">
-      <g color="#505d78">
+      <g color="#424f68">
         <Turbine x={112} y={75} scale={.72} />
         <Turbine x={214} y={110} scale={.4} />
       </g>

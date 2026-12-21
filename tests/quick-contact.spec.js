@@ -31,7 +31,7 @@ for (const width of [1440, 1024, 768, 390, 320]) {
     } else {
       expect(bounds.every(box => box.y === bounds[0].y)).toBe(true)
     }
-    await expect(actions.first()).toHaveCSS('background-color', 'rgb(80, 93, 120)')
+    await expect(actions.first()).toHaveCSS('background-color', 'rgb(66, 79, 104)')
     await expect(actions.first()).toHaveCSS('color', 'rgb(255, 255, 255)')
     await expect(rail.getByRole('link', { name: 'Call WINDTHINK', exact: true })).toHaveAttribute('href', CONTACT.phoneHref)
     await expect(rail.getByRole('link', { name: 'Email WINDTHINK', exact: true })).toHaveAttribute('href', CONTACT.emailHref)

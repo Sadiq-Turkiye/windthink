@@ -19,7 +19,7 @@
 .site-header .services-submenu{width:880px;max-width:calc(100vw - 64px);max-height:calc(100dvh - 110px);padding:20px;gap:20px;border:1px solid #e7ebf0;border-radius:8px;box-shadow:0 16px 40px #2023441a;overflow-y:auto;overscroll-behavior:contain}
 .site-header .has-menu.is-open>.services-submenu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
 .services-menu-group{min-width:0}
-.site-header .services-menu-group-title{display:flex;align-items:center;gap:9px;padding:4px 10px 12px;color:#505d78;font-size:11px;font-weight:600;line-height:1.5;text-transform:uppercase}
+.site-header .services-menu-group-title{display:flex;align-items:center;gap:9px;padding:4px 10px 12px;color:#424f68;font-size:11px;font-weight:600;line-height:1.5;text-transform:uppercase}
 .services-menu-group ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
 .site-header .services-submenu a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:11px 10px;border-radius:5px;color:var(--ink);font-size:14px;font-weight:400;line-height:1.45;text-decoration:none;transition:background-color .18s ease,color .18s ease}
 .services-submenu a>span{min-width:0;overflow-wrap:break-word}

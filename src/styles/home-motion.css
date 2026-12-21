@@ -9,7 +9,7 @@
 #windthink-homepage .home-turbine-mast { position: absolute; top: 58.5%; left: 45%; width: 10%; height: 112%; background: linear-gradient(90deg, #acadae, #f7f8fa 48%, #e7ebf0 79%, #acadae); clip-path: polygon(27% 0, 73% 0, 100% 100%, 0 100%); }
 #windthink-homepage .home-turbine-mast::after { content: ''; position: absolute; top: 48%; left: 0; right: 0; height: 1px; background: #8d9baa4d; }
 #windthink-homepage .home-turbine-rotor { display: block; width: 100%; height: 100%; transform-origin: 50% 58.5%; animation: wt-home-rotor 19s linear infinite; }
-#windthink-homepage .home-wind-trails { position: absolute; inset: 0; width: 100%; height: 100%; color: #505d78; pointer-events: none; }
+#windthink-homepage .home-wind-trails { position: absolute; inset: 0; width: 100%; height: 100%; color: #424f68; pointer-events: none; }
 #windthink-homepage .home-hero-trails { left: 65%; width: 35%; top: 0; height: 82%; }
 #windthink-homepage .home-wind-particle { offset-distance: 0%; animation: wt-home-particle 13s linear infinite; }
 #windthink-homepage #home-services { scroll-margin-top: 24px; }

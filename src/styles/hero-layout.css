@@ -28,7 +28,7 @@
 .hero.hero-aligned .intro {
   max-width: 540px;
   margin: 0;
-  color: #505d78;
+  color: #424f68;
   font-size: 20px;
   line-height: 1.5;
 }
@@ -81,7 +81,7 @@
   .contact-hero-visual { display: none; }
 }
 /* Ghost hero button: fill on hover. */
-.page-hero-actions > a.btn.hero-action.btn-ghost:hover { background: #505d78; border-color: #505d78; color: #fff; }
+.page-hero-actions > a.btn.hero-action.btn-ghost:hover { background: #424f68; border-color: #424f68; color: #fff; }
 /* Floating contact icons: grow and darken on hover. */
 .quick-contact .quick-contact-action { transition: transform .18s ease, background-color .18s ease, box-shadow .18s ease; }
 .quick-contact .quick-contact-action:hover, .quick-contact .quick-contact-action:focus-visible { background: #202344; transform: scale(1.12); box-shadow: 0 8px 22px #20234440; }
