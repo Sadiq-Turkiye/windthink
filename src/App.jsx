@@ -32,7 +32,7 @@ function Hero({ page }) {
     services: ['Services', 'Engineering every stage of energy', 'From early development to ready-to-build, our multidisciplinary team brings technical clarity to complex renewable-energy projects.', '', 'One team · complete project support'],
     references: ['References', 'Proven work, measurable impact', 'Selected wind energy, engineering and due diligence assignments delivered across markets and project stages.', '', ''],
   }[page]
-  const explore = page === 'partners' ? { label: 'Meet our partners', href: '#partners' } : page === 'references' ? { label: 'Explore projects', href: '#projects' } : { label: 'About our team', href: '#who' }
+  const explore = page === 'partners' ? { label: 'Meet our partners', href: '/about#partners' } : page === 'references' ? { label: 'Explore projects', href: '#projects' } : { label: 'About our team', href: '#who' }
   return <section className={'container hero hero-' + page + (page !== 'services' ? ' hero-aligned' : '')}>
     <div className={page !== 'services' ? 'hero-copy' : undefined}>
       {page === 'services' && <p className="eyebrow">Services / WINDTHINK</p>}
@@ -63,27 +63,15 @@ function About() { return <>
       </div>)}
     </dl>
   </section>
+  <PartnerGrid />
   <WorldMap />
 </> }
-function Partners() {
+function PartnerGrid() {
   const partnerCards = useStaggeredReveal()
-  const lifecycleSteps = useStaggeredReveal()
   return <>
-  <section className="container partner-intro">
-    <div className="partner-intro-grid">
-      <PartnerBlueprint />
-      <div className="partner-intro-copy">
-        <div className="group-head">
-          <h2>Specialist expertise<br />One coordinated team</h2>
-        </div>
-        <p>Our partnerships bring complementary technical knowledge, market experience and local insight to complex renewable energy assignments  delivered as one team, under one point of contact.</p>
-      </div>
-    </div>
-  </section>
-
   <section className="container section partner-section" id="partners" tabIndex={-1}>
     <div className="group-head">
-      <h2>Complementary expertise, one delivery team.</h2>
+      <h2>Partners</h2>
     </div>
     <div className="partner-grid original-partners" ref={partnerCards}>{PARTNERS.map(partner =>
       <a className="partner-card original-partner" key={partner.name} href={partner.href} target="_blank" rel="noopener noreferrer">
@@ -100,6 +88,23 @@ function Partners() {
       </a>
     )}</div>
   </section>
+  </>
+}
+function Partners() {
+  const lifecycleSteps = useStaggeredReveal()
+  return <>
+  <section className="container partner-intro">
+    <div className="partner-intro-grid">
+      <PartnerBlueprint />
+      <div className="partner-intro-copy">
+        <div className="group-head">
+          <h2>Specialist expertise<br />One coordinated team</h2>
+        </div>
+        <p>Our partnerships bring complementary technical knowledge, market experience and local insight to complex renewable energy assignments  delivered as one team, under one point of contact.</p>
+      </div>
+    </div>
+  </section>
+
 
   <section className="lifecycle partner-lifecycle">
     <div className="container">
