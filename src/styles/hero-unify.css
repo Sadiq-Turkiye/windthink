@@ -150,3 +150,10 @@ section.container:is(.services-overview-hero, .service-detail-hero, .corporate-h
 @media (max-width: 1100px) { .about-hero-logo { height: 240px; } .about-hero-logo .logo-mark { font-size: 56px; } }
 @media (max-width: 580px) { .about-hero-logo { height: 180px; } .about-hero-logo .logo-mark { font-size: 42px; } }
 .about-page .partner-section > .group-head { border-top: 0; }
+
+/* Sixth partner card: an invitation to become a partner. */
+.partner-grid .partner-join { border-style: dashed; border-color: #c9d3e1; background: #f7f9fc; }
+.partner-grid .partner-join:hover { border-color: var(--fill); background: #fff; }
+.partner-join-icon { height: 60px; margin-top: 10px; display: grid; place-items: center; }
+.partner-join-icon svg { width: 46px; height: 46px; padding: 10px; border-radius: 50%; background: var(--fill); color: #fff; transition: transform .2s; }
+.partner-join:hover .partner-join-icon svg { transform: rotate(90deg); }
