@@ -62,3 +62,22 @@ section.container.corporate-hero + * { margin-top: -25px; }
 /* Hero intros read left-aligned everywhere (no justified word gaps). */
 .hero.hero-aligned .intro,
 section.container:is(.services-overview-hero, .service-detail-hero, .corporate-hero) p { text-align: left; }
+
+/* References hero: "+5 GW" counter in the space beside the heading. */
+.hero.hero-aligned.hero-references { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+.gw-counter { display: flex; align-items: baseline; justify-content: flex-end; gap: 6px; color: var(--ink); line-height: 1; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.gw-counter .gw-plus { font-size: 64px; font-weight: 300; color: #8d9baa; transform: translateY(-.35em); }
+.gw-counter .gw-value { font-size: 150px; font-weight: 600; letter-spacing: -.03em; min-width: .62em; text-align: center; }
+.gw-counter .gw-unit { font-size: 56px; font-weight: 500; color: #424f68; margin-left: 4px; }
+@media (max-width: 1439px) {
+  .gw-counter .gw-value { font-size: 120px; }
+  .gw-counter .gw-plus { font-size: 52px; }
+  .gw-counter .gw-unit { font-size: 46px; }
+}
+@media (max-width: 1100px) {
+  .hero.hero-aligned.hero-references { grid-template-columns: minmax(0, 1fr); }
+  .gw-counter { justify-content: flex-start; }
+  .gw-counter .gw-value { font-size: 96px; }
+  .gw-counter .gw-plus { font-size: 42px; }
+  .gw-counter .gw-unit { font-size: 38px; }
+}

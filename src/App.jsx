@@ -17,6 +17,7 @@ import useServiceMetadata from './hooks/useServiceMetadata.js'
 import References from './components/References.jsx'
 import PartnerBlueprint from './components/PartnerBlueprint.jsx'
 import HeroActions from './components/HeroActions.jsx'
+import GigawattCounter from './components/GigawattCounter.jsx'
 import AboutTimeline from './components/AboutTimeline.jsx'
 import useStaggeredReveal from './hooks/useStaggeredReveal.js'
 import { PARTNERS } from './data/partners.js'
@@ -40,7 +41,7 @@ function Hero({ page }) {
       {data[3] && <div className="hero-note"><Note>{data[3]}</Note></div>}
       <HeroActions primary={{ label: page === 'references' ? 'Discuss your project' : 'Start a conversation', href: '/contact#contact' }} secondary={explore} />
     </div>
-    {page === 'references' ? null : page === 'partners' ? <Photo className="partners-hero-photo" src="/assets/partners-aerial.jpg" alt="Aerial view of solar panels and wind turbines with mountains in the background" label={data[4]} /> : <Photo label={data[4]} decorative={page !== 'about'} srcSet={page === 'references' ? '/assets/reference-hero-640.webp 640w, /assets/reference-hero-1280.webp 1280w' : undefined} sizes={page === 'references' ? '(max-width: 580px) calc(100vw - 40px), (max-width: 1150px) 50vw, 700px' : undefined} src={page === 'references' ? '/assets/reference-hero-1280.webp' : photo} alt={page === 'references' ? 'Illustrative wind turbines across a rocky mountain landscape' : undefined} position={page === 'references' ? '50% 40%' : undefined} />}
+    {page === 'references' ? <GigawattCounter /> : page === 'partners' ? <Photo className="partners-hero-photo" src="/assets/partners-aerial.jpg" alt="Aerial view of solar panels and wind turbines with mountains in the background" label={data[4]} /> : <Photo label={data[4]} decorative={page !== 'about'} srcSet={page === 'references' ? '/assets/reference-hero-640.webp 640w, /assets/reference-hero-1280.webp 1280w' : undefined} sizes={page === 'references' ? '(max-width: 580px) calc(100vw - 40px), (max-width: 1150px) 50vw, 700px' : undefined} src={page === 'references' ? '/assets/reference-hero-1280.webp' : photo} alt={page === 'references' ? 'Illustrative wind turbines across a rocky mountain landscape' : undefined} position={page === 'references' ? '50% 40%' : undefined} />}
   </section>
 }
 function About() { return <>
