@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowRight, Plus, Settings, ChartNoAxesColumnIncreasing, Globe, Users, Search, ClipboardList, X } from 'lucide-react'
+import { ArrowRight, Settings, ChartNoAxesColumnIncreasing, Globe, Users, Search, ClipboardList, X } from 'lucide-react'
 import { ArrowUpRight, Logo } from './components/Icons.jsx'
 import Header from './components/Header.jsx'
 import Footer from './components/Footer.jsx'
@@ -71,17 +71,12 @@ function PartnerGrid() {
         </span>
       </a>
     )}
-      <a className="partner-card original-partner partner-join" href="/contact#contact">
-        <span className="eyebrow">Partnership</span>
-        <span className="partner-join-icon" aria-hidden="true"><Plus size={26} strokeWidth={1.4} /></span>
-        <span className="partner-body">
-          <span className="partner-name">Become our partner</span>
-          <span className="partner-summary">Bring your specialist expertise to renewable-energy projects with a coordinated delivery team.</span>
-        </span>
-        <span className="partner-foot">
-          <span className="partner-region">Your company</span>
-          <span className="partner-visit">Get in touch <ArrowRight size={14} /></span>
-        </span>
+      <a className="partner-card partner-join" href="/contact#contact">
+        <span className="partner-join-rings" aria-hidden="true" />
+        <span className="partner-join-eyebrow">Partnership</span>
+        <span className="partner-join-title">Become our partner</span>
+        <span className="partner-join-text">Bring your specialist expertise to renewable-energy projects with a coordinated delivery team.</span>
+        <span className="partner-join-button">Get in touch <ArrowRight size={16} aria-hidden="true" /></span>
       </a>
     </div>
   </section>
