@@ -100,27 +100,20 @@ export default function References() {
     window.history[replace ? 'replaceState' : 'pushState'](historyState, '', url)
     setState(locationState())
   }
-  const listingUrl = '/references' + (state.filter === 'all' ? '' : '?service=' + state.filter)
+  const listingUrl = '/references'
   const close = () => {
     if (window.history.state?.referenceModal) window.history.back()
     else navigate(listingUrl, null, true)
   }
-  const projects = PROJECTS.filter(project => state.filter === 'all' || project.categories.includes(state.filter))
+  const projects = PROJECTS
   return <>
     <ReferenceMetadata project={state.project} invalid={state.invalid} />
     <section className="container references section" id="projects" tabIndex={-1}>
       {state.invalid && <div className="reference-not-found"><h2>Project not found</h2><a href="/references">Browse all references</a></div>}
       <div className="section-head">
         <h2>Selected references</h2>
-        <div className="filters" role="group" aria-label="Filter by service">
-          {SERVICE_FILTERS.map(filter => <button type="button" key={filter.id} aria-pressed={filter.id === state.filter}
-            className={filter.id === state.filter ? 'active' : ''} onClick={() => navigate('/references' + (filter.id === 'all' ? '' : '?service=' + filter.id))}>{filter.label}</button>)}
-        </div>
       </div>
-      <div className="reference-grid-caption">
-        <p role="status" aria-live="polite" aria-atomic="true">{projects.length} {projects.length === 1 ? 'reference' : 'references'}</p>
-      </div>
-      <div className="project-grid" ref={projectGrid}>{projects.map(project => <ProjectCard key={project.slug} project={project} filter={state.filter}
+      <div className="project-grid" ref={projectGrid}>{projects.map(project => <ProjectCard key={project.slug} project={project} filter="all"
         onOpen={event => {
           if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
           event.preventDefault()

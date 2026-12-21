@@ -1,3 +1,4 @@
+import { useId } from 'react'
 export const Caret = (props) => (
   <svg className="caret" viewBox="0 0 12 8" aria-hidden="true" {...props}>
     <path d="M1 1.5 6 6.5 11 1.5" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
@@ -57,11 +58,16 @@ export const WhatsApp = () => (
   </svg>
 )
 
-export const Logo = ({ light = false }) => (
+export const Logo = ({ light = false }) => {
+  const clip = `logo-clip-${useId().replace(/[^a-zA-Z0-9]/g, '')}`
+  return (
   <span className={light ? 'logo-mark is-light' : 'logo-mark'} role="img" aria-label="WINDTHINK">
     <svg viewBox="0 0 1600 213" fill="none" strokeWidth="17" strokeLinejoin="miter" aria-hidden="true">
+      {/* Trim pointed joins and diagonal ends flat to the cap and base lines, as in the artwork. */}
+      <clipPath id={clip}><rect x="-20" y="-2.5" width="1660" height="218" /></clipPath>
+      <g clipPath={`url(#${clip})`}>
       <g className="logo-a" stroke="currentColor">
-        <path d="M4 6 80 207 157 6 234 207 310 6" />
+        <path d="M-2.8 -12 80 207 157 6 234 207 316.8 -12" />
         <path d="M331 6V207" />
         <path d="M380 207V6L550 207V6" />
         <path d="M603 6H690A100.5 100.5 0 0 1 690 207H603Z" />
@@ -71,8 +77,10 @@ export const Logo = ({ light = false }) => (
         <path d="M913 6V207M1081 6V207M913 100H1081" />
         <path d="M1162 6V207" />
         <path d="M1222 207V6L1393 207V6" />
-        <path d="M1418 6V207M1597 6 1418 135M1475 94 1598 207" />
+        <path d="M1418 6V207M1622 -12 1418 135M1475 94 1617.6 225" />
+      </g>
       </g>
     </svg>
   </span>
-)
+  )
+}

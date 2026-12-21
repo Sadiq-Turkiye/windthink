@@ -67,8 +67,8 @@
 /* Vector logo: height follows the existing font-size rules. */
 .logo-mark { display: inline-flex; align-items: center; transform: none; }
 .logo-mark svg { display: block; height: .72em; width: auto; overflow: visible; }
-.logo-mark .logo-a { color: #acadae; }
-.logo-mark .logo-b { color: #202344; }
+.logo-mark .logo-a, .site-header .logo-mark .logo-a { color: #a7a5a6; }
+.logo-mark .logo-b, .site-header .logo-mark .logo-b { color: #1f2352; }
 .logo-mark.is-light .logo-a { color: #c9ced6; }
 .logo-mark.is-light .logo-b { color: #fff; }
 /* Contact hero: text left, medium line illustration right. */
@@ -93,7 +93,5 @@
 .contact-hero-art .lag-1 .partner-blades { animation-delay: -1.5s; }
 .contact-hero-art .lag-2 .partner-blades { animation-delay: -3.5s; }
 .contact-hero-art .lag-3 .partner-blades { animation-delay: -5.5s; }
-/* Contact hero: both actions share one look; the hovered one fills dark. */
-.contact-hero .page-hero-actions > a.btn.hero-action:is(.btn-solid,.btn-ghost) { background: #fff; border-color: #e7ebf0; color: var(--ink); box-shadow: none; }
-.contact-hero .page-hero-actions > a.btn.hero-action:is(.btn-solid,.btn-ghost):hover,
-.contact-hero .page-hero-actions > a.btn.hero-action:is(.btn-solid,.btn-ghost):focus-visible { background: #424f68; border-color: #424f68; color: #fff; }
+/* Contact hero: the active button is always slate blue, never navy. */
+.contact-hero .page-hero-actions > a.btn.hero-action.btn-solid:is(:hover,:focus-visible) { background: #424f68; border-color: #424f68; color: #fff; box-shadow: 0 6px 16px #424f6833; }
