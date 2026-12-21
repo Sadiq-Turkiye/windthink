@@ -110,8 +110,9 @@ export default function References() {
     <ReferenceMetadata project={state.project} invalid={state.invalid} />
     <section className="container references section" id="projects" tabIndex={-1}>
       {state.invalid && <div className="reference-not-found"><h2>Project not found</h2><a href="/references">Browse all references</a></div>}
-      <div className="section-head">
+      <div className="references-head">
         <h2>Selected references</h2>
+        <p>Our experience spans over 5 GW of wind energy projects. Due to client confidentiality obligations, only selected references are presented below.</p>
       </div>
       <div className="project-grid" ref={projectGrid}>{projects.map(project => <ProjectCard key={project.slug} project={project} filter="all"
         onOpen={event => {
