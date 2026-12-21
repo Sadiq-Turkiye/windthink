@@ -7,27 +7,27 @@
   margin-top: 28px;
 }
 .page-hero-actions > a.btn.hero-action {
-  flex: 0 1 200px;
-  width: 200px;
+  flex: 0 0 auto;
+  width: auto;
   max-width: 100%;
   height: 46px;
   min-height: 46px;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 10px 16px;
+  justify-content: center;
+  gap: 12px;
+  padding: 10px 20px;
   font-size: 11px;
   font-weight: 500;
   line-height: 1.4;
   text-align: left;
-  white-space: normal;
+  white-space: nowrap;
   border: 1px solid var(--ink);
-  border-radius: 3px;
+  border-radius: 8px;
 }
-.page-hero-actions > .hero-action.btn-solid { background: #4f5072; border-color: #4f5072; color: #fff; }
-.page-hero-actions > .hero-action.btn-ghost { background: #fff; color: var(--ink); box-shadow: none; }
-.page-hero-actions > .hero-action.btn-solid:hover { background: #5f6084; border-color: #5f6084; }
+.page-hero-actions > a.btn.hero-action.btn-solid { background: #4f5072; border-color: #4f5072; color: #fff; }
+.page-hero-actions > a.btn.hero-action.btn-ghost { background: #fff; color: var(--ink); border-color: #c9cbdd; box-shadow: none; }
+.page-hero-actions > a.btn.hero-action.btn-solid:hover { background: #5f6084; border-color: #5f6084; }
 .page-hero-actions > .hero-action.btn-ghost:hover { background: #f0f1f9; }
-.page-hero-actions > .hero-action svg { width: 19px; height: 19px; }
+.page-hero-actions > .hero-action svg { width: 17px; height: 17px; }
 @media (max-width: 580px) {
   .page-hero-actions > a.btn.hero-action { flex-basis: 100%; width: 100%; }
 }

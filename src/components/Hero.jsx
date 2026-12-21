@@ -27,9 +27,6 @@ export default function Hero() {
           />
         </div>
 
-        <figure className="hero-media photo">
-          <img src="/assets/wind-farm.jpg" alt="Wind farm across a mountain landscape" />
-        </figure>
       </div>
     </section>
   )

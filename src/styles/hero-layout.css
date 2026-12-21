@@ -58,3 +58,6 @@
 @media (max-width: 360px) {
   .hero.hero-aligned { --hero-heading-size: 36px; }
 }
+/* Contact hero has no photo: text only, full width. */
+.hero.hero-aligned.contact-hero .hero-grid { grid-template-columns: minmax(0, 1fr); }
+.hero.hero-aligned.contact-hero .hero-copy { grid-template-rows: none; min-height: 0; }
