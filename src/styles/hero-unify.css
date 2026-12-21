@@ -80,3 +80,16 @@ section.container:is(.services-overview-hero, .service-detail-hero, .corporate-h
   .hero.hero-aligned.hero-references { grid-template-columns: minmax(0, 1fr); }
   .gw-counter { --gw-size: 80px; justify-self: start; justify-items: start; border-left: 0; padding: 0; }
 }
+
+/* Partners hero without a photo: single column like References. */
+.hero.hero-aligned.hero-partners { grid-template-columns: minmax(0, 1fr); }
+.hero.hero-aligned.hero-partners .intro { max-width: 720px; }
+.hero.hero-aligned.hero-partners .intro, .hero.hero-aligned.hero-about .intro { text-align: left; }
+
+/* Partner logos balanced to a similar visual size. */
+.partner-grid .original-partner .partner-logo img { height: auto; max-height: none; max-width: 100%; }
+.partner-grid .original-partner .partner-logo--bioinsight img { height: 44px; }
+.partner-grid .original-partner .partner-logo--saraj-in-enjering img { height: 44px; }
+.partner-grid .original-partner .partner-logo--naukaplan img { height: 34px; }
+.partner-grid .original-partner .partner-logo--en-dev img { height: 34px; }
+.partner-grid .original-partner .partner-logo--think-metric img { height: 26px; }

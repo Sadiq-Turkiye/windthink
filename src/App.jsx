@@ -41,7 +41,7 @@ function Hero({ page }) {
       {data[3] && <div className="hero-note"><Note>{data[3]}</Note></div>}
       <HeroActions primary={{ label: page === 'references' ? 'Discuss your project' : 'Start a conversation', href: '/contact#contact' }} secondary={explore} />
     </div>
-    {page === 'references' ? <GigawattCounter /> : page === 'partners' ? <Photo className="partners-hero-photo" src="/assets/partners-aerial.jpg" alt="Aerial view of solar panels and wind turbines with mountains in the background" label={data[4]} /> : <Photo label={data[4]} decorative={page !== 'about'} srcSet={page === 'references' ? '/assets/reference-hero-640.webp 640w, /assets/reference-hero-1280.webp 1280w' : undefined} sizes={page === 'references' ? '(max-width: 580px) calc(100vw - 40px), (max-width: 1150px) 50vw, 700px' : undefined} src={page === 'references' ? '/assets/reference-hero-1280.webp' : photo} alt={page === 'references' ? 'Illustrative wind turbines across a rocky mountain landscape' : undefined} position={page === 'references' ? '50% 40%' : undefined} />}
+    {page === 'references' ? <GigawattCounter /> : page === 'partners' ? null : <Photo label={data[4]} decorative={page !== 'about'} srcSet={page === 'references' ? '/assets/reference-hero-640.webp 640w, /assets/reference-hero-1280.webp 1280w' : undefined} sizes={page === 'references' ? '(max-width: 580px) calc(100vw - 40px), (max-width: 1150px) 50vw, 700px' : undefined} src={page === 'references' ? '/assets/reference-hero-1280.webp' : photo} alt={page === 'references' ? 'Illustrative wind turbines across a rocky mountain landscape' : undefined} position={page === 'references' ? '50% 40%' : undefined} />}
   </section>
 }
 function About() { return <>
@@ -88,7 +88,7 @@ function Partners() {
     <div className="partner-grid original-partners" ref={partnerCards}>{PARTNERS.map(partner =>
       <a className="partner-card original-partner" key={partner.name} href={partner.href} target="_blank" rel="noopener noreferrer">
         <span className="eyebrow">{partner.category}</span>
-        <span className={partner.lightSource ? 'partner-logo is-light-source' : 'partner-logo'}><img src={partner.logo} alt={`${partner.name} official logo`} /></span>
+        <span className={(partner.lightSource ? 'partner-logo is-light-source' : 'partner-logo') + ' partner-logo--' + partner.name.toLowerCase().replace(/[^a-z]+/g, '-')}><img src={partner.logo} alt={`${partner.name} official logo`} /></span>
         <span className="partner-body">
           <span className="partner-name">{partner.name}</span>
           <span className="partner-summary">{partner.summary}</span>
