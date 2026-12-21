@@ -21,12 +21,12 @@
   border-radius: 50%;
   background: var(--fill);
   color: #fff;
-  box-shadow: 0 4px 14px #26254f24;
+  box-shadow: 0 4px 14px #20234424;
   transition: background-color .2s, box-shadow .2s;
 }
 
 .quick-contact-action > svg { width: 24px; height: 24px; stroke-width: 1.7; }
-.quick-contact-action:hover, .quick-contact-action:focus-visible { color: #fff; background: #42416b; box-shadow: 0 5px 18px #26254f30; }
+.quick-contact-action:hover, .quick-contact-action:focus-visible { color: #fff; background: #505d78; box-shadow: 0 5px 18px #20234430; }
 .quick-contact-action:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 .quick-contact-action[aria-disabled="true"] { cursor: not-allowed; }
 
@@ -69,7 +69,7 @@ body:has(dialog[open]) .quick-contact { visibility: hidden; }
     padding: 12px max(16px, env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) 16px;
     background: white;
     border-top: 1px solid var(--line);
-    box-shadow: 0 -3px 16px #26254f0a;
+    box-shadow: 0 -3px 16px #2023440a;
   }
   .quick-contact-action { width: 48px; height: 48px; }
   .quick-contact-tooltip { right: 0; top: auto; bottom: calc(100% + 10px); transform: none; }

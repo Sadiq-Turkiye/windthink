@@ -6,10 +6,10 @@
 #windthink-homepage .home-parallax { transform: translate(var(--home-parallax-x), var(--home-parallax-y)); transition: transform .12s ease-out; }
 #windthink-homepage .home-turbine { position: absolute; aspect-ratio: 1; pointer-events: none; }
 #windthink-homepage .home-turbine--hero { width: 60%; right: -18%; top: -36%; }
-#windthink-homepage .home-turbine-mast { position: absolute; top: 58.5%; left: 45%; width: 10%; height: 112%; background: linear-gradient(90deg, #9daab7, #f4f6f8 48%, #cbd3db 79%, #a2afbc); clip-path: polygon(27% 0, 73% 0, 100% 100%, 0 100%); }
-#windthink-homepage .home-turbine-mast::after { content: ''; position: absolute; top: 48%; left: 0; right: 0; height: 1px; background: #94a2b24d; }
+#windthink-homepage .home-turbine-mast { position: absolute; top: 58.5%; left: 45%; width: 10%; height: 112%; background: linear-gradient(90deg, #acadae, #f7f8fa 48%, #e7ebf0 79%, #acadae); clip-path: polygon(27% 0, 73% 0, 100% 100%, 0 100%); }
+#windthink-homepage .home-turbine-mast::after { content: ''; position: absolute; top: 48%; left: 0; right: 0; height: 1px; background: #8d9baa4d; }
 #windthink-homepage .home-turbine-rotor { display: block; width: 100%; height: 100%; transform-origin: 50% 58.5%; animation: wt-home-rotor 19s linear infinite; }
-#windthink-homepage .home-wind-trails { position: absolute; inset: 0; width: 100%; height: 100%; color: #394879; pointer-events: none; }
+#windthink-homepage .home-wind-trails { position: absolute; inset: 0; width: 100%; height: 100%; color: #505d78; pointer-events: none; }
 #windthink-homepage .home-hero-trails { left: 65%; width: 35%; top: 0; height: 82%; }
 #windthink-homepage .home-wind-particle { offset-distance: 0%; animation: wt-home-particle 13s linear infinite; }
 #windthink-homepage #home-services { scroll-margin-top: 24px; }
@@ -21,8 +21,8 @@
 #windthink-homepage .home-service-panel { animation: wt-home-scene .3s ease-out both; }
 #windthink-homepage .home-scene-parallax { position: relative; }
 #windthink-homepage .home-category-list { display: flex; flex-direction: column; }
-#windthink-homepage .home-category-list > button { display: flex; align-items: center; justify-content: space-between; gap: 15px; min-height: 86px; width: 100%; border: 0; border-top: 1px solid #d3d8e7; padding: 14px 5px 14px 20px; background: transparent; text-align: left; font-size: 32px; font-weight: 500; }
-#windthink-homepage .home-category-list > button:last-child { border-bottom: 1px solid #d3d8e7; }
+#windthink-homepage .home-category-list > button { display: flex; align-items: center; justify-content: space-between; gap: 15px; min-height: 86px; width: 100%; border: 0; border-top: 1px solid #e7ebf0; padding: 14px 5px 14px 20px; background: transparent; text-align: left; font-size: 32px; font-weight: 500; }
+#windthink-homepage .home-category-list > button:last-child { border-bottom: 1px solid #e7ebf0; }
 #windthink-homepage .home-category-list > button[aria-selected='true'] .home-category-arrow { background: var(--home-ink); border-color: var(--home-ink); color: #fff; }
 #windthink-homepage .home-category-list > button:hover { color: var(--home-ink); }
 #windthink-homepage .home-category-list > button:focus-visible { outline-offset: -3px; }

@@ -33,7 +33,7 @@
 .reference-description .reference-client { color: var(--ink); font-size: 14px; font-weight: 600; line-height: 1.6; }
 .reference-description h2 { font-size: 25px; line-height: 1.3; }
 .reference-description h3 { font-size: 18px; line-height: 1.4; }
-.reference-description p, .reference-description li { font-size: 15px; line-height: 1.65; color: #5d607d; }
+.reference-description p, .reference-description li { font-size: 15px; line-height: 1.65; color: #505d78; }
 .reference-description ul { padding-left: 22px; margin: 12px 0 20px; }
 .reference-description li + li { margin-top: 8px; }
 .reference-facts { display: flex; flex-wrap: wrap; gap: 20px 40px; padding: 18px 0; border-block: 1px solid var(--line); }
@@ -49,7 +49,7 @@
 .references .project-body .eyebrow { font-size:11px; line-height:1.6; overflow-wrap:anywhere; }
 .references .project-body > div { margin-top:auto; padding-top:8px; }
 .references .project-link { font-size:11px; }
-.references .country { top:12px; left:14px; max-width:calc(100% - 115px); padding:8px 10px; background:#f8f8fc; border-radius:4px; line-height:1.4; }
+.references .country { top:12px; left:14px; max-width:calc(100% - 115px); padding:8px 10px; background:#f7f8fa; border-radius:4px; line-height:1.4; }
 .references .project-body.has-client-logo { display:grid; grid-template-columns:minmax(0,1fr) 240px; column-gap:20px; align-content:start; }
 .references .has-client-logo > .eyebrow,.references .has-client-logo > h3,.references .has-client-logo > div { grid-column:1; }
 .references .has-client-logo > .eyebrow { grid-column:1 / -1; }

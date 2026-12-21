@@ -15,8 +15,8 @@
 .partner-section{padding-bottom:34px}
 .original-partners{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .original-partner{display:flex;flex-direction:column;align-items:stretch;gap:0;min-height:0;padding:22px 24px 20px;background:#fff;border:1px solid var(--line);border-radius:5px;text-align:left;transition:border-color .2s,box-shadow .2s}
-.original-partner:hover{border-color:#8a8ca8;box-shadow:0 4px 15px #25244f0d;color:inherit}
-.original-partner>.eyebrow{color:#797b9d;font-size:9px}
+.original-partner:hover{border-color:#8d9baa;box-shadow:0 4px 15px #2023440d;color:inherit}
+.original-partner>.eyebrow{color:#8d9baa;font-size:9px}
 .partner-lifecycle .lifecycle-steps>div{--step-delay:0s}
 .partner-lifecycle .lifecycle-steps>div:nth-child(2){--step-delay:2s}
 .partner-lifecycle .lifecycle-steps>div:nth-child(3){--step-delay:4s}
@@ -33,8 +33,8 @@
   .partner-lifecycle .lifecycle-steps:has(>div:last-child[data-reveal="visible"])>div:not(:last-child)::after{content:'';position:absolute;top:28px;left:calc(50% + 30px);width:calc(100% - 60px);height:2px;background:white;transform-origin:left center;pointer-events:none;animation:lifecycle-link-sweep 8s ease-in-out calc(1s + var(--step-delay)) infinite both}
 }
 @keyframes lifecycle-node-pulse{
-  0%,25%,100%{background:var(--fill);border-color:#ceceda;box-shadow:0 0 0 0 #ffffff00}
-  7%,17%{background:#48476d;border-color:white;box-shadow:0 0 0 5px #ffffff14}
+  0%,25%,100%{background:var(--fill);border-color:#e7ebf0;box-shadow:0 0 0 0 #ffffff00}
+  7%,17%{background:#505d78;border-color:white;box-shadow:0 0 0 5px #ffffff14}
 }
 @keyframes lifecycle-icon-lift{
   0%,25%,100%{transform:translateY(0) scale(1)}
@@ -58,7 +58,7 @@
 .partner-name{display:block;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;margin-bottom:9px}
 .partner-summary{display:block;font-size:13px;line-height:1.5;color:var(--muted)}
 .partner-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:20px;padding-top:15px;border-top:1px solid var(--line)}
-.partner-region{font-size:9px;text-transform:uppercase;letter-spacing:.04em;color:#8e90b0}
+.partner-region{font-size:9px;text-transform:uppercase;letter-spacing:.04em;color:#8d9baa}
 .partner-visit{display:flex;align-items:center;gap:9px;font-size:9px;text-transform:uppercase;letter-spacing:.04em;color:var(--ink);white-space:nowrap}
 .partner-visit svg{transition:transform .2s}
 .original-partner:hover .partner-visit svg{transform:translate(2px,-2px)}
@@ -67,7 +67,7 @@
 .why{padding-top:8px}
 .why .benefits>div{position:relative;min-width:0;border-radius:6px;background:#fff;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
 @media(hover:hover) and (pointer:fine){
-  .why .benefits>div:hover{z-index:1;transform:translateY(-6px) scale(1.015);border-color:transparent;box-shadow:0 12px 28px #26254f1f}
+  .why .benefits>div:hover{z-index:1;transform:translateY(-6px) scale(1.015);border-color:transparent;box-shadow:0 12px 28px #2023441f}
 }
 @media(prefers-reduced-motion:reduce){
   .why .benefits>div:hover{transform:none}

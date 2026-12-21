@@ -1,16 +1,16 @@
-.service-detail { --detail-muted: #6c7091; }
+.service-detail { --detail-muted: #505d78; }
 .service-detail p, .service-scope-body li { color: var(--detail-muted); }
 .service-detail-hero { display: grid; grid-template-columns: .85fr 1.15fr; gap: 40px; align-items: center; padding-top: 30px; padding-bottom: 30px; }
 .service-detail-copy { min-width: 0; }
-.service-breadcrumb ol { display: flex; flex-wrap: wrap; gap: 7px; list-style: none; padding: 0; margin: 0 0 26px; color: #656b91; font-size: 10px; text-transform: uppercase; line-height: 1.7; }
-.service-breadcrumb li + li::before { content: '/'; margin-right: 7px; color: #a2a5bc; }
+.service-breadcrumb ol { display: flex; flex-wrap: wrap; gap: 7px; list-style: none; padding: 0; margin: 0 0 26px; color: #505d78; font-size: 10px; text-transform: uppercase; line-height: 1.7; }
+.service-breadcrumb li + li::before { content: '/'; margin-right: 7px; color: #acadae; }
 .service-breadcrumb a:hover { text-decoration: underline; }
 .service-detail h1 { font-size: 56px; line-height: 1.04; max-width: 540px; overflow-wrap: break-word; }
 .service-detail h1.is-long-title { font-size: 48px; }
 .service-title-line { display: block; }
 .service-detail-subtitle { margin-top: 17px; font-size: 23px; line-height: 1.3; }
 .service-detail-description { margin-top: 15px; max-width: 510px; font-size: 18px; line-height: 1.45; }
-.service-detail-image { overflow: hidden; min-width: 0; aspect-ratio: 16/9; background: #eef0f5; }
+.service-detail-image { overflow: hidden; min-width: 0; aspect-ratio: 16/9; background: #e7ebf0; }
 .service-detail-image img { display: block; width: 100%; height: 100%; object-fit: cover; filter: saturate(.75); }
 .service-detail-hero-image { border-radius: 7px; }
 .service-detail-scope { border-top: 1px solid var(--line); padding: 28px 0 30px; scroll-margin-top: 24px; }
@@ -18,26 +18,26 @@
 .service-scope-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 .service-scope-card { min-width: 0; border: 1px solid var(--line); border-radius: 5px; overflow: hidden; background: white; }
 .service-scope-body { padding: 16px 19px 21px; }
-.service-detail-index { display: block; font-size: 11px; color: #656b91; margin-bottom: 6px; }
+.service-detail-index { display: block; font-size: 11px; color: #505d78; margin-bottom: 6px; }
 .service-scope-body h3 { font-size: 22px; line-height: 1.25; font-weight: 600; }
 .service-scope-body ul { padding-left: 18px; margin: 11px 0 0; font-size: 15px; line-height: 1.55; }
 .service-scope-body li::marker { color: var(--ink); }
 .service-approach { position: relative; overflow: hidden; padding: 34px 0 38px; background: var(--fill); color: white; }
 .service-approach::after { content: ''; position: absolute; right: 2%; top: -150px; width: 330px; height: 330px; background: url('/assets/turbine-blueprint.svg') center/contain no-repeat; opacity: .3; pointer-events: none; }
 .service-approach .container { position: relative; z-index: 1; }
-.service-approach .eyebrow { color: #e3e4ef; margin-bottom: 13px; }
+.service-approach .eyebrow { color: #e7ebf0; margin-bottom: 13px; }
 .service-approach h2 { font-size: 38px; margin-bottom: 31px; }
 .service-approach-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 0; margin: 0; list-style: none; }
 .service-approach-steps li { display: flex; gap: 22px; min-width: 0; padding: 5px 35px 5px 0; }
 .service-approach-steps li + li { padding-left: 35px; border-left: 1px solid #ffffff50; }
-.service-approach-icon { display: grid; place-items: center; width: 60px; height: 60px; flex-shrink: 0; border: 1px solid #eeeef7; border-radius: 50%; }
+.service-approach-icon { display: grid; place-items: center; width: 60px; height: 60px; flex-shrink: 0; border: 1px solid #e7ebf0; border-radius: 50%; }
 .service-approach-steps h3 { font-size: 20px; margin: 4px 0 12px; }
-.service-approach-steps p { color: #d6d7e6; font-size: 15px; line-height: 1.5; max-width: 260px; }
+.service-approach-steps p { color: #e7ebf0; font-size: 15px; line-height: 1.5; max-width: 260px; }
 .service-approach-steps li > div { min-width: 0; transition: transform .22s ease; }
 .service-approach-steps .service-approach-icon { transition: transform .22s ease, background-color .22s ease, color .22s ease, box-shadow .22s ease; }
 @media (hover: hover) and (pointer: fine) {
   .service-approach-steps li:hover > div { transform: translateY(-6px); }
-  .service-approach-steps li:hover > .service-approach-icon { transform: translateY(-6px) scale(1.08); background: #fff; color: var(--ink); box-shadow: 0 8px 20px #10113550; }
+  .service-approach-steps li:hover > .service-approach-icon { transform: translateY(-6px) scale(1.08); background: #fff; color: var(--ink); box-shadow: 0 8px 20px #20234450; }
 }
 @media (prefers-reduced-motion: reduce) {
   .service-approach-steps li > div, .service-approach-steps .service-approach-icon { transition: none; }
@@ -45,20 +45,20 @@
 }
 .service-feature { display: grid; grid-template-columns: 1.18fr 1fr; gap: 42px; align-items: center; padding-top: 30px; padding-bottom: 30px; }
 .service-feature .service-detail-image { border-radius: 6px; }
-.service-feature-rule { display: block; width: 35px; height: 2px; background: #62648f; margin-bottom: 23px; }
+.service-feature-rule { display: block; width: 35px; height: 2px; background: #505d78; margin-bottom: 23px; }
 .service-feature h2 { font-size: 43px; max-width: 550px; }
 .service-feature p { font-size: 20px; line-height: 1.45; margin-top: 20px; max-width: 550px; }
 .service-related { background: #fff; padding: 23px 0; }
-.service-related h2.eyebrow { font-size: 10px; color: #656b91; margin-bottom: 12px; }
+.service-related h2.eyebrow { font-size: 10px; color: #505d78; margin-bottom: 12px; }
 .service-related-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; }
 .service-related-link { display: flex; align-items: center; gap: 18px; padding: 8px; border: 1px solid var(--line); border-radius: 4px; background: white; min-width: 0; transition: border-color .2s; }
-.service-related-link:hover { border-color: #8a8ca8; color: var(--ink); }
+.service-related-link:hover { border-color: #8d9baa; color: var(--ink); }
 .service-related-link .service-detail-image { width: 42%; flex-shrink: 0; aspect-ratio: 1.8; border-radius: 2px; }
 .service-related-link > span { font-size: 14px; line-height: 1.4; font-weight: 500; min-width: 0; }
 .service-related-link > svg { margin-left: auto; margin-right: 9px; }
-.service-detail-cta { background: #f8f9fd url('/assets/turbines-outline.svg') right bottom/auto 115% no-repeat; }
+.service-detail-cta { background: #f7f8fa url('/assets/turbines-outline.svg') right bottom/auto 115% no-repeat; }
 .service-detail-cta .container { display: flex; align-items: center; justify-content: space-between; gap: 28px; padding-top: 32px; padding-bottom: 35px; min-height: 155px; }
-.service-detail-cta .eyebrow { font-size: 10px; margin-bottom: 13px; color: #656b91; }
+.service-detail-cta .eyebrow { font-size: 10px; margin-bottom: 13px; color: #505d78; }
 .service-detail-cta h2 { font-size: 38px; }
 .service-missing { min-height: 60vh; padding-top: 70px; padding-bottom: 70px; }
 .service-missing .btn { margin-top: 30px; }
