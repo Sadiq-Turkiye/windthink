@@ -6,7 +6,7 @@ import { CONTACT, SOCIALS } from '../data/site.js'
 const links = [
   { id: 'phone', label: 'Call WINDTHINK', hint: CONTACT.phone, href: CONTACT.phoneHref, Icon: Phone },
   { id: 'email', label: 'Email WINDTHINK', hint: CONTACT.email, href: CONTACT.emailHref, Icon: Mail },
-  { id: 'linkedin', label: 'WINDTHINK LinkedIn profile', hint: 'WINDTHINK on LinkedIn', href: SOCIALS.find(profile => profile.label === 'LinkedIn')?.href, Icon: LinkedIn, external: true }
+  { id: 'linkedin', label: 'WINDTHINK LinkedIn profile', hint: 'WINDTHINK', href: SOCIALS.find(profile => profile.label === 'LinkedIn')?.href, Icon: LinkedIn, external: true }
 ]
 
 export default function QuickContact() {
