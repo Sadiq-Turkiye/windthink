@@ -65,7 +65,7 @@ section.container:is(.services-overview-hero, .service-detail-hero, .corporate-h
 
 /* References hero: "+5 GW" counter in the space beside the heading. */
 .hero.hero-aligned.hero-references { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
-.gw-counter { --gw-size: 104px; display: grid; justify-items: center; gap: 14px; color: var(--ink); padding: 18px 28px 20px; border-left: 1px solid var(--line); }
+.gw-counter { --gw-size: 104px; display: grid; justify-items: center; gap: 14px; color: var(--ink); padding: 18px 0 20px; }
 .gw-figure { display: flex; align-items: center; gap: 4px; line-height: .9; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .gw-figure .gw-plus, .gw-figure .gw-unit { font-size: calc(var(--gw-size) * .42); font-weight: 500; color: #424f68; line-height: 1; }
 .gw-figure .gw-value { font-size: var(--gw-size); font-weight: 600; letter-spacing: -.04em; line-height: .9; display: inline-block; min-width: .6em; text-align: center; animation: gw-in .45s ease-out both; }
@@ -93,3 +93,22 @@ section.container:is(.services-overview-hero, .service-detail-hero, .corporate-h
 .partner-grid .original-partner .partner-logo--naukaplan img { height: 34px; }
 .partner-grid .original-partner .partner-logo--en-dev img { height: 34px; }
 .partner-grid .original-partner .partner-logo--think-metric img { height: 26px; }
+
+/* Partner cards: centred logos in their real colours, more compact boxes. */
+.partner-grid.original-partners { gap: 16px; }
+.partner-grid .original-partner { padding: 16px 18px 14px; }
+.partner-grid .original-partner .partner-logo { justify-content: center; height: 60px; margin: 10px 0 0; }
+.partner-grid .original-partner .partner-logo img,
+.partner-grid .original-partner:is(:hover, :focus-visible) .partner-logo img { filter: none; object-position: center; opacity: 1; }
+/* Bioinsight's file is white artwork; show it in navy so it reads on white. */
+.partner-grid .original-partner .partner-logo.is-light-source img,
+.partner-grid .original-partner:is(:hover, :focus-visible) .partner-logo.is-light-source img { filter: brightness(0) saturate(100%) invert(15%) sepia(18%) saturate(1700%) hue-rotate(205deg); }
+.partner-grid .original-partner .partner-body { margin-top: 12px; }
+.partner-grid .original-partner .partner-name { font-size: 12px; margin-bottom: 6px; }
+.partner-grid .original-partner .partner-summary { font-size: 14px; line-height: 1.5; text-align: left; hyphens: manual; }
+.partner-grid .original-partner .partner-foot { margin-top: 14px; padding-top: 11px; }
+
+/* Left-align hero intros and partner descriptions (outranks the sitewide justify rule in polish.css). */
+:root main :is(.hero.hero-aligned .intro, .services-overview-hero p, .service-detail-hero p, .corporate-hero p, .partner-grid .original-partner .partner-summary) {
+  text-align: left; hyphens: manual;
+}
