@@ -58,8 +58,21 @@ export const WhatsApp = () => (
 )
 
 export const Logo = ({ light = false }) => (
-  <span className={light ? 'logo-mark is-light' : 'logo-mark'}>
-    <span className="logo-a">WIND</span>
-    <span className="logo-b">THINK</span>
+  <span className={light ? 'logo-mark is-light' : 'logo-mark'} role="img" aria-label="WINDTHINK">
+    <svg viewBox="0 0 1600 213" fill="none" strokeWidth="17" strokeLinejoin="miter" aria-hidden="true">
+      <g className="logo-a" stroke="currentColor">
+        <path d="M4 6 80 207 157 6 234 207 310 6" />
+        <path d="M331 6V207" />
+        <path d="M380 207V6L550 207V6" />
+        <path d="M603 6H690A100.5 100.5 0 0 1 690 207H603Z" />
+      </g>
+      <g className="logo-b" stroke="currentColor">
+        <path d="M705 6H887M796 6V207" />
+        <path d="M913 6V207M1081 6V207M913 100H1081" />
+        <path d="M1162 6V207" />
+        <path d="M1222 207V6L1393 207V6" />
+        <path d="M1418 6V207M1597 6 1418 135M1475 94 1598 207" />
+      </g>
+    </svg>
   </span>
 )

@@ -1,4 +1,5 @@
 import HeroActions from './HeroActions.jsx'
+import ContactHeroArt from './ContactHeroArt.jsx'
 
 export default function Hero() {
   return (
@@ -27,6 +28,7 @@ export default function Hero() {
           />
         </div>
 
+        <div className="contact-hero-visual" ><ContactHeroArt /></div>
       </div>
     </section>
   )
