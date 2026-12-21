@@ -6,7 +6,7 @@ export default function Hero() {
       <div className="hero-grid">
         <div className="hero-copy">
           <h1>
-            Let&rsquo;s engineer what&rsquo;s next.
+            Let&rsquo;s engineer what&rsquo;s next
           </h1>
 
           <p className="intro">
@@ -19,7 +19,9 @@ export default function Hero() {
             primary={{ label: 'Start a conversation', href: '#contact', onClick: event => {
               event.preventDefault()
               window.history.replaceState(null, '', '#contact')
-              document.getElementById('name')?.focus()
+              const box = document.querySelector('#contact .contact-grid')
+              if (box) box.scrollIntoView({ behavior: 'smooth', block: box.offsetHeight < window.innerHeight ? 'center' : 'start' })
+              document.getElementById('name')?.focus({ preventScroll: true })
             } }}
             secondary={{ label: 'Find our office', href: '#office' }}
           />

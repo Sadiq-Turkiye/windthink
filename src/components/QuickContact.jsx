@@ -1,11 +1,10 @@
 import { useEffect, useState } from 'react'
 import { Mail, Phone } from 'lucide-react'
-import { LinkedIn, WhatsApp } from './Icons.jsx'
+import { LinkedIn } from './Icons.jsx'
 import { CONTACT, SOCIALS } from '../data/site.js'
 
 const links = [
   { id: 'phone', label: 'Call WINDTHINK', hint: CONTACT.phone, href: CONTACT.phoneHref, Icon: Phone },
-  { id: 'whatsapp', label: 'WhatsApp', hint: CONTACT.whatsapp || 'WhatsApp', href: CONTACT.whatsappHref, Icon: WhatsApp, external: true },
   { id: 'email', label: 'Email WINDTHINK', hint: CONTACT.email, href: CONTACT.emailHref, Icon: Mail },
   { id: 'linkedin', label: 'WINDTHINK LinkedIn profile', hint: 'WINDTHINK on LinkedIn', href: SOCIALS.find(profile => profile.label === 'LinkedIn')?.href, Icon: LinkedIn, external: true }
 ]

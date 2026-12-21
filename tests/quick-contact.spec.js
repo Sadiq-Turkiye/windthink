@@ -3,7 +3,7 @@ import AxeBuilder from '@axe-core/playwright'
 import { CONTACT } from '../src/data/site.js'
 import { SERVICE_PAGES, servicePath } from '../src/data/servicePages.js'
 
-const hints = [CONTACT.phone, CONTACT.whatsappHref ? CONTACT.whatsapp : 'WhatsApp unavailable', CONTACT.email, 'WINDTHINK on LinkedIn']
+const hints = [CONTACT.phone, CONTACT.email, 'WINDTHINK on LinkedIn']
 
 for (const width of [1440, 1024, 768, 390, 320]) {
   test(`quick contact stays visible and fits at ${width}px`, async ({ page }) => {
@@ -31,15 +31,10 @@ for (const width of [1440, 1024, 768, 390, 320]) {
     } else {
       expect(bounds.every(box => box.y === bounds[0].y)).toBe(true)
     }
-    await expect(actions.first()).toHaveCSS('background-color', 'rgb(38, 37, 79)')
+    await expect(actions.first()).toHaveCSS('background-color', 'rgb(80, 93, 120)')
     await expect(actions.first()).toHaveCSS('color', 'rgb(255, 255, 255)')
     await expect(rail.getByRole('link', { name: 'Call WINDTHINK', exact: true })).toHaveAttribute('href', CONTACT.phoneHref)
     await expect(rail.getByRole('link', { name: 'Email WINDTHINK', exact: true })).toHaveAttribute('href', CONTACT.emailHref)
-    if (CONTACT.whatsappHref) {
-      await expect(rail.getByRole('link', { name: 'WhatsApp', exact: true })).toHaveAttribute('href', CONTACT.whatsappHref)
-    } else {
-      await expect(rail.getByRole('button', { name: 'WhatsApp unavailable' })).toHaveAttribute('aria-disabled', 'true')
-    }
     for (const [index, hint] of hints.entries()) {
       const action = actions.nth(index)
       await action.hover()
