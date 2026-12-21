@@ -12,7 +12,7 @@ export default function ProjectCard({ project, filter = 'all', onOpen }) {
       {project.capacity && <span className="project-tag is-capacity">{project.capacity}</span>}
     </div>
     <div className="project-body">
-      <span className="eyebrow">{project.client}</span>
+      <span className="eyebrow project-clients">{project.client.split(/\s+[–-]\s+/).map((name, index, all) => <span className="project-client-name" key={name}>{name}{index < all.length - 1 && <span className="project-client-sep" aria-hidden="true">·</span>}</span>)}</span>
       <h3>{project.name}</h3>
       <p className="project-scope">{project.scope}</p>
       <span className="project-link">View project <ArrowRight size={16} aria-hidden="true" /></span>

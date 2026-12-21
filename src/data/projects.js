@@ -55,7 +55,7 @@ export const PROJECTS = [
     image: {"src":"/assets/gaziosmanpasa-640.webp","srcSet":"/assets/gaziosmanpasa-640.webp 640w, /assets/gaziosmanpasa-1280.webp 1280w","alt":"Wind turbines across a rocky mountain landscape","position":"50% 65%"},
     logo: '/assets/artibir-lenders-logos.jpg',
     logoAlt: 'Artibir Enerji, Ziraat Katilim, Vakif Katilim and Emlak Katilim logos',
-    client: 'ARTİBİR ENERJİ A.Ş. – ZİRAAT KATILIM BANKASI A.Ş. – VAKIF KATILIM BANKASI A.Ş. - EMLAK KATILIM BANKASI A.Ş.',
+    client: 'ARTİBİR ENERJİ A.Ş. – ZİRAAT KATILIM BANKASI A.Ş. – VAKIF KATILIM BANKASI A.Ş. – EMLAK KATILIM BANKASI A.Ş.',
     title: 'Due Diligence for Lender',
     summary: 'Technical and financial due diligence prior to financial closure of Gaziosmanpaşa WEPP',
     capacity: '50 MW',
@@ -79,7 +79,7 @@ export const PROJECTS = [
     client: 'SANKO ENERJİ – ICBC TÜRKİYE',
     title: 'Due Diligence for Lender',
     capacity: '54 MW',
-    country: 'Turkiye',
+    country: 'Türkiye',
     sections: [{ title: 'Brief description', text: 'Due Diligence Prior to Financial Closure:', items: [
       'Review of Electrical Balance of Plant (eBoP)',
       'Review of Civil Balance of Plant (cBoP)',
