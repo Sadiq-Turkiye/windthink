@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowRight, Settings, ChartNoAxesColumnIncreasing, Globe, Users, Search, ClipboardList, X } from 'lucide-react'
-import { ArrowUpRight } from './components/Icons.jsx'
+import { ArrowUpRight, Logo } from './components/Icons.jsx'
 import Header from './components/Header.jsx'
 import Footer from './components/Footer.jsx'
 import QuickContact from './components/QuickContact.jsx'
@@ -17,6 +17,7 @@ import useServiceMetadata from './hooks/useServiceMetadata.js'
 import References from './components/References.jsx'
 import HeroActions from './components/HeroActions.jsx'
 import GigawattCounter from './components/GigawattCounter.jsx'
+import WhoVisual from './components/WhoVisual.jsx'
 import AboutTimeline from './components/AboutTimeline.jsx'
 import useStaggeredReveal from './hooks/useStaggeredReveal.js'
 import { PARTNERS } from './data/partners.js'
@@ -39,11 +40,11 @@ function Hero({ page }) {
       {data[3] && <div className="hero-note"><Note>{data[3]}</Note></div>}
       {page === 'references' && <HeroActions primary={explore} />}
     </div>
-    {page === 'references' ? <GigawattCounter /> : page === 'about' ? null : <Photo label={data[4]} decorative={page !== 'about'} srcSet={page === 'references' ? '/assets/reference-hero-640.webp 640w, /assets/reference-hero-1280.webp 1280w' : undefined} sizes={page === 'references' ? '(max-width: 580px) calc(100vw - 40px), (max-width: 1150px) 50vw, 700px' : undefined} src={page === 'references' ? '/assets/reference-hero-1280.webp' : photo} alt={page === 'references' ? 'Illustrative wind turbines across a rocky mountain landscape' : undefined} position={page === 'references' ? '50% 40%' : undefined} />}
+    {page === 'references' ? <GigawattCounter /> : page === 'about' ? <div className="about-hero-logo" role="img" aria-label="WINDTHINK"><span className="about-hero-rings" aria-hidden="true" /><Logo /></div> : <Photo label={data[4]} decorative={page !== 'about'} srcSet={page === 'references' ? '/assets/reference-hero-640.webp 640w, /assets/reference-hero-1280.webp 1280w' : undefined} sizes={page === 'references' ? '(max-width: 580px) calc(100vw - 40px), (max-width: 1150px) 50vw, 700px' : undefined} src={page === 'references' ? '/assets/reference-hero-1280.webp' : photo} alt={page === 'references' ? 'Illustrative wind turbines across a rocky mountain landscape' : undefined} position={page === 'references' ? '50% 40%' : undefined} />}
   </section>
 }
 function About() { return <>
-  <section className="container who is-text-only" id="who"><div><h2>Who we are</h2><p>WIND THINK is an engineering service provider specialised in energy projects. Our goal is to be the one-stop shop for engineering services across the complete project lifecycle.</p><p>We combine wind assessment, electrical, civil, structural, geotechnical and financial expertise to turn complex requirements into realistic, buildable solutions.</p></div></section>
+  <section className="container who" id="who"><WhoVisual /><div><h2>Who we are</h2><p>WIND THINK is an engineering service provider specialised in energy projects. Our goal is to be the one-stop shop for engineering services across the complete project lifecycle.</p><p>We combine wind assessment, electrical, civil, structural, geotechnical and financial expertise to turn complex requirements into realistic, buildable solutions.</p></div></section>
   <AboutTimeline />
   <section className="container experience about-experience" aria-labelledby="about-experience-heading">
     <div className="section-head"><h2 id="about-experience-heading">Experience that moves projects forward</h2></div>
@@ -63,7 +64,6 @@ function About() { return <>
   </section>
   <PartnerGrid />
   <LifecycleBand />
-  <StrongerTogether />
   <WorldMap />
 </> }
 function PartnerGrid() {
@@ -102,18 +102,6 @@ function LifecycleBand() {
         <div key={title}><span><Icon size={29} strokeWidth={1.2} /></span><h3>{title}</h3><i /></div>
       )}</div>
     </div>
-  </section>
-  </>
-}
-function StrongerTogether() {
-  return <>
-  <section className="container section why">
-    <div className="group-head">
-      <h2>Stronger together.</h2>
-    </div>
-    <div className="benefits">{[[Settings, 'Deeper specialisation', 'The right expertise for each technical challenge.'], [Globe, 'Local + international', 'Market understanding aligned with global practice.'], [Users, 'One coordinated delivery', 'Clear communication across every workstream.']].map(([Icon, title, text]) =>
-      <div key={title}><Icon size={47} strokeWidth={1} /><div><h3>{title}</h3><p>{text}</p></div></div>
-    )}</div>
   </section>
   </>
 }
