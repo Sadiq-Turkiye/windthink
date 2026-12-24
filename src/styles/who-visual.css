@@ -1,43 +1,41 @@
-.who-visual { width: 100%; max-width: 560px; min-width: 0; align-self: center; justify-self: center; container-type: inline-size; }
+.who-visual { width: 100%; max-width: 640px; min-width: 0; align-self: center; justify-self: center; container-type: inline-size; }
 .who-diagram {
-  position: relative; isolation: isolate; width: 100%; aspect-ratio: 560 / 300;
+  position: relative; isolation: isolate; width: 100%; aspect-ratio: 640 / 350;
   border: 0; overflow: hidden;
   background: transparent;
 }
 .who-connections { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.who-connection { stroke: #b4c1d1; stroke-width: 1.5; vector-effect: non-scaling-stroke; transition: stroke .2s, stroke-width .2s; }
+.who-connection { stroke: #9faec2; stroke-width: 1.5; vector-effect: non-scaling-stroke; transition: stroke .2s, stroke-width .2s; }
 .who-connection.is-active { stroke: #424f68; stroke-width: 2.3; }
 .who-team-hub {
   position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
-  width: 24%; aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+  width: 26%; aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
   border: 1px solid #c7d2df; border-radius: 50%; background: linear-gradient(145deg, #fff, #f6f8fb);
   box-shadow: 0 0 0 8px #e9eef580, 0 8px 24px #3548610d;
 }
-.who-team-hub .logo-mark { display: block; width: 80%; transform: none; }
+.who-team-hub .logo-mark { display: block; width: 76%; transform: none; }
 .who-team-hub .logo-mark svg { display: block; width: 100%; height: auto; }
-.who-team-hub .logo-a { color: #9aa6b5; }
-.who-team-caption { width: 90%; font-size: 8px; line-height: 1.5; letter-spacing: .08em; text-transform: uppercase; text-align: center; color: #52627a; }
+.who-team-hub .logo-a { color: #7b899d; }
+.who-team-caption { width: 90%; font-size: 9.5px; line-height: 1.5; letter-spacing: .06em; text-transform: uppercase; text-align: center; color: #52627a; }
 .who-discipline {
-  position: absolute; transform: translate(-50%, -50%); width: 24%; min-height: max(48px, 14.3%);
+  position: absolute; transform: translate(-50%, -50%); width: 28%; min-height: max(56px, 14.3%);
   display: flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 8px;
-  border: 1px solid #dbe3ed; border-radius: 12px; background: #fff; color: #424f68;
-  box-shadow: 0 3px 8px #35486105; font: 500 12px/1.35 Inter, sans-serif; text-align: center; cursor: pointer;
+  border: 1px solid #cad4e1; border-radius: 12px; background: #fff; color: #424f68;
+  box-shadow: 0 3px 8px #35486105; font: 500 14px/1.35 Inter, sans-serif; text-align: center; cursor: pointer;
   transition: color .2s, background .2s, border-color .2s, box-shadow .2s;
 }
-.who-discipline svg { flex: none; width: 19px; height: 19px; }
+.who-discipline svg { flex: none; width: 21px; height: 21px; }
 .who-discipline:focus-visible { outline: 2px solid #647e9d; outline-offset: 4px; }
 .who-discipline.is-active { background: #424f68; border-color: #424f68; color: #fff; box-shadow: 0 5px 14px #35486124; }
 @container (max-width: 620px) {
-  .who-discipline { font-size: 11px; gap: 6px; padding-inline: 6px; }
-  .who-discipline svg { width: 17px; height: 17px; }
-  .who-team-caption { font-size: 7px; }
+  .who-discipline { font-size: 13px; gap: 6px; padding-inline: 6px; }
+  .who-discipline svg { width: 20px; height: 20px; }
+  .who-team-caption { font-size: 9px; }
 }
 @container (max-width: 480px) {
-  .who-diagram { aspect-ratio: auto; height: 300px; }
-  .who-discipline { width: 30%; min-height: 54px; flex-direction: column; gap: 4px; font-size: 10px; padding: 6px 3px; border-radius: 10px; }
-  .who-discipline svg { width: 16px; height: 16px; }
+  .who-diagram { aspect-ratio: auto; height: 360px; }
+  .who-discipline { width: 30%; min-height: 62px; flex-direction: column; gap: 4px; font-size: 12px; padding: 6px 3px; border-radius: 10px; }
   .who-team-hub { gap: 7px; box-shadow: 0 0 0 5px #e9eef580, 0 8px 24px #3548610d; }
-  .who-team-caption { font-size: 7px; letter-spacing: 0; text-transform: none; }
+  .who-team-caption { font-size: 8.5px; letter-spacing: 0; text-transform: none; }
 }
-@container (max-width: 320px) { .who-diagram { height: 320px; } }
 @media (prefers-reduced-motion: reduce) { .who-connection, .who-discipline { transition: none; } }
