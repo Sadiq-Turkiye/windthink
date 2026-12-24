@@ -5,6 +5,7 @@ export const SERVICE_CATEGORIES = [
   { id: 'renewable-energy', label: 'Renewable energy' },
   { id: 'engineering-design', label: 'Engineering' },
   { id: 'project-advisory', label: 'Project advisory' },
+  { id: 'reliability', label: 'Reliability' },
 ]
 
 export const SERVICE_CATALOGUE = [

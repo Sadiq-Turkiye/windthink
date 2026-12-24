@@ -1,14 +1,14 @@
 import { useEffect, useRef, useState } from 'react'
-import { Check, ChevronRight, ClipboardCheck, Ruler, Wind } from 'lucide-react'
+import { Activity, Check, ChevronRight, ClipboardCheck, Ruler, Wind } from 'lucide-react'
 import { Caret, Logo } from './Icons.jsx'
 import { SERVICE_CATEGORIES, SERVICE_CATALOGUE } from '../data/services.js'
 
-const SERVICE_GROUP_ICONS = { 'renewable-energy': Wind, 'engineering-design': Ruler, 'project-advisory': ClipboardCheck }
+const SERVICE_GROUP_ICONS = { 'renewable-energy': Wind, 'engineering-design': Ruler, 'project-advisory': ClipboardCheck, reliability: Activity }
 const SERVICE_MENU_GROUPS = SERVICE_CATEGORIES.filter(category => category.id !== 'expertise').map(category => ({
   ...category,
   Icon: SERVICE_GROUP_ICONS[category.id],
   services: SERVICE_CATALOGUE.filter(service => service.category === category.id),
-}))
+})).filter(group => group.services.length) // a category without services yet stays out of the menu
 
 const PAGE_LINKS = [
   { label: 'About Us', href: '/about' },

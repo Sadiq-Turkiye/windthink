@@ -2,6 +2,9 @@ import { test, expect } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
 import { SERVICE_CATEGORIES, SERVICE_CATALOGUE } from '../src/data/services.js'
 
+// The Services menu lists only categories that already have services.
+const menuCategories = SERVICE_CATEGORIES.slice(1).filter(category => SERVICE_CATALOGUE.some(service => service.category === category.id))
+
 const primaryLinks = [
   { label: 'Home', href: '/' },
   { label: 'Services', href: '/services' },
@@ -62,8 +65,8 @@ for (const [width, height] of [[1920, 900], [1440, 900], [1101, 640], [1024, 768
     await page.getByRole('button', { name: 'Services menu', exact: true }).click()
     const menu = page.locator('#services-submenu')
     await expect(menu.getByRole('link')).toHaveCount(11)
-    await expect(menu.locator('.services-menu-group-title')).toHaveText(SERVICE_CATEGORIES.slice(1).map(category => category.label))
-    for (const category of SERVICE_CATEGORIES.slice(1)) {
+    await expect(menu.locator('.services-menu-group-title')).toHaveText(menuCategories.map(category => category.label))
+    for (const category of menuCategories) {
       await expect(menu.getByRole('list', { name: category.label, exact: true }).getByRole('link'))
         .toHaveText(SERVICE_CATALOGUE.filter(service => service.category === category.id).map(service => service.name))
     }
