@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test'
 import { SERVICE_PAGES, servicePath } from '../src/data/servicePages.js'
 
-const routes = ['/services', ...SERVICE_PAGES.map(servicePath)]
+const routes = SERVICE_PAGES.map(servicePath)
 
 async function checkSteps(page, screenshotPrefix) {
   const band = page.locator('.service-approach')
@@ -58,7 +58,7 @@ for (const width of [1440, 768, 390]) {
 
 test('reduced motion keeps the highlight without lifting the steps', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
-  for (const route of ['/services', '/services/wind-energy']) {
+  for (const route of ['/services/wind-energy']) {
     await page.goto(route)
     const step = page.locator('.service-approach-steps > li').first()
     await step.hover()
@@ -74,7 +74,7 @@ test('touch devices keep the approach steps static', async ({ browser }) => {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true })
   try {
     const page = await context.newPage()
-    for (const route of ['/services', '/services/wind-energy']) {
+    for (const route of ['/services/wind-energy']) {
       await page.goto((process.env.PLAYWRIGHT_BASE_URL || 'http://localhost:5173') + route)
       const step = page.locator('.service-approach-steps > li').first()
       await step.tap()

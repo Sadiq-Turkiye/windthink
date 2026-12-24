@@ -80,7 +80,7 @@ test('services catalogue, detail pages and enquiry links', async ({ page }) => {
   await page.goto('/services')
   await expect(page.getByRole('group', {name:'Filter services'}).getByRole('button')).toHaveCount(SERVICE_CATEGORIES.length)
   await expect(page.locator('.service-card')).toHaveCount(SERVICE_CATALOGUE.length)
-  await expect(page.locator('.service-approach-steps li')).toHaveCount(3)
+  await expect(page.locator('.service-approach-steps li')).toHaveCount(0)
   await expect(page.locator('.service-help')).toHaveCount(1)
   await page.locator('#hydro-power').click()
   await expect(page.locator('h1')).toHaveText('Hydro Power')

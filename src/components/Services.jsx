@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
-import { ArrowRight, FileSearch, Settings, ShieldCheck, MessagesSquare } from 'lucide-react'
-import { SERVICE_CATALOGUE, SERVICE_CATEGORIES, OVERVIEW_STEPS } from '../data/services.js'
+import { ArrowRight, MessagesSquare } from 'lucide-react'
+import { SERVICE_CATALOGUE, SERVICE_CATEGORIES } from '../data/services.js'
 import ServiceObject, { ServiceObjectHero } from './ServiceObject.jsx'
 import HeroActions from './HeroActions.jsx'
 import '../styles/service-objects.css'
@@ -52,7 +52,6 @@ export default function Services() {
     window.history.pushState(null, '', '#' + id)
   }
   const visible = category === 'expertise' ? SERVICE_CATALOGUE : SERVICE_CATALOGUE.filter(service => service.category === category)
-  const icons = [FileSearch, Settings, ShieldCheck]
 
   return <article className="services-overview">
     <section className="container services-overview-hero">
@@ -85,16 +84,6 @@ export default function Services() {
             <a className="btn btn-solid" href="/contact#contact">Let's talk <ArrowRight size={18} aria-hidden="true" /></a>
           </aside>
         </div>
-      </div>
-    </section>
-
-    <section className="service-approach" aria-labelledby="services-approach-heading">
-      <div className="container">
-        <h2 id="services-approach-heading">Support from concept to completion.</h2>
-        <ol className="service-approach-steps">{OVERVIEW_STEPS.map((step, index) => {
-          const Icon = icons[index]
-          return <li key={step.title}><span className="service-approach-icon"><Icon size={29} strokeWidth={1.2} aria-hidden="true" /></span><div><h3>{step.title}</h3><p>{step.text}</p></div></li>
-        })}</ol>
       </div>
     </section>
 

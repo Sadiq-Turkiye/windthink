@@ -8,7 +8,7 @@ The homepage presents WINDTHINK through its engineering models, existing portfol
 - Four portfolio metrics come directly from `CORPORATE_STATS`; no new project figures are introduced.
 - The services explorer uses the current catalogue categories: Renewable energy, Reliability, Engineering and Project advisory. Each panel contains an accessible engineering model, a short introduction and links to every service in that category. Reliability retains its coming-soon status.
 - Ivan Sedlo and Volovets show their existing capacities, countries and scopes from `projects.js`. The existing photographs are identified as illustrative.
-- Assess, Design and Deliver reuse the established service approach.
+- Support from concept to completion presents Assess, Design and Deliver. This overview section lives on Home rather than Services; service-specific detail-page approaches remain separate.
 - The team section uses the same compact, transparent-background discipline diagram as About.
 - Contact links open the existing enquiry form. The hero expertise link scrolls to the services explorer.
 

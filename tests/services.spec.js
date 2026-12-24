@@ -14,16 +14,7 @@ for (const width of [1440, 1024, 768, 390, 320]) {
       await expect(page.locator('.services-overview').getByText(label, { exact: true })).toHaveCount(0)
     }
     await expect(page.locator('#expertise-heading')).toHaveText(`${SERVICE_CATALOGUE.length} services. One engineering partner.`)
-    await expect(page.locator('#services-approach-heading')).toHaveText('Support from concept to completion.')
-    const approach = page.locator('.services-overview .service-approach')
-    await expect(approach).toHaveCSS('background-color', 'rgb(255, 255, 255)')
-    await expect(approach.locator('h2')).toHaveCSS('color', 'rgb(32, 35, 68)')
-    for (const icon of await approach.locator('.service-approach-icon').all()) {
-      await expect(icon).toHaveCSS('color', 'rgb(32, 35, 68)')
-      await expect(icon).toHaveCSS('border-color', 'rgb(141, 155, 170)')
-    }
-    for (const paragraph of await approach.locator('p').all()) await expect(paragraph).toHaveCSS('color', 'rgb(66, 79, 104)')
-    for (const step of await approach.locator('li + li').all()) await expect(step).toHaveCSS('border-color', 'rgb(231, 235, 240)')
+    await expect(page.locator('.services-overview .service-approach')).toHaveCount(0)
     await expect(page.locator('.service-card')).toHaveCount(SERVICE_CATALOGUE.length)
     await expect(page.locator('.service-help')).toHaveCount(1)
     const heroActions = page.locator('.services-overview-hero .service-detail-actions')
@@ -52,17 +43,24 @@ for (const width of [1440, 1024, 768, 390, 320]) {
     await page.evaluate(() => window.scrollTo(0, 0))
     if (width === 1440 || width === 390) {
       await page.screenshot({ path: `artifacts/services-${width}.png`, fullPage: true })
-      await approach.screenshot({ path: `artifacts/services-light-approach-${width}.png` })
     }
   })
 }
 
-test('light overview approach passes accessibility checks', async ({ page }) => {
+test('concept-to-completion section appears once on Home and is accessible', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
   for (const width of [1440, 390]) {
     await page.setViewportSize({ width, height: 900 })
     await page.goto('/services')
-    await page.locator('.service-approach').scrollIntoViewIfNeeded()
-    const results = await new AxeBuilder({ page }).include('.service-approach').withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze()
+    await expect(page.getByRole('heading', { name: 'Support from concept to completion.', exact: true })).toHaveCount(0)
+    await page.goto('/')
+    const approach = page.getByRole('region', { name: 'Support from concept to completion.', exact: true })
+    await expect(approach).toHaveCount(1)
+    await expect(approach.getByRole('heading', { level: 3 })).toHaveText(['Assess', 'Design', 'Deliver'])
+    await expect(approach.locator('li p')).toHaveText(['Understand the site, requirements and project risks.', 'Develop coordinated engineering solutions.', 'Support execution, review and project completion.'])
+    await approach.scrollIntoViewIfNeeded()
+    await approach.screenshot({ path: `artifacts/home-approach-${width}.png` })
+    const results = await new AxeBuilder({ page }).include('.home-approach').withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze()
     expect(results.violations).toEqual([])
   }
 })

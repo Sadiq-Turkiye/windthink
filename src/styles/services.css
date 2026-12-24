@@ -41,14 +41,7 @@
 .service-help h3 { font-size: 23px; line-height: 1.25; }
 .service-help p { color: var(--overview-muted); font-size: 16px; line-height: 1.4; margin-top: 12px; }
 .service-help .btn { margin-top: 24px; width: 100%; justify-content: center; }
-.services-overview .service-approach { background: #fff; color: var(--ink); }
-.services-overview .service-approach .eyebrow, .services-overview .service-approach-steps p { color: var(--overview-muted); }
-.services-overview .service-approach-steps li + li { border-color: var(--line); }
-.services-overview .service-approach-icon { border-color: #8d9baa; }
 .services-overview .service-detail-cta .eyebrow { color: #424f68; }
-@media (hover: hover) and (pointer: fine) {
-  .services-overview .service-approach-steps li:hover > .service-approach-icon { box-shadow: 0 8px 20px #2023441a; }
-}
 
 @media (max-width: 1150px) {
   .group-head h2 { font-size: 32px; }
