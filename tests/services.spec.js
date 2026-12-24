@@ -17,30 +17,29 @@ for (const width of [1440, 1024, 768, 390, 320]) {
     await expect(page.locator('#services-approach-heading')).toHaveText('Support from concept to completion.')
     const approach = page.locator('.services-overview .service-approach')
     await expect(approach).toHaveCSS('background-color', 'rgb(255, 255, 255)')
-    await expect(approach.locator('h2')).toHaveCSS('color', 'rgb(38, 37, 79)')
+    await expect(approach.locator('h2')).toHaveCSS('color', 'rgb(32, 35, 68)')
     for (const icon of await approach.locator('.service-approach-icon').all()) {
-      await expect(icon).toHaveCSS('color', 'rgb(38, 37, 79)')
-      await expect(icon).toHaveCSS('border-color', 'rgb(142, 147, 172)')
+      await expect(icon).toHaveCSS('color', 'rgb(32, 35, 68)')
+      await expect(icon).toHaveCSS('border-color', 'rgb(141, 155, 170)')
     }
-    for (const paragraph of await approach.locator('p').all()) await expect(paragraph).toHaveCSS('color', 'rgb(104, 110, 145)')
-    for (const step of await approach.locator('li + li').all()) await expect(step).toHaveCSS('border-color', 'rgb(224, 226, 238)')
+    for (const paragraph of await approach.locator('p').all()) await expect(paragraph).toHaveCSS('color', 'rgb(66, 79, 104)')
+    for (const step of await approach.locator('li + li').all()) await expect(step).toHaveCSS('border-color', 'rgb(231, 235, 240)')
     await expect(page.locator('.service-card')).toHaveCount(11)
     await expect(page.locator('.service-help')).toHaveCount(1)
     const heroActions = page.locator('.services-overview-hero .service-detail-actions')
     await expect(heroActions.locator('.lucide-arrow-right')).toHaveCount(2)
     await expect(heroActions.locator('.lucide-arrow-down')).toHaveCount(0)
     for (const icon of await heroActions.locator('svg').all()) {
-      await expect(icon).toHaveCSS('width', '19px')
-      await expect(icon).toHaveCSS('height', '19px')
+      await expect(icon).toHaveCSS('width', '17px')
+      await expect(icon).toHaveCSS('height', '17px')
       await expect(icon).toHaveAttribute('aria-hidden', 'true')
     }
     if (width === 1440 || width === 390) await heroActions.screenshot({ path: `artifacts/services-hero-arrows-${width}.png` })
-    await expect(page.locator('.services-overview-hero-image img')).toHaveAttribute('fetchpriority', 'high')
-    for (const image of await page.locator('.services-overview img').all()) {
-      await image.scrollIntoViewIfNeeded()
-      await expect.poll(() => image.evaluate(node => node.complete && node.naturalWidth > 0)).toBe(true)
-      await expect(image).toHaveAttribute('alt', /.+/)
-      await expect(image).toHaveAttribute('srcset', /640w, .*1280w/)
+    await expect(page.locator('.services-overview-hero-image .service-object')).toHaveAccessibleName(/Wind turbines, solar arrays and a transformer/)
+    await expect(page.locator('.service-catalogue-image .service-object')).toHaveCount(11)
+    for (const model of await page.locator('.services-overview .service-object').all()) {
+      await expect(model).toHaveAccessibleName(/.+/)
+      await expect(model).toHaveAttribute('viewBox', '80 0 440 390')
     }
     const frames = await page.locator('.service-catalogue-image').evaluateAll(nodes => nodes.map(node => ({ width: node.clientWidth, height: node.clientHeight })))
     for (const frame of frames) {
