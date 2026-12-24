@@ -6,6 +6,8 @@ export const PROJECT_COUNTRIES = [
   { id: 'BA', name: 'Bosnia and Herzegovina', mapName: 'Bosnia and Herzegovina', point: [17.8, 44.2], tag: [14.6, 45.6], anchor: 'end', leader: true },
   { id: 'CD', name: 'DR Congo', mapName: 'Democratic Republic of the Congo', point: [23.7, -2.8], tag: [23.4, -3] },
   { id: 'DE', name: 'Germany', mapName: 'Germany', point: [10.5, 51.2], tag: [10.4, 51] },
+  { id: 'GE', name: 'Georgia', mapName: 'Georgia', point: [43.5, 42.2], tag: [47.5, 44.6], anchor: 'start', leader: true },
+  { id: 'KZ', name: 'Kazakhstan', mapName: 'Kazakhstan', point: [67, 48], tag: [67, 48] },
   { id: 'XK', name: 'Kosovo', mapName: 'Kosovo', point: [20.9, 42.6], tag: [23.4, 39.6], anchor: 'start', leader: true },
   { id: 'ME', name: 'Montenegro', mapName: 'Montenegro', point: [19.2, 42.7], tag: [16.4, 41.2], anchor: 'end', leader: true },
   { id: 'PT', name: 'Portugal', mapName: 'Portugal', point: [-8.1, 39.6], tag: [-8.1, 42.6] },

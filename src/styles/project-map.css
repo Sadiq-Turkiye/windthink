@@ -21,9 +21,9 @@
 .footprint-map { display: block; width: 100%; height: 100%; aspect-ratio: 1.7; }
 .footprint-sea { fill: #e7ebf0; }
 .footprint-land path { fill: #fff; stroke: #e7ebf0; stroke-linejoin: round; }
-.footprint-land path.is-active { fill: #8d9baa; cursor: pointer; transition: fill .2s; }
-.footprint-land path.is-active:hover { fill: #8d9baa; }
-.footprint-land path.is-selected, .footprint-land path.is-selected:hover { fill: var(--fill); }
+.footprint-land path.is-active { fill: var(--fill); cursor: pointer; transition: fill .2s; }
+.footprint-land path.is-active:hover { fill: var(--fill-hover); }
+.footprint-land path.is-selected, .footprint-land path.is-selected:hover { fill: var(--fill-hover); }
 .footprint-tags text {
   fill: #202344; font-weight: 600; paint-order: stroke; stroke: #fff; stroke-linejoin: round;
   cursor: pointer; transition: opacity .2s;
@@ -38,7 +38,7 @@
 .footprint-reset { display: inline-flex; align-items: center; gap: 6px; margin-left: 8px; padding: 7px 11px; border: 1px solid #e7ebf0; border-radius: 8px; background: #fff; font-size: 12px; color: #424f68; }
 .footprint-reset:hover { border-color: #8d9baa; color: var(--ink); }
 .footprint-legend { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; font-size: 11px; color: #8d9baa; white-space: nowrap; }
-.footprint-legend i { width: 10px; height: 10px; border-radius: 2px; background: #8d9baa; }
+.footprint-legend i { width: 10px; height: 10px; border-radius: 2px; background: var(--fill); }
 
 @media (max-width: 1100px) {
   .footprint-title { font-size: 26px; }
