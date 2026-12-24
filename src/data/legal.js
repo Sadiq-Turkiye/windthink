@@ -1,8 +1,6 @@
 import { CONTACT } from './site.js'
 
 // Legal pages. Text supports [label](href) links; a block is a paragraph string or { list: [...] }.
-export const LEGAL_UPDATED = '24 December 2026'
-
 const address = CONTACT.address.join(', ')
 const contactBlock = [
   `WINDTHINK, ${address}`,
@@ -13,7 +11,6 @@ export const LEGAL_PAGES = [
   {
     id: 'privacy-policy',
     title: 'Privacy Policy',
-    summary: 'How WINDTHINK collects, uses and protects personal data when you visit this website or contact us.',
     sections: [
       { id: 'who-we-are', title: 'Who we are', body: [
         `This website is operated by WINDTHINK, an engineering and consultancy company for renewable energy projects based in İstanbul, Türkiye. WINDTHINK is the data controller for the personal data described in this policy.`,
@@ -83,7 +80,6 @@ export const LEGAL_PAGES = [
   {
     id: 'cookie-policy',
     title: 'Cookie Policy',
-    summary: 'Which cookies and similar technologies are used on this website, and how you can control them.',
     sections: [
       { id: 'what-are-cookies', title: 'What cookies are', body: [
         'Cookies are small text files that a website stores on your device. Similar technologies, such as local storage, work in a comparable way. They can be used to make a site work, remember preferences or track visitors.',
@@ -116,7 +112,6 @@ export const LEGAL_PAGES = [
   {
     id: 'terms-and-conditions',
     title: 'Terms and Conditions',
-    summary: 'The terms that apply when you use the WINDTHINK website.',
     sections: [
       { id: 'about', title: 'About these terms', body: [
         'These terms apply to your use of this website, which is operated by WINDTHINK. By using the website, you accept these terms. If you do not agree with them, please do not use the website.',

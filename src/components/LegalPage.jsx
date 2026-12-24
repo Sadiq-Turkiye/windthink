@@ -1,5 +1,5 @@
 import { Fragment } from 'react'
-import { LEGAL_PAGES, LEGAL_UPDATED, legalPath } from '../data/legal.js'
+import { LEGAL_PAGES, legalPath } from '../data/legal.js'
 import '../styles/legal.css'
 
 // Renders **bold** and [label](href) inside legal text.
@@ -30,12 +30,7 @@ function Block({ block }) {
 export default function LegalPage({ page }) {
   return <article className="legal-page">
     <header className="container legal-hero">
-      <nav className="service-breadcrumb" aria-label="Breadcrumb">
-        <ol><li><a href="/">Home</a></li><li aria-current="page">{page.title}</li></ol>
-      </nav>
       <h1>{page.title}</h1>
-      <p className="legal-summary">{page.summary}</p>
-      <p className="legal-updated">Last updated: <time>{LEGAL_UPDATED}</time></p>
     </header>
 
     <div className="container legal-layout">

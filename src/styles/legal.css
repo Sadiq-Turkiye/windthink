@@ -1,8 +1,6 @@
 /* Privacy Policy, Cookie Policy, Terms and Conditions — contact-page palette. */
 .legal-hero { padding-top: 48px; padding-bottom: 40px; border-bottom: 1px solid var(--line); }
-.legal-hero h1 { font-size: 52px; margin: 18px 0 16px; }
-.legal-summary { font-size: 18px; line-height: 1.5; color: #424f68; max-width: 640px; }
-.legal-updated { margin-top: 18px; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: #424f68; }
+.legal-hero h1 { font-size: 52px; }
 
 .legal-layout { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 64px; padding-top: 44px; padding-bottom: 80px; align-items: start; }
 .legal-aside { position: sticky; top: 24px; display: grid; gap: 30px; }
@@ -36,7 +34,6 @@
 }
 @media (max-width: 580px) {
   .legal-hero h1 { font-size: 38px; }
-  .legal-summary { font-size: 16px; }
   .legal-aside { grid-template-columns: 1fr; }
   .legal-content h2 { font-size: 21px; }
   .legal-content p, .legal-content li { font-size: 15px; }

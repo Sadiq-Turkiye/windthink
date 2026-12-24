@@ -7,6 +7,8 @@ for (const page of LEGAL_PAGES) {
     await browser.goto('/' + page.id)
     await expect(browser).toHaveTitle(`${page.title} | WINDTHINK`)
     await expect(browser.getByRole('heading', { level: 1, name: page.title })).toBeVisible()
+    await expect(browser.getByText(/Last updated/)).toHaveCount(0)
+    await expect(browser.getByRole('navigation', { name: 'Breadcrumb' })).toHaveCount(0)
     await expect(browser.locator('.legal-content > section')).toHaveCount(page.sections.length)
     const onPage = browser.getByRole('navigation', { name: 'On this page' })
     await expect(onPage.getByRole('link')).toHaveCount(page.sections.length)
