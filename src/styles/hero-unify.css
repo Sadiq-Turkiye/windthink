@@ -178,4 +178,4 @@ section.container:is(.services-overview-hero, .service-detail-hero, .corporate-h
 @media (max-width: 850px) { .about-page .who .who-title { font-size: 28px; } :root main.about-page .who { padding-top: 36px; } }
 .home-page .about-experience .section-head h2 { font-size: 37px; max-width: none; }
 @media (max-width: 850px) { .home-page .about-experience .section-head h2 { font-size: 28px; } }
-:root main.about-page .who p { hyphens: manual; -webkit-hyphens: manual; text-align: left; }
+:root main.about-page .who p { hyphens: manual; -webkit-hyphens: manual; text-align: justify; text-align-last: start; }
