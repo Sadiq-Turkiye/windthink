@@ -8,5 +8,5 @@
   #windthink-homepage *, #windthink-homepage *::before, #windthink-homepage *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   #windthink-homepage [data-home-reveal] { opacity: 1 !important; transform: none !important; }
   #windthink-homepage .home-parallax { transform: none !important; }
-  #windthink-homepage .home-project:hover img, #windthink-homepage .home-link:hover svg { transform: none; }
+  #windthink-homepage .home-link:hover svg { transform: none; }
 }

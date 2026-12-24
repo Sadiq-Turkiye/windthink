@@ -53,19 +53,6 @@
 .home-service-detail li a { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 44px; padding-block: 10px; font-size: 12px; line-height: 1.5; }
 .home-service-detail li a:hover { color: #202b42; text-decoration: underline; text-underline-offset: 4px; }
 .home-service-detail li svg { flex: none; }
-.home-project-section { background: #f6f8fa; }
-.home-project-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 34px; }
-.home-project { display: block; min-width: 0; }
-.home-project-image { position: relative; aspect-ratio: 1.55; overflow: hidden; background: #e6ebef; }
-.home-project-image img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .65s ease; }
-.home-project:hover img { transform: scale(1.035); }
-.home-project-capacity { position: absolute; left: 20px; top: 20px; padding: 8px 12px; background: #fff; color: #202b42; font-size: 12px; line-height: 1.5; }
-.home-project-open { position: absolute; right: 18px; bottom: 18px; width: 44px; height: 44px; display: grid; place-items: center; background: #fff; color: #202b42; border-radius: 50%; }
-.home-project-copy { padding-top: 23px; }
-.home-page .home-project-country { color: #62718a; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 8px; }
-.home-project-copy h3 { font-size: 30px; font-weight: 400; line-height: 1.2; letter-spacing: -.03em; margin-bottom: 10px; }
-.home-project-copy > p:last-child { font-size: 14px; }
-.home-page .home-image-note { margin-top: 30px; font-size: 10px; color: #62718a; }
 .home-approach { color: #fff; background: #27344b; }
 .home-approach .home-eyebrow { color: #bdc8d8; }
 .home-approach p { color: #d4dce6; }
@@ -160,11 +147,6 @@
   .home-service-detail { padding-top: 8px; }
   .home-service-detail h3 { font-size: 27px; }
   .home-service-detail ul { margin-top: 18px; }
-  .home-project-grid { grid-template-columns: 1fr; gap: 38px; }
-  .home-project-image { aspect-ratio: 1.5; }
-  .home-project-copy { padding-top: 18px; }
-  .home-project-copy h3 { font-size: 28px; }
-  .home-project-capacity { top: 14px; left: 14px; }
   .home-approach-steps { grid-template-columns: 1fr; gap: 28px; margin-top: 34px; }
   .home-approach-steps li { flex-direction: row; gap: 25px; padding-top: 23px; padding-right: 34px; }
   .home-step-number { margin-top: 7px; }

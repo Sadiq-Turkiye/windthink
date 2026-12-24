@@ -1,6 +1,6 @@
 ﻿import { test, expect } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
-import { HOME_CATEGORIES, HOME_PROJECTS, HOME_SERVICE_COUNT } from '../src/data/home.js'
+import { HOME_CATEGORIES, HOME_SERVICE_COUNT } from '../src/data/home.js'
 
 for (const [width, height] of [[1920, 1080], [1440, 900], [1024, 900], [768, 900], [390, 844], [320, 667]]) {
   test(`rebuilt home layout at ${width}px`, async ({ page }) => {
@@ -17,7 +17,8 @@ for (const [width, height] of [[1920, 1080], [1440, 900], [1024, 900], [768, 900
     await expect(page.locator('.home-service-explorer')).toBeVisible()
     await expect(page.locator('.home-section-heading').first()).toContainText(`${HOME_SERVICE_COUNT} services`)
     await expect(page.locator('.home-metrics')).toContainText('2+ GW')
-    await expect(page.locator('.home-project')).toHaveCount(HOME_PROJECTS.length)
+    await expect(page.locator('.home-project-section, .home-project')).toHaveCount(0)
+    await expect(page.getByText('Selected experience', { exact: true })).toHaveCount(0)
     await page.evaluate(() => document.fonts.ready)
     for (const image of await page.locator('.home-page img').all()) {
       await image.scrollIntoViewIfNeeded()
@@ -59,19 +60,6 @@ test('every service category presents its actual services and working links', as
   await expect(page.locator('h1')).toHaveText('Solar Energy')
 })
 
-test('selected project facts and links remain accurate', async ({ page }) => {
-  for (const project of HOME_PROJECTS) {
-    await page.goto('/')
-    const link = page.locator('.home-project').filter({ has: page.getByRole('heading', { name: project.name, exact: true }) })
-    await expect(link).toContainText(project.capacity)
-    await expect(link).toContainText(project.country)
-    await expect(link).toContainText(project.scope)
-    await link.click()
-    await expect(page).toHaveURL(new RegExp(project.href + '$'))
-    await expect(page.getByRole('dialog')).toBeVisible()
-  }
-})
-
 test('homepage navigation and calls to action reach their destinations', async ({ page }) => {
   await page.goto('/')
   await page.getByRole('link', { name: 'Explore our expertise', exact: true }).click()
@@ -79,7 +67,6 @@ test('homepage navigation and calls to action reach their destinations', async (
   await expect(page.locator('#home-services-heading')).toBeInViewport()
   for (const [name, url] of [
     ['View all services', /\/services$/],
-    ['Explore all projects', /\/references$/],
     ['Get to know WINDTHINK', /\/about$/],
     ["Let's talk", /\/contact#contact$/],
     ['Start a conversation', /\/contact#contact$/],
@@ -114,7 +101,7 @@ test('production homepage content and metadata work without JavaScript', async (
     await page.goto(process.env.PLAYWRIGHT_BASE_URL + '/')
     await expect(page).toHaveTitle('WINDTHINK | Renewable Energy Engineering')
     await expect(page.locator('h1')).toBeVisible()
-    await expect(page.locator('.home-project')).toHaveCount(HOME_PROJECTS.length)
+    await expect(page.locator('.home-project-section, .home-project')).toHaveCount(0)
     await expect(page.getByRole('link', { name: 'View all services', exact: true })).toBeVisible()
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', (process.env.VITE_SITE_URL || 'https://zaidoalkhateeb.github.io') + '/')
     expect(JSON.parse(await page.locator('#home-schema').textContent())['@graph'][0]['@type']).toBe('WebSite')

@@ -1,6 +1,6 @@
 ﻿import { useRef, useState } from 'react'
 import { ArrowDown, ArrowRight, ArrowUpRight } from 'lucide-react'
-import { HOME_CATEGORIES, HOME_PROJECTS, HOME_SERVICE_COUNT, homeMetadata } from '../data/home.js'
+import { HOME_CATEGORIES, HOME_SERVICE_COUNT, homeMetadata } from '../data/home.js'
 import { CORPORATE_STATS } from '../data/corporate.js'
 import { OVERVIEW_STEPS } from '../data/services.js'
 import usePageMetadata from '../hooks/usePageMetadata.js'
@@ -86,26 +86,6 @@ export default function Home() {
             </div>
           </div>)}
         </div>
-      </div>
-    </section>
-
-    <section className="home-project-section home-section" aria-labelledby="home-projects-heading" data-home-reveal="initial">
-      <div className="container">
-        <div className="home-section-heading">
-          <div><p className="home-eyebrow">Selected experience</p><h2 id="home-projects-heading">Thinking put<br />into practice.</h2></div>
-          <HomeLink href="/references">Explore all projects</HomeLink>
-        </div>
-        <div className="home-project-grid">
-          {HOME_PROJECTS.map(project => <a className="home-project" href={project.href} key={project.slug}>
-            <div className="home-project-image">
-              <img src={project.image.src} srcSet={project.image.srcSet} sizes="(max-width: 700px) 100vw, 50vw" width="1280" height="800" alt={project.image.alt} loading="lazy" decoding="async" style={{ objectPosition: project.image.position }} />
-              <span className="home-project-capacity">{project.capacity}</span>
-              <span className="home-project-open" aria-hidden="true"><ArrowUpRight size={24} strokeWidth={1.4} /></span>
-            </div>
-            <div className="home-project-copy"><p className="home-project-country">{project.country}</p><h3>{project.name}</h3><p>{project.scope}</p></div>
-          </a>)}
-        </div>
-        <p className="home-image-note">Project imagery is illustrative.</p>
       </div>
     </section>
 

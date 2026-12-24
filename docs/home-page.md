@@ -7,7 +7,6 @@ The homepage presents WINDTHINK through its engineering models, existing portfol
 - An unframed engineering campus model and the Think forward headline introduce the company.
 - Four portfolio metrics come directly from `CORPORATE_STATS`; no new project figures are introduced.
 - The services explorer uses the current catalogue categories: Renewable energy, Reliability, Engineering and Project advisory. Each panel contains an accessible engineering model, a short introduction and links to every service in that category. Reliability retains its coming-soon status.
-- Ivan Sedlo and Volovets show their existing capacities, countries and scopes from `projects.js`. The existing photographs are identified as illustrative.
 - Support from concept to completion presents Assess, Design and Deliver. This overview section lives on Home rather than Services; service-specific detail-page approaches remain separate.
 - The team section uses the same compact, transparent-background discipline diagram as About.
 - Contact links open the existing enquiry form. The hero expertise link scrolls to the services explorer.
@@ -22,7 +21,7 @@ The existing motion hook provides subtle desktop pointer parallax and section en
 
 ## Verification and build
 
-`tests/home.spec.js` checks six widths from 320 to 1920 pixels, loaded images, unclipped text, separated hero copy/art, service categories, project facts and links, contact navigation and automated accessibility for each category. `tests/home-motion.spec.js` checks keyboard/touch tabs, reduced motion, visibility, bounded parallax, SVG references and route changes. `tests/who-visual.spec.js` covers the shared diagram.
+`tests/home.spec.js` checks six widths from 320 to 1920 pixels, unclipped text, separated hero copy/art, service categories, contact navigation, absence of the removed project showcase and automated accessibility for each category. `tests/home-motion.spec.js` checks keyboard/touch tabs, reduced motion, visibility, bounded parallax, SVG references and route changes. `tests/who-visual.spec.js` covers the shared diagram.
 
 Build with `VITE_SITE_URL=https://zaidoalkhateeb.github.io`, then run `scripts/prerender-references.mjs`. The latter writes the homepage content, canonical URL, WebSite/WebPage structured data and sitemap entry. Run the homepage checks against the preview server with `PLAYWRIGHT_PRODUCTION=1` to include the JavaScript-disabled production check.
 

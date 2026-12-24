@@ -88,8 +88,8 @@ test('SVG models use unique local references and visible content survives route 
     return { unique: new Set(ids).size === ids.length, local: used.every(id => ids.includes(id)) }
   })
   expect(references).toEqual({ unique: true, local: true })
-  await page.locator('.home-project-section').scrollIntoViewIfNeeded()
-  await expect(page.locator('.home-project-section')).toHaveAttribute('data-home-reveal', 'visible')
+  await page.locator('.home-approach').scrollIntoViewIfNeeded()
+  await expect(page.locator('.home-approach')).toHaveAttribute('data-home-reveal', 'visible')
   await page.getByRole('link', { name: 'Get to know WINDTHINK', exact: true }).click()
   await expect(page.locator('#who')).toBeVisible()
   await page.goBack()

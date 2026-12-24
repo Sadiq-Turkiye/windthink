@@ -1,4 +1,3 @@
-import { getProject, projectPath } from './projects.js'
 import { CORPORATE_STATS } from './corporate.js'
 import { SERVICE_CATALOGUE } from './services.js'
 
@@ -10,13 +9,6 @@ export const HOME_CATEGORIES = [
   { id: 'engineering-design', name: 'Engineering', title: 'Bring every detail together.', description: 'Coordinated electrical, civil and geotechnical expertise for the systems your project depends on.', model: 'civil-geotechnical', modelLabel: 'Isometric foundation and structural engineering model' },
   { id: 'project-advisory', name: 'Project advisory', title: 'Move forward with clarity.', description: 'Technical review and practical project support for developers, owners and lenders.', model: 'due-diligence', modelLabel: 'Technical review document and magnifying glass model' },
 ].map(category => ({ ...category, href: `/services#${category.id}`, services: SERVICE_CATALOGUE.filter(service => service.category === category.id) }))
-export const HOME_PROJECTS = [
-  { slug: 'ivan-sedlo', name: 'Ivan Sedlo' },
-  { slug: 'volovets', name: 'Volovets' },
-].map(item => {
-  const project = getProject(item.slug)
-  return { ...item, href: projectPath(project), capacity: project.capacity.replace(',', '.'), country: project.country, scope: project.scope, image: project.image }
-})
 
 export function homeMetadata(origin = 'https://wind-think.com') {
   const url = new URL('/', origin).href
