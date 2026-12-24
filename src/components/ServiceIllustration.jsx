@@ -639,6 +639,5 @@ export default function ServiceIllustration({ image, label }) {
   return <svg className="si" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid meet" role="img" aria-label={label || caption}>
     <path className="si-grid" d={GRID} />
     <Scene />
-    <text className="si-label" x="16" y="20">{caption.toUpperCase()}</text>
   </svg>
 }
