@@ -120,24 +120,6 @@ section.container:is(.services-overview-hero, .service-detail-hero, .corporate-h
 /* About Us is text led: no hero photo and no photo beside "Who we are". */
 .hero.hero-about .intro { max-width: 720px; }
 
-/* "Who we are" graphic: WINDTHINK connected to its six disciplines. */
-.who-visual { border-radius: 12px; background: #f7f8fa; border: 1px solid #e7ebf0; height: 310px; display: grid; place-items: center; overflow: hidden; }
-.who-visual svg { width: 100%; height: 100%; }
-.who-orbit { stroke: #e7ebf0; stroke-width: 1; stroke-dasharray: 3 7; animation: who-dash 30s linear infinite; }
-.who-orbit.is-inner { stroke: #e7ebf0; animation-direction: reverse; }
-.who-link { stroke: #8d9baa; stroke-width: 1.2; stroke-dasharray: 4 6; animation: who-dash 3s linear infinite reverse; }
-.who-hub { fill: var(--fill); }
-.who-pulse { fill: var(--fill); opacity: .18; transform-origin: 300px 160px; animation: who-pulse 2.8s ease-out infinite; }
-.who-hub-text { font-size: 15px; letter-spacing: .02em; font-weight: 400; }
-.who-hub-text .a { fill: #acadae; }
-.who-hub-text .b { fill: #fff; }
-.who-node rect { fill: #fff; stroke: #e7ebf0; }
-.who-node circle { fill: #8d9baa; }
-.who-node text { fill: var(--ink); font-size: 13px; font-weight: 500; }
-@keyframes who-dash { to { stroke-dashoffset: -100; } }
-@keyframes who-pulse { 0% { transform: scale(1); opacity: .22; } 100% { transform: scale(1.7); opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .who-orbit, .who-link, .who-pulse { animation: none; } }
-@media (max-width: 1100px) { .who-visual { height: 260px; } }
 .home-page .experience { background: none; border-radius: 0; padding: 56px 0 8px; margin-bottom: 0; }
 .home-page .why { padding-top: 32px; padding-bottom: 64px; }
 
