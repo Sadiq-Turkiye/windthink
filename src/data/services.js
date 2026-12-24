@@ -3,9 +3,9 @@ import { getServicePage, servicePath } from './servicePages.js'
 export const SERVICE_CATEGORIES = [
   { id: 'expertise', label: 'All services' },
   { id: 'renewable-energy', label: 'Renewable energy' },
+  { id: 'reliability', label: 'Reliability' },
   { id: 'engineering-design', label: 'Engineering' },
   { id: 'project-advisory', label: 'Project advisory' },
-  { id: 'reliability', label: 'Reliability' },
 ]
 
 export const SERVICE_CATALOGUE = [
