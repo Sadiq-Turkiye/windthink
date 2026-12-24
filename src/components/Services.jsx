@@ -1,17 +1,14 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { ArrowRight, FileSearch, Settings, ShieldCheck, MessagesSquare } from 'lucide-react'
 import { SERVICE_CATALOGUE, SERVICE_CATEGORIES, OVERVIEW_STEPS } from '../data/services.js'
 import ServiceObject, { ServiceObjectHero } from './ServiceObject.jsx'
-import useServiceObjects from '../hooks/useServiceObjects.js'
 import HeroActions from './HeroActions.jsx'
 import '../styles/service-objects.css'
 
 function ServiceCard({ service }) {
   return <a id={service.id} href={service.href} className="service-card" aria-labelledby={service.id + '-title'}>
-    <div className="service-catalogue-image service-object-frame" data-object-stage>
-      <span className="service-object-index" aria-hidden="true">WT / {service.number}</span>
+    <div className="service-catalogue-image service-object-frame">
       <ServiceObject type={service.id} label={`${service.name} — engineering concept model`} />
-      <span className="service-object-caption" aria-hidden="true">{OBJECT_CAPTIONS[service.id]}</span>
     </div>
     <div className="service-body">
       <span className="service-num">{service.number}</span>
@@ -22,27 +19,9 @@ function ServiceCard({ service }) {
   </a>
 }
 
-const OBJECT_CAPTIONS = {
-  'wind-energy': 'Wind resource / turbine array',
-  'solar-energy': 'Photovoltaic / cell to array',
-  'electrical-engineering': 'Power systems / grid connection',
-  'civil-geotechnical': 'Ground / structure / foundation',
-  'building-physics': 'Built environment / airflow',
-  'hydro-power': 'Water / flow / generation',
-  'due-diligence': 'Technical review / project insight',
-  'project-contract-management': 'Programme / coordination / delivery',
-  'lenders-engineering': 'Technical insight / investment',
-  'owners-engineering': 'Site / quality / oversight',
-  'outsource-engineering': 'Specialist design / integrated teams',
-}
-
 export default function Services() {
   const [category, setCategory] = useState('expertise')
   const [anchor, setAnchor] = useState('')
-  const [objectMode, setObjectMode] = useState('model')
-  const [motionPaused, setMotionPaused] = useState(false)
-  const root = useRef(null)
-  useServiceObjects(root, motionPaused, category)
 
   useEffect(() => {
     const syncLocation = () => {
@@ -75,7 +54,7 @@ export default function Services() {
   const visible = category === 'expertise' ? SERVICE_CATALOGUE : SERVICE_CATALOGUE.filter(service => service.category === category)
   const icons = [FileSearch, Settings, ShieldCheck]
 
-  return <article className="services-overview" ref={root} data-object-mode={objectMode} data-objects-paused={motionPaused}>
+  return <article className="services-overview">
     <section className="container services-overview-hero">
       <div className="services-overview-copy">
         <h1>Our services</h1>
@@ -86,7 +65,7 @@ export default function Services() {
           secondary={{ label: 'Discuss your project', href: '/contact#contact' }}
         />
       </div>
-      <ServiceObjectHero mode={objectMode} setMode={setObjectMode} paused={motionPaused} setPaused={setMotionPaused} />
+      <ServiceObjectHero />
     </section>
 
     <section className="services-catalogue" aria-labelledby="expertise-heading">

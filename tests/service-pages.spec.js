@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { SERVICE_PAGES, servicePath, serviceEnquiryPath, relatedService } from '../src/data/servicePages.js'
+import { SERVICE_PAGES, servicePath, serviceEnquiryPath } from '../src/data/servicePages.js'
 
 for (const width of [1440, 1024, 768, 390, 320]) {
   for (const service of SERVICE_PAGES) {
@@ -17,17 +17,13 @@ for (const width of [1440, 1024, 768, 390, 320]) {
       await expect(page.locator('#approach-heading')).toHaveText(service.approachTitle || 'Expertise through every project stage.')
       await expect(page.locator('.service-detail-cta')).toHaveCount(0)
       await expect(page.locator('.page-hero-actions .btn')).toHaveCount(2)
-      await expect(page.locator('.service-related-link')).toHaveCount(3)
-      await expect(page.locator('.service-related')).toHaveCSS('background-color', 'rgb(255, 255, 255)')
+      await expect(page.locator('.service-related-link')).toHaveCount(0)
       await expect(page.locator('.energy-objects, .page-scanners')).toHaveCount(0)
       await expect(page.locator('.services-menu-head > a')).toHaveAttribute('aria-current', 'page')
-      await expect(page.locator('.service-detail-hero-image img')).toHaveAttribute('fetchpriority', 'high')
-
-      for (const img of await page.locator('.service-detail img').all()) {
-        await img.scrollIntoViewIfNeeded()
-        await expect.poll(() => img.evaluate(node => node.complete && node.naturalWidth > 0)).toBe(true)
-        await expect(img).toHaveAttribute('alt', /.+/)
-        await expect(img).toHaveAttribute('srcset', /640w, .*1280w/)
+      await expect(page.locator('.service-detail .si')).toHaveCount(5)
+      for (const illustration of await page.locator('.service-detail .si').all()) {
+        await expect(illustration).toHaveAccessibleName(/.+/)
+        await expect(illustration).toHaveAttribute('viewBox', '0 0 320 180')
       }
       const frames = await page.locator('.service-scope-card .service-detail-image').evaluateAll(nodes => nodes.map(node => ({ width: node.clientWidth, height: node.clientHeight })))
       for (const frame of frames) {
@@ -38,7 +34,6 @@ for (const width of [1440, 1024, 768, 390, 320]) {
       const overflowingText = await page.locator('.service-detail h1, .service-detail h2, .service-detail h3, .service-detail a, .service-detail p').evaluateAll(nodes => nodes.filter(node => node.scrollWidth > node.clientWidth + 1).map(node => node.textContent))
       expect(overflowingText).toEqual([])
       expect(errors).toEqual([])
-      if ([1440, 390].includes(width) && service.id === 'wind-energy') await page.locator('.service-related').screenshot({ path: `artifacts/related-services-white-${width}.png` })
       await page.evaluate(() => window.scrollTo(0, 0))
       if ([1440, 390].includes(width)) await page.screenshot({ path: `artifacts/service-${service.id}-${width}.png`, fullPage: true })
     })
@@ -46,21 +41,13 @@ for (const width of [1440, 1024, 768, 390, 320]) {
 }
 
 for (const service of SERVICE_PAGES) {
-  test(`${service.id} supports scope, related services, refresh and enquiry`, async ({ page }) => {
+  test(`${service.id} supports scope, refresh and enquiry`, async ({ page }) => {
     await page.route('https://www.google.com/maps/embed**', route => route.fulfill({ contentType: 'text/html', body: '<p>Map test content</p>' }))
     await page.goto(servicePath(service) + '/')
     await page.reload()
     await expect(page.locator('h1')).toHaveText(service.name)
     await page.getByRole('link', { name: 'Explore our scope' }).click()
     await expect(page.locator('#scope-heading')).toBeInViewport()
-    for (const id of service.related) {
-      const related = relatedService(id)
-      await expect(page.locator('.service-related').getByRole('link', { name: related.name, exact: true })).toHaveAttribute('href', related.href)
-    }
-    const firstRelated = relatedService(service.related[0])
-    await page.locator('.service-related-link').first().click()
-    await expect(page).toHaveURL(new RegExp(firstRelated.href + '$'))
-    await page.goBack()
     const cta = page.locator('.page-hero-actions').getByRole('link', { name: 'Discuss your project' })
     await expect(cta).toHaveAttribute('href', serviceEnquiryPath(service))
     await cta.click()

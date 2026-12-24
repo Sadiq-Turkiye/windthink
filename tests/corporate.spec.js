@@ -1,5 +1,5 @@
-import { test, expect } from '@playwright/test'
 import { SERVICE_CATALOGUE } from '../src/data/services.js'
+import { test, expect } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
 import { CORPORATE_DESTINATIONS, CORPORATE_STATS } from '../src/data/corporate.js'
 

@@ -1,6 +1,6 @@
 # WINDTHINK
 
-Responsive WINDTHINK website built with React, JavaScript and Vite. Includes an animated Home page, Corporate overview, About Us, Services overview and 11 service pages, Partners, References and Contact.
+Responsive WINDTHINK website built with React, JavaScript and Vite. Includes an animated Home page, Corporate overview, About Us, Services overview and 10 service pages, Partners, References and Contact.
 
 ## Run Locally
 

@@ -134,27 +134,6 @@ export const SERVICE_PAGES = [
     source: 'https://wind-think.com/en/lenders-engineering-and-financial-consultancy/',
   },
   {
-    id: 'outsource-engineering',
-    name: 'Outsource Engineering',
-    headingLines: ['Outsource', 'Engineering'],
-    enquiryService: 'Outsource Engineering',
-    subtitle: 'The right expertise when your project needs it.',
-    description: 'Specialist engineering support for short- and medium-term project assignments.',
-    hero: 'design-review',
-    scope: [
-      { title: 'Engineering specialists', image: 'project-planning', points: ['Wind, solar and electrical expertise', 'Geotechnical and structural support', 'Commissioning specialists'] },
-      { title: 'Project delivery', image: 'site-engineer', points: ['Development and tender management', 'Project management', 'Construction supervision'] },
-      { title: 'Flexible assignments', image: 'technical-finance', points: ['Short- and medium-term support', 'International project assignments', 'One correspondent and continuity'] },
-    ],
-    steps: [
-      { title: 'Scope', text: 'Identify the discipline and assignment.' },
-      { title: 'Coordinate', text: 'Align specialist support with the project.' },
-      { title: 'Support', text: 'Maintain technical input as needed.' },
-    ],
-    feature: { title: "Extend your project team's expertise.", text: 'Access multidisciplinary support for the required period, with company coordination and replacement support when needed.', image: 'site-engineer' },
-    source: 'https://wind-think.com/en/outsource-engineering/',
-  },
-  {
     id: 'due-diligence',
     name: 'Due Diligence Services',
     headingLines: ['Due Diligence', 'Services'],

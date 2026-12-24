@@ -19,7 +19,6 @@ export const SERVICE_CATALOGUE = [
   { id: 'project-contract-management', category: 'project-advisory', image: 'project-team', summary: 'Coordinated support for project delivery and contracts.' },
   { id: 'lenders-engineering', category: 'project-advisory', image: 'technical-finance', summary: 'Technical insight for financiers across project stages.' },
   { id: 'owners-engineering', category: 'project-advisory', image: 'site-engineer', summary: 'Engineering support representing the project owner.' },
-  { id: 'outsource-engineering', category: 'project-advisory', image: 'design-review', summary: 'Specialist engineering capacity for your project team.' },
   { id: 'reliability-engineering', category: 'reliability', image: 'grid', summary: 'Service details coming soon.' },
 ].map((item, index) => {
   const service = getServicePage(item.id)

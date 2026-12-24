@@ -25,7 +25,7 @@ export function serviceMetadata(service, origin = 'https://wind-think.com') {
 
 function servicesOverviewMetadata(origin) {
   const url = new URL('/services', origin).href
-  const description = 'Renewable energy, engineering design and project consultancy from one multidisciplinary team. Explore all 11 WINDTHINK services.'
+  const description = `Renewable energy, engineering design and project consultancy from one multidisciplinary team. Explore all ${SERVICE_CATALOGUE.length} WINDTHINK services.`
   return {
     title: 'Services | WINDTHINK',
     description,

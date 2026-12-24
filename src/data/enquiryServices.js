@@ -10,5 +10,4 @@ export const ENQUIRY_SERVICES = [
   'Lender’s Engineering and Financial Consultancy',
   'Owner’s Engineering',
   'Reliability Engineering',
-  'Outsource Engineering',
 ].sort((a, b) => a.length - b.length || a.localeCompare(b))

@@ -1,5 +1,4 @@
-import { useId, useState } from 'react'
-import { Layers2, Pause, Play } from 'lucide-react'
+import { useId } from 'react'
 
 // A small, shared axonometric drawing system. All objects remain resolution-independent.
 const P = (x, z, y = 0) => [300 + (x - z) * .866, 260 + (x + z) * .5 - y]
@@ -281,17 +280,6 @@ function OwnerModel({ id }) {
   </>
 }
 
-function StructureModel({ id }) {
-  return <Plinth id={id}>
-    {[10, 69, 128].map((y, index) => <g key={y} className={index === 2 ? 'so-model-float so-animated' : ''}>
-      {[-62, 54].map(x => [-45, 41].map(z => <Box key={`${x}-${z}`} id={id} x={x} z={z} y={y} w={8} d={8} h={49} top="silver" front="silver" side="side" />))}
-      <Box id={id} x={-71} z={-52} y={y + 49} w={142} d={106} h={6} top={index === 2 ? 'glass' : 'porcelain'} front="silver" side="side" />
-      <path className="so-etch" d={`M${P(-62, 49, y + 5)}L${P(62, 49, y + 46)}M${P(62, 49, y + 5)}L${P(-62, 49, y + 46)}`} />
-    </g>)}
-    <path className="so-dimension" d={`M${P(96, 53, 0)}L${P(96, 53, 184)}m-5 0h10M${P(96, 53, 0)}m-5 0h10`} />
-  </Plinth>
-}
-
 function CampusModel({ id }) {
   return <Plinth id={id} terrain>
     <g className="so-explode-guides" stroke="#8397b1" strokeDasharray="3 5" fill="none">
@@ -313,7 +301,7 @@ const MODELS = {
   'civil-geotechnical': CivilModel, 'building-physics': BuildingModel, 'hydro-power': HydroModel,
   'due-diligence': ReviewModel, 'project-contract-management': ContractModel,
   'lenders-engineering': FinanceModel, 'owners-engineering': OwnerModel,
-  'outsource-engineering': StructureModel, campus: CampusModel,
+  campus: CampusModel,
 }
 
 export default function ServiceObject({ type, label }) {
@@ -321,26 +309,12 @@ export default function ServiceObject({ type, label }) {
   const Model = MODELS[type] || CampusModel
   return <svg className="service-object" viewBox="80 0 440 390" role="img" aria-label={label} focusable="false">
     <Materials id={id} />
-    <g className="so-registration" fill="none" stroke="#a6b7c8" strokeWidth=".75">
-      <path d="M108 50h12m-6 -6v12M480 50h12m-6 -6v12M108 350h12m-6 -6v12M480 350h12m-6 -6v12" />
-    </g>
     <g className="so-model"><Model id={id} /></g>
   </svg>
 }
 
-export function ServiceObjectHero({ mode, setMode, paused, setPaused }) {
-  const [exploded, setExploded] = useState(false)
-  return <div className="services-overview-hero-image service-object-hero" data-object-stage data-exploded={exploded}>
-    <div className="service-object-toolbar">
-      <span className="service-object-kicker">Engineering, in detail</span>
-      <div className="service-object-modes" role="group" aria-label="Service illustration style">
-        {['model', 'blueprint'].map(value => <button type="button" key={value} onClick={() => setMode(value)} aria-pressed={mode === value}>{value === 'model' ? 'Model' : 'Blueprint'}</button>)}
-      </div>
-    </div>
-    <ServiceObject type="campus" label={`Wind turbines, solar arrays and a transformer on a layered foundation. ${exploded ? 'Exploded' : 'Assembled'} ${mode} view.`} />
-    <div className="service-object-footer">
-      <button className="service-object-explode" type="button" aria-pressed={exploded} onClick={() => setExploded(value => !value)}><Layers2 size={15} aria-hidden="true" />{exploded ? 'Assemble model' : 'Explore the layers'}</button>
-      <button className="service-object-pause" type="button" aria-label={paused ? 'Play object animations' : 'Pause object animations'} aria-pressed={paused} onClick={() => setPaused(value => !value)}>{paused ? <Play size={14} aria-hidden="true" /> : <Pause size={14} aria-hidden="true" />}</button>
-    </div>
+export function ServiceObjectHero() {
+  return <div className="services-overview-hero-image service-object-hero">
+    <ServiceObject type="campus" label="Wind turbines, solar arrays and a transformer on a layered foundation. Assembled model view." />
   </div>
 }

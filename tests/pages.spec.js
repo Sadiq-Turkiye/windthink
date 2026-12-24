@@ -1,6 +1,6 @@
-import { test, expect } from '@playwright/test'
 import { SERVICE_CATALOGUE, SERVICE_CATEGORIES } from '../src/data/services.js'
 import { ENQUIRY_SERVICES } from '../src/data/enquiryServices.js'
+import { test, expect } from '@playwright/test'
 
 for (const width of [1440, 1024, 768, 390, 320]) {
   for (const route of ['about', 'services', 'partners', 'references', 'contact']) {
@@ -90,11 +90,11 @@ test('services catalogue, detail pages and enquiry links', async ({ page }) => {
   await expect(page).toHaveURL(/services\/electrical-engineering$/)
   await expect(page.locator('h1')).toHaveText('Electrical Engineering')
   await page.goBack()
-  await page.locator('#outsource-engineering').click()
-  await expect(page.locator('h1')).toHaveText('Outsource Engineering')
+  await page.locator('#solar-energy').click()
+  await expect(page.locator('h1')).toHaveText('Solar Energy')
   await page.getByRole('link', {name:'Discuss your project', exact:true}).first().click()
-  await expect(page).toHaveURL(/contact\?service=outsource-engineering#contact$/)
-  await expect(page.locator('#service')).toHaveValue('Outsource Engineering')
+  await expect(page).toHaveURL(/contact\?service=solar-energy#contact$/)
+  await expect(page.locator('#service')).toHaveValue('Solar Energy')
 })
 test('services navigation and footer links reach full service pages', async ({ page }) => {
   await page.goto('/about')
