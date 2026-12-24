@@ -122,18 +122,18 @@ section.container:is(.services-overview-hero, .service-detail-hero, .corporate-h
 .hero.hero-about .intro { max-width: 720px; }
 
 /* "Who we are" graphic: WINDTHINK connected to its six disciplines. */
-.who-visual { border-radius: 12px; background: #f3f6fa; border: 1px solid #e7ebf0; height: 310px; display: grid; place-items: center; overflow: hidden; }
+.who-visual { border-radius: 12px; background: #f7f8fa; border: 1px solid #e7ebf0; height: 310px; display: grid; place-items: center; overflow: hidden; }
 .who-visual svg { width: 100%; height: 100%; }
-.who-orbit { stroke: #c9d3e1; stroke-width: 1; stroke-dasharray: 3 7; animation: who-dash 30s linear infinite; }
-.who-orbit.is-inner { stroke: #dbe2ec; animation-direction: reverse; }
+.who-orbit { stroke: #e7ebf0; stroke-width: 1; stroke-dasharray: 3 7; animation: who-dash 30s linear infinite; }
+.who-orbit.is-inner { stroke: #e7ebf0; animation-direction: reverse; }
 .who-link { stroke: #8d9baa; stroke-width: 1.2; stroke-dasharray: 4 6; animation: who-dash 3s linear infinite reverse; }
 .who-hub { fill: var(--fill); }
 .who-pulse { fill: var(--fill); opacity: .18; transform-origin: 300px 160px; animation: who-pulse 2.8s ease-out infinite; }
 .who-hub-text { font-size: 15px; letter-spacing: .02em; font-weight: 400; }
-.who-hub-text .a { fill: #c4cad3; }
+.who-hub-text .a { fill: #acadae; }
 .who-hub-text .b { fill: #fff; }
-.who-node rect { fill: #fff; stroke: #d5deea; }
-.who-node circle { fill: #87a3cf; }
+.who-node rect { fill: #fff; stroke: #e7ebf0; }
+.who-node circle { fill: #8d9baa; }
 .who-node text { fill: var(--ink); font-size: 13px; font-weight: 500; }
 @keyframes who-dash { to { stroke-dashoffset: -100; } }
 @keyframes who-pulse { 0% { transform: scale(1); opacity: .22; } 100% { transform: scale(1.7); opacity: 0; } }
@@ -143,10 +143,10 @@ section.container:is(.services-overview-hero, .service-detail-hero, .corporate-h
 .home-page .why { padding-top: 32px; padding-bottom: 64px; }
 
 /* About Us hero: the WINDTHINK logo in place of the photo. */
-.about-hero-logo { position: relative; height: var(--hero-visual-h); border-radius: 12px; background: #f3f6fa; border: 1px solid #e7ebf0; display: grid; place-items: center; overflow: hidden; }
+.about-hero-logo { position: relative; height: var(--hero-visual-h); border-radius: 12px; background: #f7f8fa; border: 1px solid #e7ebf0; display: grid; place-items: center; overflow: hidden; }
 .about-hero-logo .logo-mark { position: relative; font-size: 74px; }
-.about-hero-rings { position: absolute; width: 420px; height: 420px; right: -170px; bottom: -190px; border: 1px solid #dbe2ec; border-radius: 50%; }
-.about-hero-rings::before, .about-hero-rings::after { content: ''; position: absolute; inset: 30px; border: 1px solid #e3e9f1; border-radius: 50%; }
+.about-hero-rings { position: absolute; width: 420px; height: 420px; right: -170px; bottom: -190px; border: 1px solid #e7ebf0; border-radius: 50%; }
+.about-hero-rings::before, .about-hero-rings::after { content: ''; position: absolute; inset: 30px; border: 1px solid #e7ebf0; border-radius: 50%; }
 .about-hero-rings::after { inset: 64px; }
 @media (max-width: 1100px) { .about-hero-logo { height: 240px; } .about-hero-logo .logo-mark { font-size: 56px; } }
 @media (max-width: 580px) { .about-hero-logo { height: 180px; } .about-hero-logo .logo-mark { font-size: 42px; } }
@@ -162,9 +162,9 @@ section.container:is(.services-overview-hero, .service-detail-hero, .corporate-h
 .partner-join-rings { position: absolute; width: 260px; height: 260px; right: -110px; bottom: -130px; border: 1px solid #ffffff2e; border-radius: 50%; pointer-events: none; }
 .partner-join-rings::before, .partner-join-rings::after { content: ''; position: absolute; inset: 24px; border: 1px solid #ffffff22; border-radius: 50%; }
 .partner-join-rings::after { inset: 52px; }
-.partner-join-eyebrow { font-size: 10px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: #c9d1de; }
+.partner-join-eyebrow { font-size: 10px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: #e7ebf0; }
 .partner-join-title { margin-top: 14px; font-size: 26px; line-height: 1.15; font-weight: 600; color: #fff; }
-.partner-join-text { margin: 10px 0 20px; max-width: 300px; font-size: 15px; line-height: 1.55; color: #dfe5ee; }
+.partner-join-text { margin: 10px 0 20px; max-width: 300px; font-size: 15px; line-height: 1.55; color: #e7ebf0; }
 .partner-join-button {
   position: relative; margin-top: auto; display: inline-flex; align-items: center; gap: 10px;
   padding: 11px 18px; border-radius: 4px; background: #fff; color: var(--ink);

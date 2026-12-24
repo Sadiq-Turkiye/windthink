@@ -150,3 +150,54 @@
   .service-feature h2 { font-size: 30px; }
   .service-related-link .service-detail-image { width: 80px; }
 }
+
+/* Services illustrations: line drawings in the contact-page palette */
+.service-detail-image.is-illustration { background: #f7f8fa; border: 1px solid #e7ebf0; }
+.si { display: block; width: 100%; height: 100%; }
+.si-grid { fill: none; stroke: #e7ebf0; stroke-width: .5; }
+.si-label { font: 600 6.4px Inter, Arial, sans-serif; letter-spacing: .1em; fill: #8d9baa; }
+.si-text { font: 500 6.6px Inter, Arial, sans-serif; fill: #424f68; }
+.si-text.sm { font-size: 5.6px; fill: #8d9baa; }
+.si-text.strong { font-weight: 700; font-size: 6px; letter-spacing: .06em; fill: #202344; }
+.si-s { fill: none; stroke: #202344; stroke-width: 1.3; stroke-linejoin: round; stroke-linecap: round; }
+.si-s.thin, .si-w.thin { stroke-width: .8; }
+.si-s.dash, .si-m.dash { stroke-dasharray: 3 3; }
+.si-m { fill: none; stroke: #8d9baa; stroke-width: .8; stroke-linecap: round; }
+.si-w { fill: #fff; stroke: #202344; stroke-width: 1.2; stroke-linejoin: round; }
+.si-k { fill: #424f68; stroke: none; }
+.si-l { fill: #e7ebf0; stroke: none; }
+.si-hill { fill: #e7ebf0; stroke: none; }
+.si-soil { fill: #e7ebf0; stroke: none; }
+.si-clay { fill: #acadae66; stroke: none; }
+.si-rock { fill: #acadae; stroke: none; }
+.si-dots { fill: none; stroke: #acadae; stroke-width: 2.2; stroke-linecap: round; }
+.si-dots.k { stroke: #424f68; stroke-width: 2; }
+.si-trench { fill: #f7f8fa; stroke: #202344; stroke-width: 1.2; stroke-linejoin: round; }
+.si-backfill { fill: #f7f8fa; stroke: none; }
+.si-concrete { fill: #fff; stroke: #202344; stroke-width: 1.3; stroke-linejoin: round; }
+.si-water { fill: #e7ebf0; stroke: none; }
+.si-pipe { fill: none; stroke: #424f68; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.si-bus { fill: none; stroke: #202344; stroke-width: 3; stroke-linecap: round; }
+.si-panel { fill: #424f68; stroke: #202344; stroke-width: 1; stroke-linejoin: round; }
+.si-cell { fill: none; stroke: #e7ebf0; stroke-width: .6; }
+.si-contour { fill: none; stroke: #acadae; stroke-width: .8; }
+.si-wake { fill: #e7ebf0; opacity: .9; }
+.si-shadow { fill: #e7ebf0; }
+.si-side { fill: #e7ebf0; stroke: #202344; stroke-width: 1; stroke-linejoin: round; }
+.si-top { fill: #f7f8fa; stroke: #202344; stroke-width: 1; stroke-linejoin: round; }
+.si-bar { fill: #e7ebf0; stroke: #424f68; stroke-width: 1; }
+.si-binder { fill: #424f68; stroke: #202344; stroke-width: 1.2; }
+.si-lens { fill: #ffffff66; stroke: #202344; stroke-width: 2.6; }
+.si-handle { fill: none; stroke: #202344; stroke-width: 5; stroke-linecap: round; }
+.si-acc { fill: none; stroke: #424f68; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+.si-acc-d { fill: none; stroke: #424f68; stroke-width: 1; stroke-dasharray: 4 3; }
+.si-acc-k, .si-acc-dot { fill: #424f68; }
+.si-acc-fill { fill: #8d9baa; }
+.si-acc-flow { fill: none; stroke: #424f68; stroke-width: 1.1; stroke-dasharray: 5 4; stroke-linecap: round; animation: si-flow 1.6s linear infinite; }
+.si-spin { animation: si-spin 6s linear infinite; }
+@keyframes si-flow { to { stroke-dashoffset: -18; } }
+@keyframes si-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .si-acc-flow, .si-spin { animation: none; } }
+.service-related-link .si-label, .service-related-link .si-text { display: none; }
+.services-overview .service-card:hover .si { transform: scale(1.03); }
+.services-overview .service-catalogue-image .si { transition: transform .3s; }

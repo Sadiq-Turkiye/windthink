@@ -1,10 +1,12 @@
 import { ArrowRight, FileSearch, Settings, ClipboardCheck } from 'lucide-react'
-import { SERVICE_MEDIA, relatedService, serviceEnquiryPath, serviceImagePath } from '../data/servicePages.js'
+import { SERVICE_MEDIA, relatedService, serviceEnquiryPath } from '../data/servicePages.js'
 import HeroActions from './HeroActions.jsx'
+import ServiceIllustration from './ServiceIllustration.jsx'
 
-export function ServiceImage({ image, className = '', priority = false, sizes }) {
-  return <div className={'service-detail-image ' + className}>
-    <img src={serviceImagePath(image)} srcSet={`${serviceImagePath(image, 640)} 640w, ${serviceImagePath(image)} 1280w`} sizes={sizes || '(max-width: 850px) calc(100vw - 40px), (max-width: 1568px) 55vw, 805px'} alt={SERVICE_MEDIA[image]} width="1280" height="720" loading={priority ? 'eager' : 'lazy'} decoding="async" fetchpriority={priority ? 'high' : undefined} />
+// Services pages show line-drawn technical illustrations instead of photographs.
+export function ServiceImage({ image, className = '' }) {
+  return <div className={'service-detail-image is-illustration ' + className}>
+    <ServiceIllustration image={image} label={SERVICE_MEDIA[image]} />
   </div>
 }
 

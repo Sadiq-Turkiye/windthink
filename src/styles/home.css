@@ -6,7 +6,7 @@
 .home-hero h1 { text-transform: uppercase; font-size: 146px; line-height: .88; font-weight: 850; margin: 0 0 22px; }
 .home-hero h1 span { display: block; }
 .home-hero p { color: var(--home-ink); font-size: 29px; line-height: 1.3; max-width: 760px; }
-.home-page .btn { font-size: 14px; padding: 17px 27px; min-height: 55px; background: var(--home-ink); border-color: var(--home-ink); }
+.home-page .btn { font-size: 14px; padding: 17px 27px; min-height: 55px; background: var(--fill); border-color: var(--fill); }
 .home-page .btn:hover { background: #202344; }
 .home-text-link { display: inline-flex; align-items: center; gap: 18px; min-height: 44px; font-size: 14px; font-weight: 600; text-transform: uppercase; }
 .home-services { position: relative; isolation: isolate; overflow: hidden; border-top: 1px solid #e7ebf0; }
@@ -22,7 +22,7 @@
 .home-category-arrow { flex: 0 0 46px; height: 46px; display: grid; place-items: center; border: 1px solid #8d9baa; border-radius: 50%; transition: background .2s, color .2s, transform .2s; }
 .home-category-list li:first-child .home-category-arrow, .home-category-list a:hover .home-category-arrow, .home-category-list a:focus-visible .home-category-arrow { background: var(--home-ink); border-color: var(--home-ink); color: #fff; }
 .home-category-list a:hover .home-category-arrow { transform: translateX(3px); }
-.home-proof { color: #fff; background: #202344; }
+.home-proof { color: #fff; background: var(--fill); }
 .home-proof-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 65px; padding-top: 44px; padding-bottom: 40px; }
 .home-proof h2 { font-size: 48px; font-weight: 650; margin-bottom: 16px; }
 .home-portfolio { display: flex; flex-direction: column; color: #fff; }

@@ -43,7 +43,7 @@ try {
 <meta property="og:url" content="${escape(metadata.url)}">
 <meta property="og:image" content="${escape(metadata.image)}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#26254f">
+<meta name="theme-color" content="#202344">
 <script id="reference-schema" type="application/ld+json">${JSON.stringify(metadata.structuredData).replace(/</g, '\\u003c')}</script>
 ${(entry.css || []).map(css => '<link rel="stylesheet" href="/' + escape(css) + '">').join('\n')}
 <script type="module" crossorigin src="/${escape(entry.file)}"></script>
@@ -80,7 +80,7 @@ ${(entry.css || []).map(css => '<link rel="stylesheet" href="/' + escape(css) + 
 <meta property="og:url" content="${escape(metadata.url)}">
 <meta property="og:image" content="${escape(metadata.image)}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#26254f">
+<meta name="theme-color" content="#202344">
 <script id="${page.schemaId || 'service-schema'}" type="application/ld+json">${JSON.stringify(metadata.structuredData).replace(/</g, '\\u003c')}</script>
 ${(entry.css || []).map(css => '<link rel="stylesheet" href="/' + escape(css) + '">').join('\n')}
 <script type="module" crossorigin src="/${escape(entry.file)}"></script>

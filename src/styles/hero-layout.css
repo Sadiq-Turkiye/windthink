@@ -67,9 +67,9 @@
 /* Vector logo: height follows the existing font-size rules. */
 .logo-mark { display: inline-flex; align-items: center; transform: none; }
 .logo-mark svg { display: block; height: .72em; width: auto; overflow: visible; }
-.logo-mark .logo-a, .site-header .logo-mark .logo-a { color: #a7a5a6; }
-.logo-mark .logo-b, .site-header .logo-mark .logo-b { color: #1f2352; }
-.logo-mark.is-light .logo-a { color: #c9ced6; }
+.logo-mark .logo-a, .site-header .logo-mark .logo-a { color: #acadae; }
+.logo-mark .logo-b, .site-header .logo-mark .logo-b { color: #202344; }
+.logo-mark.is-light .logo-a { color: #e7ebf0; }
 .logo-mark.is-light .logo-b { color: #fff; }
 /* Contact hero: text left, medium line illustration right. */
 .hero.hero-aligned.contact-hero .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 540px); align-items: center; }
