@@ -88,7 +88,6 @@ section.container:is(.services-overview-hero, .service-detail-hero, .corporate-h
 
 /* Partner logos balanced to a similar visual size. */
 .partner-grid .original-partner .partner-logo img { height: auto; max-height: none; max-width: 100%; }
-.partner-grid .original-partner .partner-logo--bioinsight img { height: 44px; }
 .partner-grid .original-partner .partner-logo--saraj-in-enjering img { height: 44px; }
 .partner-grid .original-partner .partner-logo--naukaplan img { height: 34px; }
 .partner-grid .original-partner .partner-logo--en-dev img { height: 34px; }
@@ -100,7 +99,7 @@ section.container:is(.services-overview-hero, .service-detail-hero, .corporate-h
 .partner-grid .original-partner .partner-logo { justify-content: center; height: 60px; margin: 10px 0 0; }
 .partner-grid .original-partner .partner-logo img,
 .partner-grid .original-partner:is(:hover, :focus-visible) .partner-logo img { filter: none; object-position: center; opacity: 1; }
-/* Bioinsight's file is white artwork; show it in navy so it reads on white. */
+/* Logos supplied as white artwork are shown in navy so they read on white. */
 .partner-grid .original-partner .partner-logo.is-light-source img,
 .partner-grid .original-partner:is(:hover, :focus-visible) .partner-logo.is-light-source img { filter: brightness(0) saturate(100%) invert(15%) sepia(18%) saturate(1700%) hue-rotate(205deg); }
 .partner-grid .original-partner .partner-body { margin-top: 12px; }

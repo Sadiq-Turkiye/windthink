@@ -24,15 +24,6 @@ export const PARTNERS = [
     href: 'https://www.naukaplan.com/'
   },
   {
-    name: 'Bioinsight',
-    category: 'Environment & biodiversity',
-    region: 'Portugal',
-    summary: 'Environmental and biodiversity studies supporting impact assessment and permitting.',
-    logo: '/assets/bioinsight-logo.svg',
-    lightSource: true,
-    href: 'https://bioinsight.pt/'
-  },
-  {
     name: 'Saraj Inženjering',
     category: 'Engineering',
     region: 'Bosnia and Herzegovina',
