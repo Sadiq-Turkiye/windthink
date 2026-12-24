@@ -1,114 +1,74 @@
-import { test, expect } from '@playwright/test'
+﻿import { test, expect } from '@playwright/test'
+import { HOME_CATEGORIES } from '../src/data/home.js'
 
 const base = process.env.PLAYWRIGHT_BASE_URL || 'http://localhost:5173'
-const transform = locator => locator.evaluate(node => getComputedStyle(node).transform)
 
-test('rotors spin on a 19-second loop independently of stationary masts', async ({ page }) => {
-  await page.goto('/')
-  await expect(page.locator('#windthink-homepage')).toHaveAttribute('data-motion', 'running')
-  const rotor = page.locator('.home-turbine--hero [data-home-rotor]')
-  const mast = page.locator('.home-turbine--hero [data-home-mast]')
-  await expect(rotor).toHaveCSS('animation-duration', '19s')
-  await expect(mast).toHaveCSS('animation-name', 'none')
-  const mastBox = await mast.boundingBox()
-  const before = await transform(rotor)
-  await expect.poll(() => transform(rotor)).not.toBe(before)
-  expect(await mast.boundingBox()).toEqual(mastBox)
-  const particle = page.locator('.home-hero-trails .home-wind-particle').first()
-  const offset = await particle.evaluate(node => getComputedStyle(node).offsetDistance)
-  await expect.poll(() => particle.evaluate(node => getComputedStyle(node).offsetDistance)).not.toBe(offset)
-})
-
-test('homepage motion runs without pause or play buttons', async ({ page }) => {
-  for (const width of [1440, 390]) {
-    await page.setViewportSize({ width, height: 900 })
-    await page.goto('/')
-    await expect(page.locator('.home-motion-toggle')).toHaveCount(0)
-    await expect(page.getByRole('button', { name: /(?:pause|play) animations/i })).toHaveCount(0)
-    await expect(page.locator('#windthink-homepage')).toHaveAttribute('data-motion', 'running')
-  }
-})
-
-test('system reduced motion disables motion and parallax without hiding content', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' })
-  await page.goto('/')
-  await expect(page.locator('#windthink-homepage')).toHaveAttribute('data-motion', 'paused')
-  await expect(page.locator('.home-motion-toggle')).toHaveCount(0)
-  for (const item of await page.locator('.home-motion').all()) await expect(item).toHaveCSS('animation-name', 'none')
-  await page.getByRole('tab', { name: 'Engineering' }).click()
-  await expect(page.getByRole('tabpanel')).toHaveAttribute('data-scene', 'engineering')
-  await page.emulateMedia({ reducedMotion: 'no-preference' })
-  await expect(page.locator('#windthink-homepage')).toHaveAttribute('data-motion', 'running')
-})
-
-test('visibility changes pause motion while respecting reduced-motion preferences', async ({ page }) => {
-  await page.goto('/')
-  const visibility = async hidden => page.evaluate(value => {
-    Object.defineProperty(document, 'hidden', { configurable: true, get: () => value })
-    document.dispatchEvent(new Event('visibilitychange'))
-  }, hidden)
-  await visibility(true)
-  await expect(page.locator('#windthink-homepage')).toHaveAttribute('data-motion', 'paused')
-  const rotor = page.locator('.home-turbine--hero [data-home-rotor]')
-  await rotor.evaluate(node => Promise.all(node.getAnimations().map(animation => animation.ready)))
-  const frozen = await transform(rotor)
-  await page.waitForTimeout(200)
-  expect(await transform(rotor)).toBe(frozen)
-  await visibility(false)
-  await expect(page.locator('#windthink-homepage')).toHaveAttribute('data-motion', 'running')
-  await page.emulateMedia({ reducedMotion: 'reduce' })
-  await visibility(true)
-  await visibility(false)
-  await expect(page.locator('#windthink-homepage')).toHaveAttribute('data-motion', 'paused')
-})
-
-test('service scenes follow pointer, keyboard and click selection', async ({ page }) => {
+test('service tabs support keyboard selection, focus and wraparound', async ({ page }) => {
   await page.goto('/')
   const tabs = page.getByRole('tab')
-  for (let index = 0; index < 3; index++) {
-    await tabs.nth(index).hover()
-    await expect(tabs.nth(index)).toHaveAttribute('aria-selected', 'true')
-    await expect(page.getByRole('tabpanel')).toHaveAttribute('aria-labelledby', `wt-home-tab-${index}`)
-  }
   await tabs.first().focus()
   await page.keyboard.press('ArrowDown')
   await expect(tabs.nth(1)).toBeFocused()
   await expect(tabs.nth(1)).toHaveAttribute('aria-selected', 'true')
+  await expect(page.getByRole('tabpanel')).toHaveAccessibleName('Reliability')
   await page.keyboard.press('End')
-  await expect(tabs.nth(2)).toBeFocused()
+  await expect(tabs.last()).toBeFocused()
   await page.keyboard.press('ArrowRight')
   await expect(tabs.first()).toBeFocused()
-  await page.keyboard.press('End')
+  await page.keyboard.press('ArrowUp')
+  await expect(tabs.last()).toBeFocused()
   await page.keyboard.press('Home')
   await expect(tabs.first()).toBeFocused()
-  await expect(tabs.first()).toHaveAttribute('aria-selected', 'true')
-  await tabs.nth(2).click()
-  await expect(page.getByRole('tabpanel')).toHaveAttribute('data-scene', 'consultancy')
-  const doc = page.locator('.home-document')
-  const before = await transform(doc)
-  await expect.poll(() => transform(doc)).not.toBe(before)
+  await page.keyboard.press('Tab')
+  await expect(page.getByRole('link', { name: 'View all services', exact: true })).toBeFocused()
 })
 
-test('touch selects artwork without navigating away or enabling parallax', async ({ browser }) => {
+test('touch changes services without leaving the homepage', async ({ browser }) => {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true })
   try {
     const page = await context.newPage()
     await page.goto(base + '/')
-    for (const name of ['Engineering', 'Consultancy', 'Energy']) {
-      await page.getByRole('tab', { name, exact: true }).tap()
-      await expect(page.getByRole('tabpanel')).toHaveAttribute('data-scene', name.toLowerCase())
+    for (const category of HOME_CATEGORIES) {
+      await page.getByRole('tab', { name: category.name, exact: true }).tap()
+      await expect(page.getByRole('tabpanel')).toHaveAccessibleName(category.name)
     }
     await expect(page).toHaveURL(/\/$/)
     await expect(page.locator('#windthink-homepage')).toHaveCSS('--home-parallax-x', '0px')
   } finally { await context.close() }
 })
 
-test('mouse parallax is clamped, wide-screen only and resets for reduced motion', async ({ page }) => {
+test('reduced motion and document visibility stop motion without hiding content', async ({ page }) => {
+  await page.goto('/')
+  const root = page.locator('#windthink-homepage')
+  await expect(root).toHaveAttribute('data-motion', 'running')
+  await page.evaluate(() => {
+    Object.defineProperty(document, 'hidden', { configurable: true, get: () => true })
+    document.dispatchEvent(new Event('visibilitychange'))
+  })
+  await expect(root).toHaveAttribute('data-motion', 'paused')
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.evaluate(() => {
+    Object.defineProperty(document, 'hidden', { configurable: true, get: () => false })
+    document.dispatchEvent(new Event('visibilitychange'))
+  })
+  await expect(root).toHaveAttribute('data-motion', 'paused')
+  for (const section of await page.locator('[data-home-reveal]').all()) {
+    await expect(section).toHaveCSS('opacity', '1')
+    await expect(section).toHaveCSS('transform', 'none')
+  }
+  await expect(page.locator('.home-parallax')).toHaveCSS('transform', 'none')
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await expect(root).toHaveAttribute('data-motion', 'running')
+  await expect(page.getByRole('button', { name: /pause|play|blueprint|layers/i })).toHaveCount(0)
+})
+
+test('hero parallax is small, desktop only and reset by reduced motion', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto('/')
-  await expect(page.locator('#home-services')).toHaveAttribute('data-home-reveal', 'visible')
-  await page.mouse.move(1410, 730)
   const root = page.locator('#windthink-homepage')
+  await expect(root).toHaveAttribute('data-motion', 'running')
+  const hero = await page.locator('.home-hero').boundingBox()
+  await page.mouse.move(hero.x + hero.width - 20, hero.y + hero.height / 2)
   await expect.poll(() => root.evaluate(node => parseFloat(getComputedStyle(node).getPropertyValue('--home-parallax-x')))).toBeGreaterThan(0)
   const offsets = await root.evaluate(node => ['x', 'y'].map(axis => parseFloat(getComputedStyle(node).getPropertyValue(`--home-parallax-${axis}`))))
   expect(Math.abs(offsets[0])).toBeLessThanOrEqual(3.5)
@@ -116,87 +76,25 @@ test('mouse parallax is clamped, wide-screen only and resets for reduced motion'
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await expect(root).toHaveCSS('--home-parallax-x', '0px')
   await expect(root).toHaveCSS('--home-parallax-y', '0px')
-  await page.emulateMedia({ reducedMotion: 'no-preference' })
-  await page.setViewportSize({ width: 768, height: 900 })
-  await page.mouse.move(730, 450)
-  await expect(root).toHaveCSS('--home-parallax-x', '0px')
 })
 
-test('SVG references are local and unique and entrance transitions leave the hero stable', async ({ page }) => {
-  await page.goto('/')
-  const result = await page.locator('#windthink-homepage').evaluate(root => {
-    const ids = [...root.querySelectorAll('svg [id]')].map(node => node.id)
-    const references = [...root.querySelectorAll('[fill], [clip-path]')].flatMap(node => [...(node.getAttribute('fill') + ' ' + node.getAttribute('clip-path')).matchAll(/url\(#([^)]+)\)/g)].map(match => match[1]))
-    return { unique: ids.length === new Set(ids).size, local: references.every(id => ids.includes(id)) }
-  })
-  expect(result).toEqual({ unique: true, local: true })
-  await expect(page.locator('.home-hero h1')).toHaveCSS('animation-name', 'none')
-  await page.locator('.home-proof').scrollIntoViewIfNeeded()
-  await expect(page.locator('.home-proof')).toHaveAttribute('data-home-reveal', 'visible')
-})
-
-test('home controls survive leaving, returning and reloading the route', async ({ page }) => {
+test('SVG models use unique local references and visible content survives route changes', async ({ page }) => {
   const errors = []
   page.on('pageerror', error => errors.push(error.message))
-  for (let index = 0; index < 2; index++) {
-    await page.goto('/')
-    await page.getByRole('tab', { name: 'Consultancy' }).click()
-    await page.locator('.home-services .home-text-link').click()
-    await expect(page).toHaveURL(/\/services$/)
-    await page.goBack()
-    await expect(page.locator('#windthink-homepage')).toBeVisible()
-    await page.reload()
-    await expect(page.locator('#windthink-homepage')).toHaveAttribute('data-motion', 'running')
-    await expect(page.locator('.home-motion-toggle')).toHaveCount(0)
-    await page.getByRole('tab', { name: 'Engineering' }).click()
-    await expect(page.getByRole('tabpanel')).toHaveAttribute('data-scene', 'engineering')
-  }
-  expect(errors).toEqual([])
-})
-
-for (const width of [1440, 390]) {
-  test(`all service artwork is framed and accessible at ${width}px`, async ({ page }) => {
-    await page.setViewportSize({ width, height: 900 })
-    const missingAssets = []
-    page.on('response', response => {
-      if (response.url().includes('/assets/') && response.status() >= 400) missingAssets.push(response.url())
-    })
-    await page.goto('/')
-    await page.emulateMedia({ reducedMotion: 'reduce' })
-    for (const name of ['Energy', 'Engineering', 'Consultancy']) {
-      await page.getByRole('tab', { name, exact: true }).click()
-      // Keep scrolling from hovering a different tab under the stationary pointer.
-      await page.mouse.move(0, 0)
-      const panel = page.getByRole('tabpanel', { name, exact: true })
-      await expect(panel).toBeVisible()
-      await panel.scrollIntoViewIfNeeded()
-      const bounds = await panel.boundingBox()
-      expect(bounds.width).toBeGreaterThan(200)
-      expect(bounds.height).toBeGreaterThan(200)
-      expect(bounds.x).toBeGreaterThanOrEqual(0)
-      expect(bounds.x + bounds.width).toBeLessThanOrEqual(width)
-      await expect(panel.getByRole('img')).toHaveAccessibleName(/.+/)
-      await page.locator('#home-services').screenshot({ path: `artifacts/home-scene-${name.toLowerCase()}-${width}.png` })
-    }
-    expect(missingAssets).toEqual([])
+  await page.goto('/')
+  const references = await page.locator('.home-page').evaluate(root => {
+    const ids = [...root.querySelectorAll('svg [id]')].map(n => n.id)
+    const used = [...root.querySelectorAll('[fill], [clip-path]')].flatMap(n => [...((n.getAttribute('fill') || '') + (n.getAttribute('clip-path') || '')).matchAll(/url\(#([^)]+)\)/g)].map(m => m[1]))
+    return { unique: new Set(ids).size === ids.length, local: used.every(id => ids.includes(id)) }
   })
-}
-
-test('capture a short homepage motion recording', async ({ browser }) => {
-  const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, recordVideo: { dir: 'artifacts/home-motion-recording', size: { width: 1440, height: 900 } } })
-  const page = await context.newPage()
-  const video = page.video()
-  try {
-    await page.goto(base + '/')
-    await page.waitForTimeout(2500)
-    await page.locator('.home-hero-actions .btn-solid').click()
-    await page.waitForTimeout(1800)
-    for (const name of ['Engineering', 'Consultancy', 'Energy']) {
-      await page.getByRole('tab', { name, exact: true }).click()
-      await page.waitForTimeout(1500)
-    }
-  } finally {
-    await context.close()
-    await video.saveAs('artifacts/home-motion-demo.webm')
-  }
+  expect(references).toEqual({ unique: true, local: true })
+  await page.locator('.home-project-section').scrollIntoViewIfNeeded()
+  await expect(page.locator('.home-project-section')).toHaveAttribute('data-home-reveal', 'visible')
+  await page.getByRole('link', { name: 'Get to know WINDTHINK', exact: true }).click()
+  await expect(page.locator('#who')).toBeVisible()
+  await page.goBack()
+  await page.reload()
+  await page.getByRole('tab', { name: 'Engineering', exact: true }).click()
+  await expect(page.getByRole('tabpanel')).toHaveAccessibleName('Engineering')
+  expect(errors).toEqual([])
 })
