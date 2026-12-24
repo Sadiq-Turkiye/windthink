@@ -48,7 +48,6 @@ export const SERVICE_PAGES = [
       { title: 'As-built documentation', text: 'Deliver accurate as-built records to support long-term operation and maintenance.' },
     ],
     feature: { title: 'Support throughout execution.', text: 'Project-specific design solutions, technical review and supervision across electrical infrastructure.', image: 'electrical-drawings' },
-    related: ['wind-energy', 'solar-energy', 'hydro-power'],
     ctaTitle: "Let's connect your next energy project.",
     source: 'https://wind-think.com/en/electrical-engineering/',
   },
@@ -70,7 +69,6 @@ export const SERVICE_PAGES = [
       { title: 'Evaluate', text: 'Assess wind conditions and energy yield.' },
     ],
     feature: { title: 'Support throughout your wind project.', text: 'Technical review connects site conditions, measurement evidence and practical layout decisions.', image: 'wind-anemometer' },
-    related: ['electrical-engineering', 'civil-geotechnical', 'due-diligence'],
     source: 'https://wind-think.com/en/wind-energy/',
   },
   {
@@ -91,7 +89,6 @@ export const SERVICE_PAGES = [
       { title: 'Review', text: 'Support due diligence and construction oversight.' },
     ],
     feature: { title: 'Support throughout your solar project.', text: 'Connect resource evidence, plant configuration and engineering design from early development to delivery.', image: 'solar-inverters' },
-    related: ['electrical-engineering', 'due-diligence', 'owners-engineering'],
     source: 'https://wind-think.com/en/solar-energy/',
   },
   {
@@ -113,7 +110,6 @@ export const SERVICE_PAGES = [
       { title: 'Supervise', text: 'Support delivery and quality follow-up.' },
     ],
     feature: { title: 'Advice grounded in the whole project.', text: 'Evaluate technical and financial inputs before recommendations, with support across planning, design and construction.', image: 'project-planning' },
-    related: ['project-contract-management', 'due-diligence', 'outsource-engineering'],
     source: 'https://wind-think.com/en/owners-engineering/',
   },
   {
@@ -135,7 +131,6 @@ export const SERVICE_PAGES = [
       { title: 'Review', text: 'Assess testing and project completion.' },
     ],
     feature: { title: 'Connect engineering and financing.', text: 'Engineering and management insight helps financiers understand project risks across critical development and delivery milestones.', image: 'project-planning' },
-    related: ['due-diligence', 'project-contract-management', 'owners-engineering'],
     source: 'https://wind-think.com/en/lenders-engineering-and-financial-consultancy/',
   },
   {
@@ -157,7 +152,6 @@ export const SERVICE_PAGES = [
       { title: 'Support', text: 'Maintain technical input as needed.' },
     ],
     feature: { title: "Extend your project team's expertise.", text: 'Access multidisciplinary support for the required period, with company coordination and replacement support when needed.', image: 'site-engineer' },
-    related: ['owners-engineering', 'electrical-engineering', 'civil-geotechnical'],
     source: 'https://wind-think.com/en/outsource-engineering/',
   },
   {
@@ -179,7 +173,6 @@ export const SERVICE_PAGES = [
       { title: 'Report', text: 'Bring technical and financial findings together.' },
     ],
     feature: { title: 'Evidence for informed project decisions.', text: 'Understand design assumptions, permitting dependencies and financial considerations through a multidisciplinary review.', image: 'technical-finance' },
-    related: ['lenders-engineering', 'owners-engineering', 'project-contract-management'],
     source: 'https://wind-think.com/en/due-diligence-service/',
   },
   {
@@ -200,7 +193,6 @@ export const SERVICE_PAGES = [
       { title: 'Review', text: 'Support new and rehabilitation projects.' },
     ],
     feature: { title: 'Support throughout hydropower delivery.', text: 'Civil, geotechnical, hydraulic, mechanical and electrical expertise supports the project from early studies through acceptance.', image: 'hydro-machinery' },
-    related: ['civil-geotechnical', 'electrical-engineering', 'owners-engineering'],
     source: 'https://wind-think.com/en/hydro-power/',
   },
   {
@@ -222,7 +214,6 @@ export const SERVICE_PAGES = [
       { title: 'Monitor', text: 'Review progress, quality and changes.' },
     ],
     feature: { title: 'Technical detail. Contractual clarity.', text: 'Keep design information, construction activity and commercial commitments connected through structured review and reporting.', image: 'design-review' },
-    related: ['owners-engineering', 'lenders-engineering', 'due-diligence'],
     source: 'https://wind-think.com/en/project-and-contract-management/',
   },
   {
@@ -244,7 +235,6 @@ export const SERVICE_PAGES = [
       { title: 'Inform', text: 'Support design decisions with analysis.' },
     ],
     feature: { title: 'Analysis that informs building design.', text: 'CFD, zone modelling and physical-model methods connect environmental conditions with comfort, safety and design requirements.', image: 'building-model' },
-    related: ['civil-geotechnical', 'electrical-engineering', 'outsource-engineering'],
     source: 'https://wind-think.com/en/building-physics/',
   },
   {
@@ -266,7 +256,6 @@ export const SERVICE_PAGES = [
       { title: 'Supervise', text: 'Support construction and technical review.' },
     ],
     feature: { title: 'Support grounded in site knowledge.', text: "Bring geological assessment, civil design and construction documentation together around the project's requirements.", image: 'ground-investigation' },
-    related: ['electrical-engineering', 'hydro-power', 'owners-engineering'],
     source: 'https://wind-think.com/en/civil-and-geotechnical-engineering-2/',
   },
 ]
@@ -276,8 +265,3 @@ export const servicePath = service => '/services/' + service.id
 export const serviceEnquiryPath = service => '/contact?service=' + encodeURIComponent(service.id) + '#contact'
 export const serviceImagePath = (image, width = 1280) => `/assets/services/${image}-${width}.webp`
 
-export function relatedService(id) {
-  const service = getServicePage(id)
-  if (service) return { name: service.shortName || service.name, href: servicePath(service), image: service.hero }
-  return { name: 'Electrical Engineering', href: '/services#electrical-engineering', image: 'grid' }
-}

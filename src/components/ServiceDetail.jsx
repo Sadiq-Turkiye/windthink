@@ -1,5 +1,5 @@
 import { ArrowRight, FileSearch, Settings, ClipboardCheck } from 'lucide-react'
-import { SERVICE_MEDIA, relatedService, serviceEnquiryPath } from '../data/servicePages.js'
+import { SERVICE_MEDIA, serviceEnquiryPath } from '../data/servicePages.js'
 import HeroActions from './HeroActions.jsx'
 import ServiceIllustration from './ServiceIllustration.jsx'
 
@@ -63,21 +63,6 @@ export default function ServiceDetail({ service }) {
     <section className="container service-feature">
       <ServiceImage image={service.feature.image} />
       <div><span className="service-feature-rule" aria-hidden="true" /><h2>{service.feature.title}</h2><p>{service.feature.text}</p></div>
-    </section>
-
-    <section className="service-related" aria-labelledby="related-heading">
-      <div className="container">
-        <h2 id="related-heading" className="eyebrow">Related services</h2>
-        <div className="service-related-grid">
-          {service.related.map(id => {
-            const related = relatedService(id)
-            return <a className="service-related-link" href={related.href} aria-label={related.name} key={id}>
-              <ServiceImage image={related.image} sizes="(max-width: 700px) 100px, 160px" />
-              <span>{related.name}</span><ArrowRight size={18} aria-hidden="true" />
-            </a>
-          })}
-        </div>
-      </div>
     </section>
 
   </article>
