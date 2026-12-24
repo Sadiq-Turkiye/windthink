@@ -88,15 +88,15 @@ section.container:is(.services-overview-hero, .service-detail-hero, .corporate-h
 
 /* Partner logos balanced to a similar visual size. */
 .partner-grid .original-partner .partner-logo img { height: auto; max-height: none; max-width: 100%; }
-.partner-grid .original-partner .partner-logo--saraj-in-enjering img { height: 44px; }
-.partner-grid .original-partner .partner-logo--naukaplan img { height: 34px; }
-.partner-grid .original-partner .partner-logo--en-dev img { height: 34px; }
-.partner-grid .original-partner .partner-logo--think-metric img { height: 26px; }
+.partner-grid .original-partner .partner-logo--saraj-in-enjering img { height: 66px; }
+.partner-grid .original-partner .partner-logo--naukaplan img { height: 51px; }
+.partner-grid .original-partner .partner-logo--en-dev img { height: 51px; }
+.partner-grid .original-partner .partner-logo--think-metric img { height: 39px; }
 
 /* Partner cards: centred logos in their real colours, more compact boxes. */
 .partner-grid.original-partners { gap: 16px; }
 .partner-grid .original-partner { padding: 16px 18px 14px; }
-.partner-grid .original-partner .partner-logo { justify-content: center; height: 60px; margin: 10px 0 0; }
+.partner-grid .original-partner .partner-logo { justify-content: center; height: 90px; margin: 10px 0 0; }
 .partner-grid .original-partner .partner-logo img,
 .partner-grid .original-partner:is(:hover, :focus-visible) .partner-logo img { filter: none; object-position: center; opacity: 1; }
 /* Logos supplied as white artwork are shown in navy so they read on white. */
