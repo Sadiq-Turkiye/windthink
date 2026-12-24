@@ -13,6 +13,8 @@ import Home from './components/Home.jsx'
 import Services from './components/Services.jsx'
 import ServiceDetail from './components/ServiceDetail.jsx'
 import { getServicePage } from './data/servicePages.js'
+import LegalPage from './components/LegalPage.jsx'
+import { getLegalPage } from './data/legal.js'
 import useServiceMetadata from './hooks/useServiceMetadata.js'
 import References from './components/References.jsx'
 import HeroActions from './components/HeroActions.jsx'
@@ -96,15 +98,16 @@ function Modal({ data, close }) {
 }
 export default function App() {
   const path = window.location.pathname.replace(/\/$/, '')
-  const page = path === '' ? 'home' : path.startsWith('/services/') ? 'service-detail' : path.endsWith('corporate') ? 'corporate' : path.endsWith('contact') ? 'contact' : path.endsWith('services') ? 'services' : /^\/references(?:\/|$)/.test(path) ? 'references' : /^\/about(?:\.html)?$/.test(path) ? 'about' : 'not-found'
+  const legal = getLegalPage(path.slice(1).replace(/\.html$/, ''))
+  const page = path === '' ? 'home' : legal ? 'legal' : path.startsWith('/services/') ? 'service-detail' : path.endsWith('corporate') ? 'corporate' : path.endsWith('contact') ? 'contact' : path.endsWith('services') ? 'services' : /^\/references(?:\/|$)/.test(path) ? 'references' : /^\/about(?:\.html)?$/.test(path) ? 'about' : 'not-found'
   const service = page === 'service-detail' ? getServicePage(path.slice('/services/'.length)) : undefined
   const [modal, setModal] = useState(null)
-  useEffect(() => { if (!['references', 'home'].includes(page)) document.title = `${page === 'service-detail' ? service?.name || 'Service not found' : page === 'corporate' ? 'Corporate' : page === 'contact' ? 'Contact Us' : page === 'about' ? 'About Us' : page === 'services' ? 'Services' : page === 'not-found' ? 'Page not found' : 'References'} | WINDTHINK`; if(window.location.hash.length > 1) { const target = document.getElementById(decodeURIComponent(window.location.hash.slice(1))); if(target) requestAnimationFrame(() => target.scrollIntoView()) } const click = e => { const a = e.target.closest('a[href="#contact"]'); if(a && page !== 'contact') { e.preventDefault(); window.location.assign('/contact#contact') } }; document.addEventListener('click', click); return () => document.removeEventListener('click', click) }, [page, service])
+  useEffect(() => { if (!['references', 'home'].includes(page)) document.title = `${page === 'legal' ? legal.title : page === 'service-detail' ? service?.name || 'Service not found' : page === 'corporate' ? 'Corporate' : page === 'contact' ? 'Contact Us' : page === 'about' ? 'About Us' : page === 'services' ? 'Services' : page === 'not-found' ? 'Page not found' : 'References'} | WINDTHINK`; if(window.location.hash.length > 1) { const target = document.getElementById(decodeURIComponent(window.location.hash.slice(1))); if(target) requestAnimationFrame(() => target.scrollIntoView()) } const click = e => { const a = e.target.closest('a[href="#contact"]'); if(a && page !== 'contact') { e.preventDefault(); window.location.assign('/contact#contact') } }; document.addEventListener('click', click); return () => document.removeEventListener('click', click) }, [page, service, legal])
   useServiceMetadata(service, page === 'services')
   return <>
     <Header />
     <main className={page === 'contact' ? 'contact-page' : page === 'about' ? 'about-page' : ''}>
-      {page === 'home' ? <Home /> : page === 'services' ? <Services /> : page === 'service-detail' ? <ServiceDetail service={service} /> : page === 'corporate' ? <Corporate /> : page === 'not-found' ? <NotFound /> : page === 'contact' ? <><ContactHero /><ContactSection /><MapSection /></> : <>
+      {page === 'home' ? <Home /> : page === 'legal' ? <LegalPage page={legal} /> : page === 'services' ? <Services /> : page === 'service-detail' ? <ServiceDetail service={service} /> : page === 'corporate' ? <Corporate /> : page === 'not-found' ? <NotFound /> : page === 'contact' ? <><ContactHero /><ContactSection /><MapSection /></> : <>
         {page !== 'about' && <Hero page={page} />}
         {page === 'about' ? <About /> : <References />}
       </>}

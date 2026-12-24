@@ -1,5 +1,7 @@
 import { Instagram, LinkedIn, Logo, Mail, Phone, Pin } from './Icons.jsx'
 import { CONTACT, CORPORATE_LINKS, SERVICE_LINKS, SOCIALS } from '../data/site.js'
+import { LEGAL_PAGES, legalPath } from '../data/legal.js'
+import '../styles/legal.css'
 
 export default function Footer() {
   return (
@@ -64,6 +66,14 @@ export default function Footer() {
           </div>
         </div>
 
+        <div className="footer-bar">
+          <p>© {new Date().getFullYear()} WINDTHINK. All rights reserved.</p>
+          <nav aria-label="Legal">
+            <ul className="footer-legal">
+              {LEGAL_PAGES.map(page => <li key={page.id}><a href={legalPath(page)}>{page.title}</a></li>)}
+            </ul>
+          </nav>
+        </div>
       </div>
     </footer>
   )

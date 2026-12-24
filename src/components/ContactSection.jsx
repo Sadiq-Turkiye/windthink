@@ -174,7 +174,7 @@ export default function ContactSection() {
               <label className={errors.consent ? 'check has-error' : 'check'}>
                 <input id="consent" name="consent" type="checkbox" checked={values.consent} onChange={update('consent')} />
                 <span className="box" aria-hidden="true" />
-                <span>I agree that WINDTHINK may use my details solely to respond to my enquiry. These details will be emailed to <a href={CONTACT.emailHref}><strong>{CONTACT.email}</strong></a> and will not be used for any other purpose.</span>
+                <span>I agree that WINDTHINK may use my details solely to respond to my enquiry. These details will be emailed to <a href={CONTACT.emailHref}><strong>{CONTACT.email}</strong></a> and will not be used for any other purpose. See our <a href="/privacy-policy">Privacy Policy</a>.</span>
               </label>
               {errors.consent && <small className="err err-block">{errors.consent}</small>}
 

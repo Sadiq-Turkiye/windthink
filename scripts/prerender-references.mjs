@@ -10,6 +10,7 @@ import { SERVICE_PAGES, servicePath } from '../src/data/servicePages.js'
 import { serviceMetadata } from '../src/data/serviceMetadata.js'
 import { corporateMetadata } from '../src/data/corporate.js'
 import { homeMetadata } from '../src/data/home.js'
+import { LEGAL_PAGES, legalPath } from '../src/data/legal.js'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const env = loadEnv('production', root, '')
@@ -91,20 +92,20 @@ ${(entry.css || []).map(css => '<link rel="stylesheet" href="/' + escape(css) + 
     if (route !== '/') await writeFile(path.join(root, 'dist', route + '.html'), html)
   }
   // Give the remaining public routes real entry files on static hosts.
-  for (const route of ['about', 'contact']) {
+  for (const route of ['about', 'contact', ...LEGAL_PAGES.map(page => page.id)]) {
     const directory = path.join(root, 'dist', route)
     await mkdir(directory, { recursive: true })
     await writeFile(path.join(directory, 'index.html'), appShell)
     await writeFile(path.join(root, 'dist', route + '.html'), appShell)
   }
-  const urls = ['/', '/about', '/corporate', '/services', '/references', '/contact', ...PROJECTS.map(projectPath), ...SERVICE_PAGES.map(servicePath)]
+  const urls = ['/', '/about', '/corporate', '/services', '/references', '/contact', ...LEGAL_PAGES.map(legalPath), ...PROJECTS.map(projectPath), ...SERVICE_PAGES.map(servicePath)]
   await writeFile(path.join(root, 'dist/sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + urls.map(url => '<url><loc>' + escape(new URL(url, origin).href) + '</loc></url>').join('') + '</urlset>')
   console.log('Pre-rendered References and ' + PROJECTS.length + ' project pages, with metadata and sitemap.')
   console.log('Pre-rendered the Services overview and ' + SERVICE_PAGES.length + ' service detail pages.')
   console.log('Pre-rendered the Corporate overview.')
   console.log('Pre-rendered the Home page.')
   // The Partners page now lives on About Us: old links redirect there.
-  console.log('Created static entry files for About and Contact, and a redirect from Partners.')
+  console.log('Created static entry files for About, Contact and the ' + LEGAL_PAGES.length + ' legal pages, and a redirect from Partners.')
 } finally {
   await server.close()
 }
