@@ -1,4 +1,6 @@
 import { test, expect } from '@playwright/test'
+import { SERVICE_CATALOGUE, SERVICE_CATEGORIES } from '../src/data/services.js'
+import { ENQUIRY_SERVICES } from '../src/data/enquiryServices.js'
 
 for (const width of [1440, 1024, 768, 390, 320]) {
   for (const route of ['about', 'services', 'partners', 'references', 'contact']) {
@@ -57,7 +59,7 @@ test('contact validation and map controls', async ({ page }) => {
   await page.getByLabel('Company *', {exact:true}).fill('Example Energy')
   await page.getByLabel('Country', {exact:true}).selectOption('JO')
   await expect(page.getByLabel('Country', {exact:true})).toHaveValue('JO')
-  await expect(page.locator('#service option')).toHaveCount(12)
+  await expect(page.locator('#service option')).toHaveCount(ENQUIRY_SERVICES.length + 1)
   await page.getByLabel('Services *', {exact:true}).selectOption('Solar Energy')
   await expect(page.getByLabel('Services *', {exact:true})).toHaveValue('Solar Energy')
   await page.getByLabel('Project description', {exact:true}).fill('Please discuss a new wind farm project.')
@@ -76,8 +78,8 @@ test('contact validation and map controls', async ({ page }) => {
 
 test('services catalogue, detail pages and enquiry links', async ({ page }) => {
   await page.goto('/services')
-  await expect(page.getByRole('group', {name:'Filter services'}).getByRole('button')).toHaveCount(4)
-  await expect(page.locator('.service-card')).toHaveCount(11)
+  await expect(page.getByRole('group', {name:'Filter services'}).getByRole('button')).toHaveCount(SERVICE_CATEGORIES.length)
+  await expect(page.locator('.service-card')).toHaveCount(SERVICE_CATALOGUE.length)
   await expect(page.locator('.service-approach-steps li')).toHaveCount(3)
   await expect(page.locator('.service-help')).toHaveCount(1)
   await page.locator('#hydro-power').click()

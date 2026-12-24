@@ -258,6 +258,26 @@ export const SERVICE_PAGES = [
     feature: { title: 'Support grounded in site knowledge.', text: "Bring geological assessment, civil design and construction documentation together around the project's requirements.", image: 'ground-investigation' },
     source: 'https://wind-think.com/en/civil-and-geotechnical-engineering-2/',
   },
+  {
+    id: 'reliability-engineering',
+    name: 'Reliability Engineering',
+    headingLines: ['Reliability', 'Engineering'],
+    enquiryService: 'Reliability Engineering',
+    subtitle: 'Keep energy assets performing as intended.',
+    description: 'Reliability support for energy and infrastructure assets. Full service details are coming soon.',
+    hero: 'grid',
+    scope: [
+      { title: 'Asset performance', image: 'electrical-substation', points: ['Availability and performance review', 'Operational data analysis', 'Performance reporting'] },
+      { title: 'Failure analysis', image: 'design-review', points: ['Failure and root cause analysis', 'Component condition review', 'Corrective action planning'] },
+      { title: 'Maintenance strategy', image: 'site-engineer', points: ['Maintenance planning', 'Spare parts strategy', 'Lifetime assessment'] },
+    ],
+    steps: [
+      { title: 'Review', text: 'Understand asset condition and history.' },
+      { title: 'Analyse', text: 'Identify causes and performance risks.' },
+      { title: 'Improve', text: 'Recommend practical next steps.' },
+    ],
+    feature: { title: 'Reliability throughout the asset life.', text: 'Full service details are coming soon.', image: 'electrical-drawings' },
+  },
 ]
 
 export const getServicePage = id => SERVICE_PAGES.find(service => service.id === id)

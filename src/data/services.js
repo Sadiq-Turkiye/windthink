@@ -20,6 +20,7 @@ export const SERVICE_CATALOGUE = [
   { id: 'lenders-engineering', category: 'project-advisory', image: 'technical-finance', summary: 'Technical insight for financiers across project stages.' },
   { id: 'owners-engineering', category: 'project-advisory', image: 'site-engineer', summary: 'Engineering support representing the project owner.' },
   { id: 'outsource-engineering', category: 'project-advisory', image: 'design-review', summary: 'Specialist engineering capacity for your project team.' },
+  { id: 'reliability-engineering', category: 'reliability', image: 'grid', summary: 'Service details coming soon.' },
 ].map((item, index) => {
   const service = getServicePage(item.id)
   return { ...item, name: service.name, href: servicePath(service), number: String(index + 1).padStart(2, '0') }

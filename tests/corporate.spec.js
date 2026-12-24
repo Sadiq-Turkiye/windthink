@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test'
+import { SERVICE_CATALOGUE } from '../src/data/services.js'
 import AxeBuilder from '@axe-core/playwright'
 import { CORPORATE_DESTINATIONS, CORPORATE_STATS } from '../src/data/corporate.js'
 
@@ -57,7 +58,7 @@ test('corporate destination cards, exploration and enquiry links work', async ({
   await page.goto('/corporate')
   await page.locator('.corporate-company').getByRole('link', { name: 'Explore our services' }).click()
   await expect(page).toHaveURL(/\/services$/)
-  await expect(page.locator('.service-card')).toHaveCount(11)
+  await expect(page.locator('.service-card')).toHaveCount(SERVICE_CATALOGUE.length)
   for (const selector of ['.corporate-hero']) {
     await page.goto('/corporate')
     await page.locator(selector).getByRole('link', { name: 'Discuss your project' }).click()

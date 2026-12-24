@@ -44,7 +44,7 @@ for (const width of [1920, 1440, 1101, 1024, 768, 390, 320]) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
     await page.screenshot({ path: `artifacts/navbar-six-links-${width}.png` })
     await nav.getByRole('button', { name: 'Services menu' }).click()
-    await expect(page.locator('#services-submenu').getByRole('link')).toHaveCount(11)
+    await expect(page.locator('#services-submenu').getByRole('link')).toHaveCount(SERVICE_CATALOGUE.length)
     await expect(page.locator('#services-submenu').getByRole('link', { name: 'All services', exact: true })).toHaveCount(0)
     await nav.getByRole('button', { name: 'Services menu' }).click()
     for (const destination of primaryLinks) {
@@ -64,7 +64,7 @@ for (const [width, height] of [[1920, 900], [1440, 900], [1101, 640], [1024, 768
     if (width <= 1100) await page.getByRole('button', { name: 'Toggle menu', exact: true }).click()
     await page.getByRole('button', { name: 'Services menu', exact: true }).click()
     const menu = page.locator('#services-submenu')
-    await expect(menu.getByRole('link')).toHaveCount(11)
+    await expect(menu.getByRole('link')).toHaveCount(SERVICE_CATALOGUE.length)
     await expect(menu.locator('.services-menu-group-title')).toHaveText(menuCategories.map(category => category.label))
     for (const category of menuCategories) {
       await expect(menu.getByRole('list', { name: category.label, exact: true }).getByRole('link'))

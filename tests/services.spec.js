@@ -24,7 +24,7 @@ for (const width of [1440, 1024, 768, 390, 320]) {
     }
     for (const paragraph of await approach.locator('p').all()) await expect(paragraph).toHaveCSS('color', 'rgb(66, 79, 104)')
     for (const step of await approach.locator('li + li').all()) await expect(step).toHaveCSS('border-color', 'rgb(231, 235, 240)')
-    await expect(page.locator('.service-card')).toHaveCount(11)
+    await expect(page.locator('.service-card')).toHaveCount(SERVICE_CATALOGUE.length)
     await expect(page.locator('.service-help')).toHaveCount(1)
     const heroActions = page.locator('.services-overview-hero .service-detail-actions')
     await expect(heroActions.locator('.lucide-arrow-right')).toHaveCount(2)
@@ -36,7 +36,7 @@ for (const width of [1440, 1024, 768, 390, 320]) {
     }
     if (width === 1440 || width === 390) await heroActions.screenshot({ path: `artifacts/services-hero-arrows-${width}.png` })
     await expect(page.locator('.services-overview-hero-image .service-object')).toHaveAccessibleName(/Wind turbines, solar arrays and a transformer/)
-    await expect(page.locator('.service-catalogue-image .service-object')).toHaveCount(11)
+    await expect(page.locator('.service-catalogue-image .service-object')).toHaveCount(SERVICE_CATALOGUE.length)
     for (const model of await page.locator('.services-overview .service-object').all()) {
       await expect(model).toHaveAccessibleName(/.+/)
       await expect(model).toHaveAttribute('viewBox', '80 0 440 390')
@@ -70,7 +70,7 @@ test('light overview approach passes accessibility checks', async ({ page }) => 
 test('all services open the matching details', async ({ page }) => {
   await page.goto('/services')
   const cards = page.locator('.service-card')
-  await expect(page.locator('a.service-card')).toHaveCount(11)
+  await expect(page.locator('a.service-card')).toHaveCount(SERVICE_CATALOGUE.length)
   for (let i = 0; i < 11; i++) {
     const detail = getServicePage(await cards.nth(i).getAttribute('id'))
     expect(detail).toBeDefined()
@@ -123,12 +123,12 @@ test('service filters support keyboard, refresh, history and legacy anchors', as
   await page.locator('footer').getByRole('link', { name: 'Engineering & Design' }).click()
   await expect(engineering).toHaveAttribute('aria-pressed', 'true')
   await page.goto('/services#hydro-power')
-  await expect(page.locator('.service-card')).toHaveCount(11)
+  await expect(page.locator('.service-card')).toHaveCount(SERVICE_CATALOGUE.length)
   await expect(page.locator('#hydro-power')).toBeInViewport()
   await page.goto('/services#project-advisory')
   await expect(page.locator('.service-card')).toHaveCount(5)
   await page.getByRole('link', { name: 'Explore our services' }).click()
-  await expect(page.locator('.service-card')).toHaveCount(11)
+  await expect(page.locator('.service-card')).toHaveCount(SERVICE_CATALOGUE.length)
   await expect(page.locator('#expertise-heading')).toBeInViewport()
 })
 
