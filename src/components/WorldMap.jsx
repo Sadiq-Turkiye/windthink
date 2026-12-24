@@ -89,7 +89,7 @@ export default function WorldMap() {
             <desc id="footprint-map-desc">{COUNTRIES.map(country => country.name).join(', ')}.{active ? ` Showing ${active.name}.` : ''}</desc>
             <rect className="footprint-sea" x="0" y="0" width={360 * SCALE} height={180 * SCALE * 1.2} />
             <g className="footprint-land" style={{ strokeWidth: 1.1 * zoom }}>
-              {land.map(item => <path key={item.name} d={item.path}
+              {land.map(item => <path key={item.name} d={item.path} data-country={item.country?.id}
                 className={item.country ? (item.country.id === selected ? 'is-active is-selected' : 'is-active') : undefined}
                 onClick={item.country ? () => toggle(item.country.id) : undefined} />)}
             </g>

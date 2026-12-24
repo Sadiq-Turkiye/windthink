@@ -13,7 +13,7 @@
   width: 100%; display: flex; align-items: center; gap: 14px; padding: 11px 8px; border: 0; border-radius: 8px;
   background: transparent; color: var(--ink); font-size: 13px; font-weight: 500; text-align: left; white-space: nowrap; transition: background .15s, color .15s;
 }
-.footprint-index { font-size: 10px; color: #8d9baa; font-variant-numeric: tabular-nums; width: 14px; }
+.footprint-index { font-size: 10px; color: #424f68; font-variant-numeric: tabular-nums; width: 14px; }
 .footprint-list button:hover { background: #f7f8fa; color: var(--ink); }
 .footprint-list button[aria-pressed="true"] { background: var(--fill); color: #fff; }
 .footprint-list button[aria-pressed="true"] .footprint-index { color: #e7ebf0; }
@@ -34,10 +34,10 @@
 .footprint-bar-icon { width: 36px; height: 36px; border-radius: 10px; background: #e7ebf0; color: #424f68; display: grid; place-items: center; flex-shrink: 0; }
 .footprint-bar-text { display: grid; flex: 1; align-content: space-between; gap: 2px; min-width: 0; }
 .footprint-bar-text strong { font-size: 14px; font-weight: 600; color: var(--ink); }
-.footprint-bar-text span { font-size: 12px; color: #8d9baa; }
+.footprint-bar-text span { font-size: 12px; color: #424f68; }
 .footprint-reset { display: inline-flex; align-items: center; gap: 6px; margin-left: 8px; padding: 7px 11px; border: 1px solid #e7ebf0; border-radius: 8px; background: #fff; font-size: 12px; color: #424f68; }
 .footprint-reset:hover { border-color: #8d9baa; color: var(--ink); }
-.footprint-legend { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; font-size: 11px; color: #8d9baa; white-space: nowrap; }
+.footprint-legend { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; font-size: 11px; color: #424f68; white-space: nowrap; }
 .footprint-legend i { width: 10px; height: 10px; border-radius: 2px; background: var(--fill); }
 
 @media (max-width: 1100px) {
