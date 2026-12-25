@@ -17,7 +17,7 @@
   height: 52px;
   padding: 0;
   flex-shrink: 0;
-  border: 1px solid #ffffff35;
+  border: 1px solid var(--fill);
   border-radius: 50%;
   background: var(--fill);
   color: #fff;
@@ -26,7 +26,7 @@
 }
 
 .quick-contact-action > svg { width: 24px; height: 24px; stroke-width: 1.7; }
-.quick-contact-action:hover, .quick-contact-action:focus-visible { color: #fff; background: #424f68; box-shadow: 0 5px 18px #20234430; }
+.quick-contact-action:hover, .quick-contact-action:focus-visible { color: #fff; background: var(--fill-hover); border-color: var(--fill-hover); box-shadow: 0 5px 18px #20234430; }
 .quick-contact-action:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 .quick-contact-action[aria-disabled="true"] { cursor: not-allowed; }
 

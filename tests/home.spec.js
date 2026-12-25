@@ -16,7 +16,7 @@ for (const [width, height] of [[1920, 1080], [1440, 900], [1024, 900], [768, 900
     await expect(page.getByRole('tab')).toHaveCount(HOME_CATEGORIES.length)
     await expect(page.locator('.home-service-explorer')).toBeVisible()
     await expect(page.locator('.home-section-heading').first()).toContainText(`${HOME_SERVICE_COUNT} services`)
-    await expect(page.locator('.home-metrics')).toContainText('2+ GW')
+    await expect(page.locator('.home-metrics')).toContainText('+5 GW')
     await expect(page.locator('.home-project-section, .home-project')).toHaveCount(0)
     await expect(page.getByText('Selected experience', { exact: true })).toHaveCount(0)
     await page.evaluate(() => document.fonts.ready)
@@ -51,10 +51,10 @@ test('every service category presents its actual services and working links', as
       await expect(panel.getByRole('link', { name: service.name, exact: true })).toHaveAttribute('href', service.href)
     }
   }
-  await page.getByRole('tab', { name: 'Reliability', exact: true }).click()
-  await expect(page.getByRole('tabpanel')).toContainText('coming soon')
-  await page.getByRole('tabpanel').getByRole('link').click()
-  await expect(page.locator('h1')).toHaveText('Reliability Engineering')
+  await page.getByRole('tab', { name: 'Reliability & asset integrity', exact: true }).click()
+  await expect(page.getByRole('tabpanel')).not.toContainText('coming soon')
+  await page.getByRole('tabpanel').getByRole('link', { name: 'Asset Integrity & Failure Analysis', exact: true }).click()
+  await expect(page.locator('h1')).toHaveText('Asset Integrity & Failure Analysis')
   await page.goto('/')
   await page.getByRole('tabpanel').getByRole('link', { name: 'Solar Energy', exact: true }).click()
   await expect(page.locator('h1')).toHaveText('Solar Energy')

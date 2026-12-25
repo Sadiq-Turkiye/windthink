@@ -296,7 +296,84 @@ function CampusModel({ id }) {
   </Plinth>
 }
 
+// Reliability & asset integrity: wind-turbine models only (no grid equipment).
+function Dashboard({ id, x, y, w = 150, h = 100 }) {
+  return <g transform={`translate(${x} ${y}) skewY(-9)`}>
+    <rect className="so-face" x="5" y="6" width={w} height={h} rx="6" fill={material(id, 'side')} />
+    <rect className="so-face" width={w} height={h} rx="6" fill={material(id, 'navy')} stroke="#526983" />
+    <rect x="8" y="8" width={w - 16} height={h - 16} rx="3" fill="#f4f7fa" stroke="#9fb0c3" strokeWidth=".6" />
+    <path className="so-etch" d={`M18 ${h - 18}H${w * .62}M18 18V${h - 18}`} />
+    {[22, 34, 26, 44, 38, 52].map((bar, i) => <rect key={i} x={24 + i * 11} y={h - 18 - bar} width="7" height={bar} fill={i === 3 ? '#344760' : '#b4c0d0'} />)}
+    <path className="so-ink" d={`M24 ${h - 46}L46 ${h - 54}L68 ${h - 50}L90 ${h - 66}`} fill="none" strokeWidth="1.6" />
+    <circle cx={w - 30} cy={h / 2 - 10} r="15" fill="none" stroke="#c9d4e0" strokeWidth="5" />
+    <path d={`M${w - 30} ${h / 2 - 25}A15 15 0 1 1 ${w - 44.3} ${h / 2 - 14.6}`} fill="none" stroke="#344760" strokeWidth="5" />
+    <path className="so-etch" d={`M${w - 44} ${h - 30}H${w - 16}M${w - 44} ${h - 22}H${w - 24}`} />
+  </g>
+}
+
+function ReliabilityModel({ id }) {
+  return <Plinth id={id} terrain>
+    <Turbine id={id} x={216} y={104} height={176} radius={78} />
+    <path className="so-etch" d="M232 98Q280 82 316 134" strokeDasharray="3 5" />
+    <g className="so-model-float so-animated"><Dashboard id={id} x={300} y={150} w={146} h={96} /></g>
+  </Plinth>
+}
+
+function Gear({ cx, cy, r, teeth, id }) {
+  const step = Math.PI * 2 / teeth
+  const d = 'M' + sequence(teeth, i => {
+    const a = i * step
+    return [[r - 4, a], [r, a + step * .2], [r, a + step * .5], [r - 4, a + step * .7]].map(([rr, t]) => `${(cx + Math.cos(t) * rr).toFixed(1)} ${(cy + Math.sin(t) * rr * .58).toFixed(1)}`).join('L')
+  }).join('L') + 'Z'
+  return <g>
+    <path d={d} fill={material(id, 'silver')} stroke="#7d8fa6" strokeWidth=".8" />
+    <ellipse cx={cx} cy={cy} rx={r * .35} ry={r * .2} fill={material(id, 'navy')} />
+  </g>
+}
+
+function IntegrityModel({ id }) {
+  const [hx, hy] = P(70, 0, 140)
+  return <Plinth id={id}>
+    <g className="so-explode-guides" stroke="#8397b1" strokeDasharray="3 5" fill="none">
+      <path d={`M${P(-62, 0, 48)}L${P(-62, 0, 118)}M${P(5, 0, 50)}L${P(5, 0, 118)}M${P(50, 0, 40)}L${P(50, 0, 118)}`} />
+    </g>
+    <g className="so-model-float so-animated">
+      <Box id={id} x={-80} z={-25} y={118} w={150} d={50} h={44} top="porcelain" front="silver" side="side" />
+      <ellipse className="so-face" cx={hx + 6} cy={hy} rx="11" ry="16" fill={material(id, 'porcelain')} stroke="#8092a8" />
+      <path className="so-face" d={`M${hx + 6} ${hy - 16}Q${hx + 34} ${hy} ${hx + 6} ${hy + 16}Z`} fill={material(id, 'silver')} stroke="#8092a8" strokeWidth=".7" />
+      <path className="so-face" d={`M${hx + 10} ${hy - 12}C${hx + 6} ${hy - 50} ${hx + 14} ${hy - 90} ${hx + 18} ${hy - 112}C${hx + 22} ${hy - 90} ${hx + 20} ${hy - 50} ${hx + 16} ${hy - 12}Z`} fill={material(id, 'porcelain')} stroke="#8496ae" strokeWidth=".7" />
+    </g>
+    <Box id={id} x={-92} z={-18} y={4} w={56} d={36} h={40} top="porcelain" front="navy" side="side" />
+    {sequence(5, i => <path key={i} className="so-fin" d={`M${P(-86 + i * 10, 18.5, 38)}L${P(-86 + i * 10, 18.5, 10)}`} />)}
+    <Box id={id} x={-22} z={-22} y={4} w={52} d={44} h={44} top="porcelain" front="silver" side="side" />
+    <Gear id={id} cx={P(4, 0, 48)[0]} cy={P(4, 0, 48)[1]} r={20} teeth={16} />
+    <Box id={id} x={40} z={-14} y={4} w={18} d={28} h={34} top="porcelain" front="porcelain" side="navy" />
+    <g transform={`translate(${P(20, 40, 20)[0] + 38} ${P(20, 40, 20)[1] + 22}) rotate(-32) scale(.55)`}>
+      <rect className="so-face" x="-7" y="32" width="15" height="83" rx="6" fill={material(id, 'navy')} stroke="#59718f" />
+      <circle className="so-face" r="49" fill={material(id, 'silver')} stroke="#7d92ac" strokeWidth="1.4" />
+      <circle className="so-lens" r="39" fill="#d1e3ed" fillOpacity=".6" stroke="#f4f9fc" strokeWidth="3" />
+      <path d="M-25 -14A29 29 0 0 1 15 -26" fill="none" stroke="white" strokeWidth="3" strokeLinecap="round" />
+    </g>
+  </Plinth>
+}
+
+function MaintenanceModel({ id }) {
+  return <Plinth id={id} terrain>
+    <Turbine id={id} x={262} y={104} height={172} radius={76} delay="-3s" />
+    <g className="so-model-float so-animated" transform="translate(330 128) scale(.5)"><Document id={id} x={0} y={0} kind="checklist" /></g>
+    <g transform="translate(176 280) scale(.42)">
+      <ellipse className="so-face" cy="16" rx="101" ry="29" fill={material(id, 'side')} stroke="#9daec2" />
+      <path className="so-face" d="M-83 8C-82 -107 77 -108 82 8Q3 42 -83 8Z" fill={material(id, 'porcelain')} stroke="#93a5bb" />
+      <path className="so-face" d="M-14 -74Q0 -82 13 -74L21 14Q0 19 -22 14Z" fill={material(id, 'silver')} stroke="#9cafc2" />
+      <path className="so-face" d="M-102 13Q-3 46 102 12L102 21Q4 58 -102 22Z" fill={material(id, 'porcelain')} stroke="#8da3bb" />
+    </g>
+  </Plinth>
+}
+
 const MODELS = {
+  'wind-turbine-reliability-assessment': ReliabilityModel,
+  'asset-integrity-failure-analysis': IntegrityModel,
+  'maintenance-optimisation-lifetime-extension': MaintenanceModel,
   'wind-energy': WindModel, 'solar-energy': SolarModel, 'electrical-engineering': ElectricalModel,
   'civil-geotechnical': CivilModel, 'building-physics': BuildingModel, 'hydro-power': HydroModel,
   'due-diligence': ReviewModel, 'project-contract-management': ContractModel,

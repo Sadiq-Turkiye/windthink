@@ -2,12 +2,12 @@ import { test, expect } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
 
 const metrics = [
-  ['Project portfolio', '2+ GW'],
-  ['Development support', '600+ MW'],
-  ['Solar EBOP design', '1,000 MW'],
+  ['Project portfolio', '+5 GW'],
+  ['Development support', '1,400 MW'],
+  ['Solar EBOP design', '1,700 MW'],
   ['Wind-farm access roads', '72 KM'],
   ['Hardstands', '80+'],
-  ['Technical due diligence', '592 MW'],
+  ['Technical due diligence', '+1 GW'],
 ]
 
 for (const width of [1920, 1440, 1024, 768, 761, 760, 580, 390, 320]) {

@@ -6,7 +6,7 @@ import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { PROJECTS, projectPath } from '../src/data/projects.js'
 import { referenceMetadata } from '../src/data/referenceMetadata.js'
-import { SERVICE_PAGES, servicePath } from '../src/data/servicePages.js'
+import { SERVICE_PAGES, SERVICE_REDIRECTS, servicePath } from '../src/data/servicePages.js'
 import { serviceMetadata } from '../src/data/serviceMetadata.js'
 import { corporateMetadata } from '../src/data/corporate.js'
 import { homeMetadata } from '../src/data/home.js'
@@ -97,6 +97,15 @@ ${(entry.css || []).map(css => '<link rel="stylesheet" href="/' + escape(css) + 
     await mkdir(directory, { recursive: true })
     await writeFile(path.join(directory, 'index.html'), appShell)
     await writeFile(path.join(root, 'dist', route + '.html'), appShell)
+  }
+  // Retired service URLs: a static page that forwards to the replacement service.
+  for (const [from, to] of Object.entries(SERVICE_REDIRECTS)) {
+    const target = '/services/' + to
+    const html = '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Redirecting</title><link rel="canonical" href="' + escape(new URL(target, origin).href) + '"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=' + target + '"><script>location.replace(' + JSON.stringify(target) + ' + location.hash)</script></head><body><p><a href="' + target + '">Continue to the service page</a></p></body></html>'
+    const directory = path.join(root, 'dist', 'services', from)
+    await mkdir(directory, { recursive: true })
+    await writeFile(path.join(directory, 'index.html'), html)
+    await writeFile(path.join(root, 'dist', 'services', from + '.html'), html)
   }
   const urls = ['/', '/about', '/corporate', '/services', '/references', '/contact', ...LEGAL_PAGES.map(legalPath), ...PROJECTS.map(projectPath), ...SERVICE_PAGES.map(servicePath)]
   await writeFile(path.join(root, 'dist/sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + urls.map(url => '<url><loc>' + escape(new URL(url, origin).href) + '</loc></url>').join('') + '</urlset>')

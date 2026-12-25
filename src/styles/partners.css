@@ -107,3 +107,19 @@
   .partner-name{font-size:13px}
 }
 
+
+/* Partner cards match the reference cards: logo strip with a rule, a region tag, then category, name, summary and link. */
+.partner-section .partner-grid > .original-partner { display: flex; flex-direction: column; gap: 16px; padding: 22px; border: 1px solid var(--line); border-radius: 8px; background: #fff; transition: border-color .2s, box-shadow .2s; }
+.partner-section .partner-grid > .original-partner:is(:hover, :focus-visible) { border-color: #424f68; box-shadow: 0 4px 16px #20234418; color: var(--ink); }
+.partner-section .partner-grid > .original-partner .partner-logo { display: flex; align-items: center; justify-content: center; height: 96px; margin: 0; padding-bottom: 14px; border-bottom: 1px solid var(--line); box-sizing: content-box; }
+.partner-section .partner-grid > .original-partner .partner-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.partner-section .partner-grid > .original-partner .partner-tag { padding: 6px 10px; border: 1px solid var(--line); border-radius: 4px; background: #f7f8fa; font-size: 11px; font-weight: 500; letter-spacing: .03em; text-transform: uppercase; color: #202344; }
+.partner-section .partner-grid > .original-partner .partner-body { display: flex; flex: 1; flex-direction: column; gap: 8px; margin: 0; }
+.partner-section .partner-grid > .original-partner .partner-category { font-size: 12px; font-weight: 500; line-height: 1.6; letter-spacing: normal; text-transform: uppercase; color: #424f68; }
+.partner-section .partner-grid > .original-partner .partner-name { margin: 0; font-size: 20px; font-weight: 500; line-height: 1.35; letter-spacing: normal; text-transform: none; color: #202344; }
+.partner-section .partner-grid > .original-partner .partner-summary { font-size: 14px; line-height: 1.5; color: #424f68; }
+.partner-section .partner-grid > .original-partner .partner-visit { display: flex; align-items: center; gap: 8px; min-height: 36px; margin-top: auto; padding-top: 10px; font-size: 12px; font-weight: 400; letter-spacing: normal; text-transform: uppercase; color: #202344; }
+@media (max-width: 580px) { .partner-section .partner-grid > .original-partner { padding: 18px; } }
+.partner-section .partner-grid > .partner-card.partner-join { border-radius: 8px; }
+/* Logo zooms slightly on hover, exactly like the reference cards. */
+.partner-section .partner-grid > .original-partner:is(:hover, :focus-visible) .partner-logo img { transform: scale(1.035); }

@@ -602,6 +602,334 @@ const scenes = {
       <Node x={258} y={134} label="Engineer" icon={user} />
     </>
   },
+
+  // ── Reliability & asset integrity: wind-turbine specific scenes ──
+  'turbine-scada': () => <>
+    <Turbine x={50} y={150} h={94} r={30} />
+    <Turbine x={108} y={150} h={70} r={22} duration="8s" />
+    <Ground x1={14} x2={140} />
+    <path className="si-acc-flow" d="M58 50C96 36 126 42 152 58" />
+    <rect className="si-w" x="152" y="28" width="154" height="110" rx="4" />
+    <path className="si-s thin" d="M152 42H306" />
+    {[160, 166, 172].map(x => <circle key={x} className="si-k" cx={x} cy="35" r="1.5" />)}
+    <text className="si-text strong" x="182" y="37.5">SCADA</text>
+    <path className="si-m" d="M164 120H246M164 52V120" />
+    <path className="si-m dash" d="M164 72H246" />
+    <path className="si-acc" d="M166 104L176 98L186 101L196 86L206 90L216 76L226 80L236 70L244 68" />
+    {[[166, 104], [196, 86], [216, 76], [244, 68]].map(([x, y]) => <circle key={x} className="si-acc-dot" cx={x} cy={y} r="1.8" />)}
+    <path className="si-acc-k" d="M199 117l3-5 3 5z" />
+    <text className="si-text sm" x="166" y="130">Power output · 24 h</text>
+    <rect className="si-l" x="254" y="52" width="44" height="26" rx="2" />
+    <text className="si-text sm" x="258" y="61">Availability</text>
+    <text className="si-text strong" x="258" y="72">97.6%</text>
+    <rect className="si-l" x="254" y="84" width="44" height="26" rx="2" />
+    <text className="si-text sm" x="258" y="93">MTBF</text>
+    <path className="si-acc" d="M259 104L268 101L276 102L284 97L292 95" />
+    <path className="si-s" d="M229 138V148M212 150H246" />
+  </>,
+
+  'scada-data': () => {
+    const pts = range(23, i => {
+      const x = 42 + i * 7
+      const dip = x > 118 && x < 150 ? 20 : 0
+      return [x, 96 - Math.sin(i * .55) * 14 - i * .5 + dip]
+    })
+    return <>
+      <rect className="si-w" x="20" y="24" width="280" height="132" rx="4" />
+      <path className="si-s thin" d="M20 38H300" />
+      <text className="si-text strong" x="30" y="34">SCADA · 10-MIN DATA</text>
+      <rect className="si-l" x="118" y="46" width="32" height="84" />
+      <text className="si-text sm" x="120" y="54">Deviation</text>
+      <path className="si-m" d="M38 130H200M38 46V130" />
+      <path className="si-m dash" d="M40 82H198" />
+      <path className="si-acc" d={'M' + pts.map(p => p.join(' ')).join('L')} />
+      <path className="si-s thin" d={'M' + pts.map(([x, y]) => `${x} ${y + 16 + Math.cos(x * .09) * 3}`).join('L')} />
+      {[62, 132, 146, 180].map(x => <path key={x} className="si-acc-k" d={`M${x - 3} 145l3-5 3 5z`} />)}
+      <text className="si-text sm" x="40" y="152">Alarms</text>
+      <path className="si-s thin" d="M210 46V148" />
+      <text className="si-text sm" x="218" y="54">Events</text>
+      {range(5, i => <g key={i}>
+        <circle className={i === 1 || i === 2 ? 'si-k' : 'si-w thin'} cx="222" cy={68 + i * 16} r="2.6" />
+        <path className="si-m" d={`M230 ${68 + i * 16}H${286 - (i % 3) * 12}`} />
+      </g>)}
+    </>
+  },
+
+  'reliability-kpi': () => {
+    const bars = [70, 50, 36, 24, 14], names = ['GBX', 'GEN', 'PIT', 'CNV', 'YAW']
+    const total = bars.reduce((a, b) => a + b, 0)
+    let sum = 0
+    const cum = bars.map((h, i) => { sum += h; return [56 + i * 30, 132 - sum / total * 84] })
+    return <>
+      <rect className="si-w" x="20" y="24" width="184" height="132" rx="3" />
+      <text className="si-text strong" x="30" y="36">FAILURES BY COMPONENT</text>
+      <path className="si-m" d="M36 132H196M36 44V132" />
+      {bars.map((h, i) => <g key={i}>
+        <rect className="si-bar" x={46 + i * 30} y={132 - h} width="20" height={h} />
+        <text className="si-text sm" x={47 + i * 30} y="146">{names[i]}</text>
+      </g>)}
+      <path className="si-acc" d={'M' + cum.map(p => p.join(' ')).join('L')} />
+      {cum.map(([x, y]) => <circle key={x} className="si-acc-dot" cx={x} cy={y} r="2" />)}
+      <rect className="si-w" x="214" y="24" width="86" height="60" rx="3" />
+      <text className="si-text strong" x="222" y="37">MTBF</text>
+      <text className="si-text sm" x="222" y="47">Time between failures</text>
+      <path className="si-acc" d="M224 74L238 70L252 72L266 62L282 58L292 54" />
+      <Arrow x={294} y={53} angle={-20} />
+      <rect className="si-w" x="214" y="96" width="86" height="60" rx="3" />
+      <text className="si-text strong" x="222" y="109">MTTR</text>
+      <text className="si-text sm" x="222" y="119">Time to repair</text>
+      <path className="si-acc" d="M224 128L238 134L252 132L266 140L282 142L292 146" />
+      <Arrow x={294} y={147} angle={20} />
+    </>
+  },
+
+  'availability-losses': () => {
+    const rows = [
+      [[.42, .5, 'p'], [.8, .86, 'u']],
+      [[.2, .28, 'p']],
+      [[.55, .7, 'u']],
+      [[.1, .16, 'p'], [.66, .72, 'p']],
+      [[.3, .38, 'u'], [.86, .92, 'p']],
+    ]
+    const x0 = 46, w = 150
+    return <>
+      <text className="si-text strong" x="20" y="32">TURBINE AVAILABILITY</text>
+      {rows.map((segments, i) => <g key={i}>
+        <text className="si-text sm" x="20" y={52 + i * 18}>T0{i + 1}</text>
+        <rect className="si-w thin" x={x0} y={45 + i * 18} width={w} height="10" rx="1.5" />
+        {segments.map(([a, b, kind]) => <rect key={a} className={kind === 'u' ? 'si-k' : 'si-acc-fill'} x={x0 + a * w} y={45 + i * 18} width={(b - a) * w} height="10" />)}
+      </g>)}
+      <rect className="si-w thin" x="20" y="144" width="8" height="6" /><text className="si-text sm" x="31" y="149">Operating</text>
+      <rect className="si-acc-fill" x="70" y="144" width="8" height="6" /><text className="si-text sm" x="81" y="149">Planned</text>
+      <rect className="si-k" x="114" y="144" width="8" height="6" /><text className="si-text sm" x="125" y="149">Unplanned</text>
+      <path className="si-m" d="M214 130H302M214 40V130" />
+      <path className="si-l" d="M216 120C236 116 250 78 266 66S292 56 300 56V76C290 76 280 80 270 88S236 118 216 122Z" />
+      <path className="si-acc-d" d="M216 120C236 116 250 78 266 66S292 56 300 56" />
+      <path className="si-acc" d="M216 122C236 118 256 100 270 88S290 76 300 76" />
+      <text className="si-text sm" x="216" y="34">Expected vs actual</text>
+      <text className="si-text sm" x="250" y="146">Production loss</text>
+      <path className="si-s thin" d="M286 58V74" />
+    </>
+  },
+
+  'fleet-benchmark': () => <>
+    <text className="si-text strong" x="20" y="22">FLEET RELIABILITY BENCHMARK</text>
+    {[44, 102, 160, 218, 276].map((x, i) => <g key={x}>
+      <Turbine x={x} y={108} h={58} r={17} duration={`${6 + i}s`} />
+      <rect className="si-l" x={x - 22} y="124" width="44" height="7" rx="1.5" />
+      <rect className={i === 3 ? 'si-k' : 'si-acc-fill'} x={x - 22} y="124" width={[38, 34, 40, 18, 31][i]} height="7" rx="1.5" />
+      <text className="si-text sm" x={x - 6} y="144">T0{i + 1}</text>
+    </g>)}
+    <Ground y={108} />
+    <path className="si-acc-k" d="M214 152l4-7 4 7z" />
+    <text className="si-text sm" x="226" y="152">Below fleet average</text>
+  </>,
+
+  'nacelle-cutaway': () => <>
+    <path className="si-w" d="M188 104L184 172H204L200 104Z" />
+    <Ground y={172} />
+    <path className="si-w" d="M66 76C70 40 74 22 78 8L82 8C82 30 80 54 78 76Z" />
+    <path className="si-w" d="M66 84C70 120 74 144 78 170L82 170C82 146 80 112 78 84Z" />
+    <path className="si-w" d="M92 58C74 60 60 70 56 80C60 90 74 100 92 102Z" />
+    <rect className="si-w" x="92" y="56" width="178" height="48" rx="8" />
+    <path className="si-s thin dash" d="M100 62H262M100 98H262" />
+    <path className="si-bus" d="M92 80H152" />
+    <rect className="si-w" x="104" y="68" width="14" height="24" rx="2" />
+    <circle className="si-s thin" cx="111" cy="80" r="4" />
+    <rect className="si-w" x="152" y="64" width="44" height="32" rx="3" />
+    <circle className="si-s thin" cx="166" cy="82" r="9" />
+    <circle className="si-s thin" cx="185" cy="74" r="5.5" />
+    <circle className="si-k" cx="166" cy="82" r="2" />
+    <path className="si-bus" d="M196 80H212" />
+    <rect className="si-k" x="203" y="76" width="4" height="8" />
+    <rect className="si-w" x="212" y="66" width="46" height="28" rx="6" />
+    <path className="si-m" d={range(7, i => `M${218 + i * 5.5} 70V90`).join('')} />
+    <path className="si-m" d="M111 68V40M174 64V40M235 66V40M128 80V118" />
+    <text className="si-text" x="92" y="36">Main bearing</text>
+    <text className="si-text" x="160" y="36">Gearbox</text>
+    <text className="si-text" x="220" y="36">Generator</text>
+    <text className="si-text" x="114" y="126">Main shaft</text>
+  </>,
+
+  'drivetrain-inspection': () => {
+    const gear = (cx, cy, r, n, depth = 4) => {
+      const step = Math.PI * 2 / n
+      return 'M' + range(n, i => {
+        const a = i * step
+        return [[r - depth, a], [r, a + step * .2], [r, a + step * .5], [r - depth, a + step * .7]]
+          .map(([rr, t]) => `${(cx + Math.cos(t) * rr).toFixed(1)} ${(cy + Math.sin(t) * rr).toFixed(1)}`).join('L')
+      }).join('L') + 'Z'
+    }
+    return <>
+      <path className="si-w" d={gear(100, 98, 46, 26)} />
+      <circle className="si-s thin" cx="100" cy="98" r="30" />
+      <circle className="si-w" cx="100" cy="98" r="12" />
+      <path className="si-w" d={gear(160, 62, 22, 13, 3.5)} />
+      <circle className="si-w" cx="160" cy="62" r="7" />
+      <circle className="si-lens" cx="140" cy="76" r="20" />
+      <path className="si-acc" d="M134 70l4 3-2 4 5 3" />
+      <path className="si-handle" d="M154 90L176 112" />
+      <rect className="si-w" x="206" y="30" width="94" height="124" rx="4" />
+      <text className="si-text strong" x="216" y="45">INSPECTION</text>
+      {['Gearbox', 'Main bearing', 'Generator', 'Blades', 'Tower'].map((item, i) => <g key={item}>
+        <rect className="si-w thin" x="216" y={56 + i * 18} width="8" height="8" rx="1" />
+        {i !== 1 && <path className="si-acc" d={`M217 ${60 + i * 18}l2.5 2.5 4.5-5`} />}
+        {i === 1 && <path className="si-acc-k" d={`M217 ${63 + i * 18}l3-5 3 5z`} />}
+        <text className="si-text" x="230" y={62 + i * 18}>{item}</text>
+      </g>)}
+    </>
+  },
+
+  'root-cause': () => <>
+    <path className="si-s" d="M24 90H244" />
+    <Arrow x={250} y={90} className="si-k" />
+    <rect className="si-k" x="252" y="74" width="50" height="32" rx="4" />
+    <text className="si-text strong" x="260" y="93" style={{ fill: '#fff' }}>FAILURE</text>
+    {[60, 128, 196].map((x, i) => <g key={x}>
+      <path className="si-s thin" d={`M${x} 34L${x + 30} 90M${x} 146L${x + 30} 90`} />
+      <path className="si-m" d={`M${x + 9} 51H${x - 7}M${x + 18} 68H${x + 2}M${x + 9} 129H${x - 7}M${x + 18} 112H${x + 2}`} />
+      <text className="si-text" x={x - 16} y="28">{['Design', 'Operation', 'Maintenance'][i]}</text>
+      <text className="si-text" x={x - 16} y="158">{['Materials', 'Loads', 'Environment'][i]}</text>
+    </g>)}
+  </>,
+
+  'risk-matrix': () => {
+    const cls = score => score >= 15 ? 'si-k' : score >= 8 ? 'si-acc-fill' : score >= 4 ? 'si-l' : 'si-w thin'
+    const x0 = 58, y0 = 22, c = 28, r = 24
+    return <>
+      {range(5, row => range(5, col => <rect key={`${row}-${col}`} className={cls((col + 1) * (5 - row))} x={x0 + col * c} y={y0 + row * r} width={c - 2} height={r - 2} rx="1.5" />))}
+      <path className="si-s thin" d={`M${x0 - 4} ${y0}V${y0 + 5 * r}H${x0 + 5 * c}`} />
+      <text className="si-text sm" x={x0 + 40} y={y0 + 5 * r + 12}>Consequence</text>
+      <text className="si-text sm" transform={`translate(${x0 - 9} ${y0 + 80}) rotate(-90)`}>Likelihood</text>
+      {[[4.5, .5, 'GBX'], [3.5, 1.5, 'MB'], [2.5, 1.5, 'GEN'], [1.5, 2.5, 'BL'], [.5, 3.5, 'YAW']].map(([col, row, name]) => <g key={name}>
+        <circle className="si-w" cx={x0 + col * c - 1} cy={y0 + row * r - 1} r="8.5" />
+        <text className="si-text sm" x={x0 + col * c - 1} y={y0 + row * r + 1} textAnchor="middle" style={{ fill: '#202344', fontWeight: 600 }}>{name}</text>
+      </g>)}
+      {[['si-w thin', 'Low'], ['si-l', 'Medium'], ['si-acc-fill', 'High'], ['si-k', 'Critical']].map(([k, label], i) => <g key={label}>
+        <rect className={k} x="224" y={44 + i * 18} width="12" height="10" rx="1.5" />
+        <text className="si-text" x="242" y={52 + i * 18}>{label}</text>
+      </g>)}
+      <text className="si-text strong" x="224" y="34">CRITICALITY</text>
+    </>
+  },
+
+  'vibration-analysis': () => <>
+    <circle className="si-w" cx="78" cy="96" r="44" />
+    <circle className="si-w" cx="78" cy="96" r="22" />
+    {range(10, i => { const a = i * Math.PI / 5; return <circle key={i} className="si-w thin" cx={78 + Math.cos(a) * 33} cy={96 + Math.sin(a) * 33} r="6.5" /> })}
+    <circle className="si-l" cx="78" cy="96" r="13" />
+    <rect className="si-k" x="70" y="42" width="16" height="10" rx="2" />
+    <path className="si-acc-flow" d="M86 47C110 40 124 44 140 52" />
+    <path className="si-m" d="M148 142H302M148 30V142" />
+    <path className="si-m" d={range(36, i => { const x = 152 + i * 4.2; return `M${x} 142V${142 - (5 + (i * 37) % 11)}` }).join('')} />
+    <path className="si-acc" d="M176 142V96M218 142V64M260 142V104" />
+    <path className="si-acc-d" d="M150 78H300" />
+    <text className="si-text sm" x="268" y="74">Alarm</text>
+    <text className="si-text sm" x="171" y="91">1×</text>
+    <text className="si-text sm" x="208" y="59">BPFO</text>
+    <text className="si-text sm" x="252" y="99">2×</text>
+    <text className="si-text sm" x="252" y="154">Frequency</text>
+  </>,
+
+  'turbine-maintenance': () => {
+    const a = [104, 146], b = [198, 40], n = 12, off = 6
+    const len = Math.hypot(b[0] - a[0], b[1] - a[1]), ux = (b[0] - a[0]) / len, uy = (b[1] - a[1]) / len
+    const px = -uy * off, py = ux * off
+    const rail = (k, t) => [a[0] + (b[0] - a[0]) * t + px * k, a[1] + (b[1] - a[1]) * t + py * k]
+    let boom = `M${rail(0, 0)}L${rail(0, 1)}M${rail(1, 0)}L${rail(1, 1)}`
+    for (let i = 0; i < n; i++) boom += `M${rail(i % 2, i / n)}L${rail((i + 1) % 2, (i + 1) / n)}`
+    return <>
+      <Turbine x={234} y={150} h={102} r={32} />
+      <path className="si-s thin" d={boom} />
+      <rect className="si-w" x="84" y="134" width="50" height="12" rx="2" />
+      <rect className="si-k" x="80" y="146" width="58" height="5" rx="2.5" />
+      <path className="si-s thin" d="M201 42V70" />
+      <rect className="si-w" x="192" y="70" width="20" height="14" rx="2" />
+      <circle className="si-s thin" cx="202" cy="77" r="4" />
+      <path className="si-acc-d" d="M214 72C222 64 226 56 230 50" />
+      <Person x={56} y={150} s={1.5} />
+      <Ground />
+    </>
+  },
+
+  'maintenance-schedule': () => {
+    const months = 'JFMAMJJASOND'.split(''), x0 = 92, cw = 17
+    const rows = [['Preventive', [1, 4, 7, 10], 'si-k'], ['Predictive', [2, 6, 11], 'si-acc-fill'], ['Corrective', [5, 9], 'si-w']]
+    return <>
+      <text className="si-text strong" x="20" y="26">MAINTENANCE PLAN · 12 MONTHS</text>
+      {months.map((m, i) => <text key={i} className="si-text sm" x={x0 + i * cw + 6} y="44">{m}</text>)}
+      <path className="si-m" d={range(13, i => `M${x0 + i * cw} 50V128`).join('') + range(4, i => `M${x0} ${50 + i * 26}H${x0 + 12 * cw}`).join('')} />
+      {rows.map(([label, at, k], r) => <g key={label}>
+        <text className="si-text" x="20" y={66 + r * 26}>{label}</text>
+        {at.map(m => k === 'si-w'
+          ? <path key={m} className="si-w" d={`M${x0 + (m - .5) * cw} ${55 + r * 26}l6 8-6 8-6-8z`} />
+          : <rect key={m} className={k} x={x0 + (m - 1) * cw + 2} y={56 + r * 26} width={cw - 4} height="14" rx="2" />)}
+      </g>)}
+      <path className="si-s thin" d={`M${x0 + cw * .5} 140H${x0 + cw * 3.5}M${x0 + cw * .5} 136V144M${x0 + cw * 3.5} 136V144`} />
+      <text className="si-text sm" x={x0 + cw * 1.2} y="152">Interval</text>
+    </>
+  },
+
+  'om-costs': () => {
+    const years = [[30, 14, 0], [32, 18, 0], [34, 12, 22], [34, 16, 0], [36, 12, 0], [36, 20, 28], [38, 14, 0], [38, 16, 0]]
+    return <>
+      <text className="si-text strong" x="20" y="26">O&amp;M COSTS</text>
+      <path className="si-m" d="M28 138H196M28 34V138" />
+      {years.map(([s, u, m], i) => { const x = 36 + i * 20; return <g key={i}>
+        <rect className="si-bar" x={x} y={138 - s} width="12" height={s} />
+        <rect className="si-acc-fill" x={x} y={138 - s - u} width="12" height={u} />
+        {m > 0 && <rect className="si-k" x={x} y={138 - s - u - m} width="12" height={m} />}
+        <text className="si-text sm" x={x + 1} y="150">Y{i + 1}</text>
+      </g> })}
+      <path className="si-acc-d" d="M40 90L80 88L120 84L160 82L196 80" />
+      <rect className="si-w" x="212" y="34" width="88" height="118" rx="2" />
+      <path className="si-s thin" d="M212 72H300M212 112H300" />
+      {[[218, 50, 22, 22], [244, 56, 16, 16], [264, 46, 30, 26], [220, 90, 30, 22], [256, 94, 18, 18], [278, 88, 16, 24], [222, 130, 18, 22], [246, 124, 28, 28], [280, 132, 14, 20]].map(([x, y, w, h], i) => <g key={i}>
+        <rect className={i === 2 || i === 7 ? 'si-l' : 'si-w thin'} x={x} y={y} width={w} height={h} rx="1.5" />
+        {(i === 2 || i === 7) && <circle className="si-s thin" cx={x + w / 2} cy={y + h / 2} r="5" />}
+      </g>)}
+      <text className="si-text sm" x="216" y="164">Spare parts</text>
+    </>
+  },
+
+  'lifecycle-curve': () => <>
+    <rect className="si-l" x="228" y="26" width="72" height="112" />
+    <path className="si-m" d="M34 138H302M34 22V138" />
+    <path className="si-acc" d="M38 40C54 84 70 104 96 110S194 112 214 104S252 78 296 32" />
+    <path className="si-s thin dash" d="M228 26V138" />
+    <text className="si-text sm" x="230" y="150">Design life</text>
+    <text className="si-text" x="240" y="128">Extension</text>
+    <text className="si-text sm" x="40" y="126">Early failures</text>
+    <text className="si-text sm" x="120" y="102">Useful life</text>
+    <text className="si-text sm" x="234" y="38">Wear-out</text>
+    <circle className="si-k" cx="176" cy="111" r="3" />
+    <text className="si-text sm" x="166" y="124">Today</text>
+    <path className="si-s thin" d="M180 86H224M180 82V90M224 82V90" />
+    <text className="si-text" x="190" y="80">RUL</text>
+    <text className="si-text sm" x="128" y="156">Operating years</text>
+    <text className="si-text sm" transform="translate(26 104) rotate(-90)">Failure rate</text>
+  </>,
+
+  'lifetime-plan': () => {
+    const x = year => 34 + year * 8.4
+    return <>
+      <text className="si-text strong" x="20" y="22">ASSET LIFETIME PLAN</text>
+      <rect className="si-l" x={x(20)} y="42" width={x(30) - x(20)} height="76" />
+      <path className="si-s" d={`M${x(0)} 118H${x(30) + 4}`} />
+      {range(7, i => <g key={i}>
+        <path className="si-s thin" d={`M${x(i * 5)} 115V121`} />
+        <text className="si-text sm" x={x(i * 5) - 3} y="132">{i * 5}</text>
+      </g>)}
+      <text className="si-text sm" x="128" y="146">Years in operation</text>
+      <path className="si-s thin dash" d={`M${x(20)} 42V118`} />
+      <path className="si-acc" d={`M${x(0)} 110C${x(6)} 102 ${x(14)} 96 ${x(20)} 90S${x(27)} 80 ${x(30)} 72`} />
+      {[[0, 'Commissioning', 62, 'start'], [10, 'Major overhaul', 62, 'start'], [20, 'Design life', 38, 'start'], [25, 'Life extension', 56, 'middle'], [30, 'Repowering', 104, 'end']].map(([year, label, y, anchor]) => <g key={label}>
+        {year !== 20 && <path className="si-m" d={`M${x(year)} ${y + 4}V118`} />}
+        <circle className={year === 20 ? 'si-w' : 'si-k'} cx={x(year)} cy="118" r="3" />
+        <text className="si-text" x={anchor === 'start' ? x(year) + 4 : anchor === 'end' ? x(year) - 4 : x(year)} y={y} textAnchor={anchor}>{label}</text>
+      </g>)}
+    </>
+  },
 }
 
 export const SERVICE_ILLUSTRATION_LABELS = {
@@ -631,6 +959,21 @@ export const SERVICE_ILLUSTRATION_LABELS = {
   foundations: 'Turbine foundation · section',
   dam: 'Dam & powerhouse · section',
   grid: 'Grid connection · commissioning',
+  'turbine-scada': 'SCADA monitoring · reliability KPIs',
+  'scada-data': 'Operational data · alarms & events',
+  'reliability-kpi': 'Failure Pareto · MTBF & MTTR',
+  'availability-losses': 'Availability · downtime · losses',
+  'fleet-benchmark': 'Fleet reliability benchmark',
+  'nacelle-cutaway': 'Nacelle drivetrain · cutaway',
+  'drivetrain-inspection': 'Gearbox condition inspection',
+  'root-cause': 'Root cause analysis',
+  'risk-matrix': 'Component criticality matrix',
+  'vibration-analysis': 'Bearing vibration spectrum',
+  'turbine-maintenance': 'Major component exchange',
+  'maintenance-schedule': 'Maintenance schedule',
+  'om-costs': 'O&M costs · spare parts',
+  'lifecycle-curve': 'Failure-rate curve · remaining life',
+  'lifetime-plan': 'Asset lifetime plan',
 }
 
 export default function ServiceIllustration({ image, label }) {

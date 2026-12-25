@@ -9,5 +9,7 @@ export const ENQUIRY_SERVICES = [
   'Project and Contract Management',
   'Lender’s Engineering and Financial Consultancy',
   'Owner’s Engineering',
-  'Reliability Engineering',
+  'Wind Turbine Reliability Assessment',
+  'Asset Integrity & Failure Analysis',
+  'Maintenance Optimisation & Lifetime Extension',
 ].sort((a, b) => a.length - b.length || a.localeCompare(b))

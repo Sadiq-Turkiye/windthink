@@ -10,7 +10,7 @@ test('service tabs support keyboard selection, focus and wraparound', async ({ p
   await page.keyboard.press('ArrowDown')
   await expect(tabs.nth(1)).toBeFocused()
   await expect(tabs.nth(1)).toHaveAttribute('aria-selected', 'true')
-  await expect(page.getByRole('tabpanel')).toHaveAccessibleName('Reliability')
+  await expect(page.getByRole('tabpanel')).toHaveAccessibleName('Reliability & asset integrity')
   await page.keyboard.press('End')
   await expect(tabs.last()).toBeFocused()
   await page.keyboard.press('ArrowRight')

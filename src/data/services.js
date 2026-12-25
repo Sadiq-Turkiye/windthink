@@ -3,7 +3,7 @@ import { getServicePage, servicePath } from './servicePages.js'
 export const SERVICE_CATEGORIES = [
   { id: 'expertise', label: 'All services' },
   { id: 'renewable-energy', label: 'Renewable energy' },
-  { id: 'reliability', label: 'Reliability' },
+  { id: 'reliability', label: 'Reliability & asset integrity' },
   { id: 'engineering-design', label: 'Engineering' },
   { id: 'project-advisory', label: 'Project advisory' },
 ]
@@ -19,7 +19,9 @@ export const SERVICE_CATALOGUE = [
   { id: 'project-contract-management', category: 'project-advisory', image: 'project-team', summary: 'Coordinated support for project delivery and contracts.' },
   { id: 'lenders-engineering', category: 'project-advisory', image: 'technical-finance', summary: 'Technical insight for financiers across project stages.' },
   { id: 'owners-engineering', category: 'project-advisory', image: 'site-engineer', summary: 'Engineering support representing the project owner.' },
-  { id: 'reliability-engineering', category: 'reliability', image: 'grid', summary: 'Service details coming soon.' },
+  { id: 'wind-turbine-reliability-assessment', category: 'reliability', image: 'turbine-scada', summary: 'Operational data, failure trends and availability analysis.' },
+  { id: 'asset-integrity-failure-analysis', category: 'reliability', image: 'nacelle-cutaway', summary: 'Component condition, root causes and integrity risks.' },
+  { id: 'maintenance-optimisation-lifetime-extension', category: 'reliability', image: 'turbine-maintenance', summary: 'Maintenance strategy, O&M costs and remaining asset life.' },
 ].map((item, index) => {
   const service = getServicePage(item.id)
   return { ...item, name: service.name, href: servicePath(service), number: String(index + 1).padStart(2, '0') }

@@ -85,9 +85,9 @@
 /* While the ghost button is hovered, the solid one swaps to white. */
 .page-hero-actions:has(> a.btn-ghost:hover) > a.btn.hero-action.btn-solid { background: #fff; border-color: #e7ebf0; color: var(--ink); }
 .page-hero-actions > a.btn.hero-action { transition: background-color .18s ease, border-color .18s ease, color .18s ease; }
-/* Floating contact icons: grow and darken on hover. */
-.quick-contact .quick-contact-action { transition: transform .18s ease, background-color .18s ease, box-shadow .18s ease; }
-.quick-contact .quick-contact-action:hover, .quick-contact .quick-contact-action:focus-visible { background: var(--fill); transform: scale(1.12); box-shadow: 0 8px 22px #424f6840; }
+/* Floating contact icons: same colours as the site buttons (slate, navy on hover), and grow slightly on hover. */
+.quick-contact .quick-contact-action { transition: transform .18s ease, background-color .18s ease, border-color .18s ease, box-shadow .18s ease; }
+.quick-contact .quick-contact-action:hover, .quick-contact .quick-contact-action:focus-visible { background: var(--fill-hover); border-color: var(--fill-hover); transform: scale(1.12); box-shadow: 0 8px 22px #20234440; }
 /* Background turbines turn a little slower and out of step with the front one. */
 .contact-hero-art .contact-art-back .partner-blades { animation-duration: 22s; }
 .contact-hero-art .lag-1 .partner-blades { animation-delay: -1.5s; }

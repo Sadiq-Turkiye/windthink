@@ -12,7 +12,7 @@ import Corporate from './components/Corporate.jsx'
 import Home from './components/Home.jsx'
 import Services from './components/Services.jsx'
 import ServiceDetail from './components/ServiceDetail.jsx'
-import { getServicePage } from './data/servicePages.js'
+import { getServicePage, SERVICE_REDIRECTS } from './data/servicePages.js'
 import LegalPage from './components/LegalPage.jsx'
 import { getLegalPage } from './data/legal.js'
 import useServiceMetadata from './hooks/useServiceMetadata.js'
@@ -60,14 +60,13 @@ function PartnerGrid() {
     </div>
     <div className="partner-grid original-partners" ref={partnerCards}>{PARTNERS.map(partner =>
       <a className="partner-card original-partner" key={partner.name} href={partner.href} target="_blank" rel="noopener noreferrer">
-        <span className="eyebrow">{partner.category}</span>
+        {/* Same structure as the reference cards: logo, tag, category, name, summary, link. */}
         <span className={(partner.lightSource ? 'partner-logo is-light-source' : 'partner-logo') + ' partner-logo--' + partner.name.toLowerCase().replace(/[^a-z]+/g, '-')}><img src={partner.logo} alt={`${partner.name} official logo`} /></span>
+        <span className="partner-tags"><span className="partner-tag partner-region">{partner.region}</span></span>
         <span className="partner-body">
+          <span className="eyebrow partner-category">{partner.category}</span>
           <span className="partner-name">{partner.name}</span>
           <span className="partner-summary">{partner.summary}</span>
-        </span>
-        <span className="partner-foot">
-          <span className="partner-region">{partner.region}</span>
           <span className="partner-visit">Visit website <ArrowUpRight /></span>
         </span>
       </a>
@@ -100,7 +99,11 @@ export default function App() {
   const path = window.location.pathname.replace(/\/$/, '')
   const legal = getLegalPage(path.slice(1).replace(/\.html$/, ''))
   const page = path === '' ? 'home' : legal ? 'legal' : path.startsWith('/services/') ? 'service-detail' : path.endsWith('corporate') ? 'corporate' : path.endsWith('contact') ? 'contact' : path.endsWith('services') ? 'services' : /^\/references(?:\/|$)/.test(path) ? 'references' : /^\/about(?:\.html)?$/.test(path) ? 'about' : 'not-found'
-  const service = page === 'service-detail' ? getServicePage(path.slice('/services/'.length)) : undefined
+  const requestedService = page === 'service-detail' ? path.slice('/services/'.length) : ''
+  const retiredService = SERVICE_REDIRECTS[requestedService]
+  const service = page === 'service-detail' ? getServicePage(retiredService || requestedService) : undefined
+  // A retired service URL shows its replacement and corrects the address bar.
+  if (retiredService && typeof window !== 'undefined') window.history.replaceState(null, '', '/services/' + retiredService + window.location.search + window.location.hash)
   const [modal, setModal] = useState(null)
   useEffect(() => { if (!['references', 'home'].includes(page)) document.title = `${page === 'legal' ? legal.title : page === 'service-detail' ? service?.name || 'Service not found' : page === 'corporate' ? 'Corporate' : page === 'contact' ? 'Contact Us' : page === 'about' ? 'About Us' : page === 'services' ? 'Services' : page === 'not-found' ? 'Page not found' : 'References'} | WINDTHINK`; if(window.location.hash.length > 1) { const target = document.getElementById(decodeURIComponent(window.location.hash.slice(1))); if(target) requestAnimationFrame(() => target.scrollIntoView()) } const click = e => { const a = e.target.closest('a[href="#contact"]'); if(a && page !== 'contact') { e.preventDefault(); window.location.assign('/contact#contact') } }; document.addEventListener('click', click); return () => document.removeEventListener('click', click) }, [page, service, legal])
   useServiceMetadata(service, page === 'services')

@@ -18,12 +18,12 @@ export const CORPORATE_APPROACH = [
   { title: 'International experience', text: 'Local understanding supported by experience across different markets.' },
 ]
 
-// Published portfolio figures: https://wind-think.com/en/about-us/ (checked 2026-09-13).
+// Portfolio figures supplied by WINDTHINK (updated 2026-12-25); the plus sign always leads the number.
 export const CORPORATE_STATS = [
-  { value: '2+ GW', label: 'Project portfolio' },
-  { value: '600+ MW', label: 'Development support' },
-  { value: '1,000 MW', label: 'Solar eBoP concept design' },
-  { value: '592 MW', label: 'Due diligence portfolio' },
+  { value: '+5 GW', label: 'Project portfolio' },
+  { value: '1,400 MW', label: 'Development support' },
+  { value: '1,700 MW', label: 'Solar eBoP concept design' },
+  { value: '+1 GW', label: 'Due diligence portfolio' },
 ]
 
 export function corporateMetadata(origin = 'https://wind-think.com') {

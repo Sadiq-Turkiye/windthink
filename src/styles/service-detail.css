@@ -199,3 +199,14 @@
 @media (prefers-reduced-motion: reduce) { .si-acc-flow, .si-spin { animation: none; } }
 .service-related-link .si-label, .service-related-link .si-text { display: none; }
 .services-overview .service-catalogue-image .si { transition: transform .3s; }
+
+/* Services with listed deliverables: two paragraphs, a deliverables list and a call to action in the closing section. */
+.service-feature p + p { margin-top: 14px; }
+.service-deliverables { max-width: 550px; margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--line); }
+.service-deliverables h3 { font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: #424f68; }
+.service-deliverables ul { margin: 12px 0 0; padding-left: 18px; font-size: 16px; line-height: 1.55; color: var(--detail-muted); }
+.service-deliverables li::marker { color: var(--ink); }
+.service-deliverables li + li { margin-top: 6px; }
+.service-feature .service-feature-cta { display: inline-flex; align-items: center; gap: 14px; margin-top: 26px; }
+.service-feature .service-feature-cta:hover, .service-feature .service-feature-cta:focus-visible { background: var(--fill-hover); border-color: var(--fill-hover); color: #fff; }
+@media (max-width: 580px) { .service-deliverables ul { font-size: 15px; } }

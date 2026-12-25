@@ -25,6 +25,21 @@ export const SERVICE_MEDIA = {
   foundations: 'Illustration of a cross-section of a reinforced concrete wind turbine foundation',
   dam: 'Illustration of a cross-section of a gravity dam, reservoir, penstock and powerhouse',
   grid: 'Illustration of a transmission pylon connected to a transformer and a commissioning test meter',
+  'turbine-scada': 'Illustration of wind turbines sending operational data to a SCADA dashboard with availability and reliability indicators',
+  'scada-data': 'Illustration of a SCADA time series with a performance deviation, alarm markers and an event log',
+  'reliability-kpi': 'Illustration of a failure Pareto chart by turbine component with MTBF and MTTR trend indicators',
+  'availability-losses': 'Illustration of turbine availability timelines showing planned and unplanned downtime, and expected versus actual production',
+  'fleet-benchmark': 'Illustration of a row of wind turbines with a reliability score bar under each one',
+  'nacelle-cutaway': 'Illustration of a wind turbine nacelle cutaway showing the main shaft, main bearing, gearbox and generator',
+  'drivetrain-inspection': 'Illustration of meshing gearbox gears under a magnifying glass beside a component inspection checklist',
+  'root-cause': 'Illustration of a fishbone root cause diagram leading to a component failure',
+  'risk-matrix': 'Illustration of a likelihood and consequence risk matrix with turbine components plotted by criticality',
+  'vibration-analysis': 'Illustration of a rolling element bearing with a vibration sensor and its frequency spectrum',
+  'turbine-maintenance': 'Illustration of a crane lifting a component to a wind turbine nacelle while a technician supervises',
+  'maintenance-schedule': 'Illustration of a twelve-month preventive, predictive and corrective maintenance schedule',
+  'om-costs': 'Illustration of annual operation and maintenance cost bars beside a spare parts rack',
+  'lifecycle-curve': 'Illustration of a failure-rate bathtub curve with design life, remaining useful life and an extension period',
+  'lifetime-plan': 'Illustration of a 30-year asset timeline from commissioning to life extension and repowering',
 }
 
 export const SERVICE_PAGES = [
@@ -238,28 +253,105 @@ export const SERVICE_PAGES = [
     source: 'https://wind-think.com/en/civil-and-geotechnical-engineering-2/',
   },
   {
-    id: 'reliability-engineering',
-    name: 'Reliability Engineering',
-    headingLines: ['Reliability', 'Engineering'],
-    enquiryService: 'Reliability Engineering',
-    subtitle: 'Keep energy assets performing as intended.',
-    description: 'Reliability support for energy and infrastructure assets. Full service details are coming soon.',
-    hero: 'grid',
+    id: 'wind-turbine-reliability-assessment',
+    name: 'Wind Turbine Reliability Assessment',
+    headingLines: ['Wind Turbine', 'Reliability Assessment'],
+    enquiryService: 'Wind Turbine Reliability Assessment',
+    subtitle: 'Identify reliability risks. Minimise downtime. Improve availability.',
+    description: 'WindThink provides engineering assessments of wind turbine reliability through the analysis of operational data, failure history and performance indicators. We support wind farm owners and operators in identifying recurring operational issues, understanding reliability risks and improving asset performance.',
+    hero: 'turbine-scada',
+    scopeTitle: 'Our scope of services.',
     scope: [
-      { title: 'Asset performance', image: 'electrical-substation', points: ['Availability and performance review', 'Operational data analysis', 'Performance reporting'] },
-      { title: 'Failure analysis', image: 'design-review', points: ['Failure and root cause analysis', 'Component condition review', 'Corrective action planning'] },
-      { title: 'Maintenance strategy', image: 'site-engineer', points: ['Maintenance planning', 'Spare parts strategy', 'Lifetime assessment'] },
+      { title: 'Operational data analysis', image: 'scada-data', points: ['SCADA data analysis', 'Operational history assessment', 'Alarm and event analysis', 'Performance deviation identification'] },
+      { title: 'Reliability assessment', image: 'reliability-kpi', points: ['Failure frequency and trend analysis', 'Mean Time Between Failures (MTBF)', 'Mean Time to Repair (MTTR)', 'Turbine and fleet reliability benchmarking'] },
+      { title: 'Availability & production losses', image: 'availability-losses', points: ['Turbine availability assessment', 'Planned and unplanned downtime analysis', 'Production loss assessment', 'Identification of operational improvement opportunities'] },
     ],
+    approachTitle: 'Our engineering approach.',
     steps: [
-      { title: 'Review', text: 'Understand asset condition and history.' },
-      { title: 'Analyse', text: 'Identify causes and performance risks.' },
-      { title: 'Improve', text: 'Recommend practical next steps.' },
+      { title: 'Review', text: 'Collect and review operational data, maintenance records and historical failures.' },
+      { title: 'Analyse', text: 'Evaluate reliability indicators, recurring faults and downtime patterns.' },
+      { title: 'Recommend', text: 'Develop prioritised recommendations to improve reliability and availability.' },
     ],
-    feature: { title: 'Reliability throughout the asset life.', text: 'Full service details are coming soon.', image: 'electrical-drawings' },
+    feature: {
+      title: 'Improving operational reliability.',
+      text: [
+        'Understanding how and why wind turbines experience operational interruptions is essential to improving long-term asset performance.',
+        'WindThink translates operational data into engineering insights that support informed maintenance decisions, reduce exposure to unexpected failures and help maximise energy production.',
+      ],
+      deliverables: ['Wind Turbine Reliability Assessment Report', 'Availability and Downtime Analysis', 'Reliability KPI Evaluation', 'Prioritised Improvement Recommendations'],
+      image: 'fleet-benchmark',
+    },
+    related: ['asset-integrity-failure-analysis', 'maintenance-optimisation-lifetime-extension'],
+  },
+  {
+    id: 'asset-integrity-failure-analysis',
+    name: 'Asset Integrity & Failure Analysis',
+    headingLines: ['Asset Integrity &', 'Failure Analysis'],
+    enquiryService: 'Asset Integrity & Failure Analysis',
+    subtitle: 'Understand failures. Identify root causes. Protect critical components.',
+    description: 'WindThink provides engineering assessments to evaluate wind turbine component condition, investigate failure mechanisms and identify potential integrity risks. Our approach supports asset owners and operators in addressing recurring failures and making informed repair and replacement decisions.',
+    hero: 'nacelle-cutaway',
+    scopeTitle: 'Our scope of services.',
+    scope: [
+      { title: 'Component integrity assessment', image: 'drivetrain-inspection', points: ['Gearbox and drivetrain condition assessment', 'Generator and main bearing condition review', 'Blade and structural condition review', 'Inspection and condition monitoring data evaluation'] },
+      { title: 'Failure investigation', image: 'root-cause', points: ['Root Cause Analysis (RCA)', 'Failure Mode and Effects Analysis (FMEA)', 'Recurring failure investigation', 'Failure mechanism identification'] },
+      { title: 'Risk & corrective action', image: 'risk-matrix', points: ['Component criticality assessment', 'Failure risk prioritisation', 'Repair and replacement recommendations', 'Corrective and preventive action planning'] },
+    ],
+    approachTitle: 'Our engineering approach.',
+    steps: [
+      { title: 'Investigate', text: 'Review inspection findings, failure records and available condition monitoring data.' },
+      { title: 'Diagnose', text: 'Evaluate potential failure mechanisms, contributing factors and component risks.' },
+      { title: 'Mitigate', text: 'Recommend corrective actions and measures to reduce the likelihood of recurring failures.' },
+    ],
+    feature: {
+      title: 'Protecting critical wind turbine components.',
+      text: [
+        'Major component failures can result in significant repair costs, prolonged downtime and substantial production losses.',
+        'WindThink supports asset integrity management through engineering investigations and risk-based assessments, helping clients understand component condition and determine appropriate intervention strategies.',
+      ],
+      deliverables: ['Asset Integrity Assessment Report', 'Root Cause Analysis Report', 'Component Risk and Criticality Matrix', 'Corrective Action Recommendations'],
+      image: 'vibration-analysis',
+    },
+    related: ['wind-turbine-reliability-assessment', 'maintenance-optimisation-lifetime-extension'],
+  },
+  {
+    id: 'maintenance-optimisation-lifetime-extension',
+    name: 'Maintenance Optimisation & Lifetime Extension',
+    headingLines: ['Maintenance Optimisation', '& Lifetime Extension'],
+    enquiryService: 'Maintenance Optimisation & Lifetime Extension',
+    subtitle: 'Optimise maintenance. Manage lifecycle costs. Extend asset value.',
+    description: 'WindThink supports wind farm owners and operators in developing maintenance strategies that balance reliability, operational expenditure and long-term asset performance. Our engineering assessments help clients plan maintenance interventions, evaluate remaining asset life and support long-term investment decisions.',
+    hero: 'turbine-maintenance',
+    scopeTitle: 'Our scope of services.',
+    scope: [
+      { title: 'Maintenance strategy optimisation', image: 'maintenance-schedule', points: ['Reliability-Centred Maintenance (RCM)', 'Preventive and predictive maintenance planning', 'Maintenance interval optimisation', 'Risk-based maintenance strategies'] },
+      { title: 'O&M cost optimisation', image: 'om-costs', points: ['Operation and maintenance cost assessment', 'Spare parts and inventory optimisation', 'Major component replacement planning', 'Long-term maintenance budgeting'] },
+      { title: 'Lifetime extension assessment', image: 'lifecycle-curve', points: ['Asset ageing and degradation assessment', 'Remaining Useful Life (RUL) evaluation', 'Lifetime extension feasibility assessment', 'Continued operation and repowering considerations'] },
+    ],
+    approachTitle: 'Our engineering approach.',
+    steps: [
+      { title: 'Assess', text: 'Evaluate existing maintenance practices, component condition and lifecycle costs.' },
+      { title: 'Optimise', text: 'Identify opportunities to improve maintenance effectiveness and resource allocation.' },
+      { title: 'Plan', text: 'Develop long-term maintenance and asset lifecycle recommendations.' },
+    ],
+    feature: {
+      title: 'Maximising long-term asset value.',
+      text: [
+        'As wind turbines age, maintenance requirements, component degradation and operational risks become increasingly important to project profitability.',
+        'WindThink helps clients evaluate maintenance alternatives, anticipate future expenditure and determine appropriate strategies for continued operation, component replacement and potential lifetime extension.',
+      ],
+      deliverables: ['Maintenance Strategy Assessment Report', 'O&M Optimisation Recommendations', 'Remaining Useful Life Assessment', 'Lifetime Extension Feasibility Report', 'Long-Term Asset Management Plan'],
+      image: 'lifetime-plan',
+    },
+    related: ['wind-turbine-reliability-assessment', 'asset-integrity-failure-analysis'],
   },
 ]
 
+// Retired service URLs and the page that replaced them.
+export const SERVICE_REDIRECTS = { 'reliability-engineering': 'wind-turbine-reliability-assessment' }
+
 export const getServicePage = id => SERVICE_PAGES.find(service => service.id === id)
+export const getRelatedServices = service => (service.related || []).map(getServicePage).filter(Boolean)
 export const servicePath = service => '/services/' + service.id
 export const serviceEnquiryPath = service => '/contact?service=' + encodeURIComponent(service.id) + '#contact'
 export const serviceImagePath = (image, width = 1280) => `/assets/services/${image}-${width}.webp`

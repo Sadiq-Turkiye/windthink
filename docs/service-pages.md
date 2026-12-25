@@ -2,17 +2,17 @@
 
 ## Services Overview
 
-`/services` follows the catalogue layout: a wind-and-solar model hero, ten service cards in the supplied order, a consultation card and a three-step approach band. The existing shared header, footer and contact rail are retained.
+`/services` follows the catalogue layout: a wind-and-solar model hero, thirteen service cards in the supplied order, a consultation card and a three-step approach band. The existing shared header, footer and contact rail are retained.
 
-`src/data/services.js` owns the catalogue order, short summaries and category assignments. Names and routes come from the same data as the detail pages. Categories contain three renewable-energy services, three engineering services and four advisory services. The consultation card remains available in every category.
+`src/data/services.js` owns the catalogue order, short summaries and category assignments. Names and routes come from the same data as the detail pages. Categories contain three renewable-energy services, three reliability & asset integrity services, three engineering services and four advisory services. The consultation card remains available in every category.
 
-Category controls use native buttons with `aria-pressed`, keep keyboard focus on the selected control and announce the result count. Hashes preserve direct category links, refresh and Back/Forward navigation. Existing individual service anchors still resolve to visible cards. The production build prerenders all ten links and catalogue metadata, so the content is available without JavaScript; interactive filtering requires JavaScript.
+Category controls use native buttons with `aria-pressed`, keep keyboard focus on the selected control and announce the result count. Hashes preserve direct category links, refresh and Back/Forward navigation. Existing individual service anchors still resolve to visible cards. The production build prerenders all thirteen links and catalogue metadata, so the content is available without JavaScript; interactive filtering requires JavaScript.
 
 `tests/services.spec.js` checks the overview at five viewport sizes, card order, image dimensions/loading, categories, keyboard use, history, legacy anchors and enquiry links.
 
 ## Detail Routes
 
-All ten service pages follow the supplied designs. They are available from the Services menu and their cards on `/services`:
+All thirteen service pages follow the supplied designs. They are available from the Services menu and their cards on `/services`:
 
 - `/services/wind-energy`
 - `/services/solar-energy`
@@ -24,6 +24,11 @@ All ten service pages follow the supplied designs. They are available from the S
 - `/services/project-contract-management`
 - `/services/building-physics`
 - `/services/civil-geotechnical`
+- `/services/wind-turbine-reliability-assessment`
+- `/services/asset-integrity-failure-analysis`
+- `/services/maintenance-optimisation-lifetime-extension`
+
+The retired `/services/reliability-engineering` placeholder forwards to Wind Turbine Reliability Assessment (`SERVICE_REDIRECTS` in `servicePages.js`; the build writes a static redirect page).
 
 All overview service cards open full pages, including Electrical Engineering. Footer Wind Energy and Solar Energy links also open their full pages directly.
 
@@ -34,6 +39,8 @@ Shared layout: `src/components/ServiceDetail.jsx`.
 Scoped styles: `src/styles/service-detail.css`.
 
 Optional `approachTitle` and `ctaTitle` fields preserve Electrical Engineering's supplied headings without changing the other pages.
+
+The three Reliability & asset integrity pages also use optional fields: `scopeTitle` (scope heading), `feature.text` as a list of paragraphs, `feature.deliverables` (adds a Key deliverables list and a closing "Discuss your project" button) and `related` (links to the other services in the group at the foot of the page). Their line drawings are wind-turbine specific scenes in `ServiceIllustration.jsx`; the social preview images in `public/assets/services/` were rendered from those drawings.
 
 The hero enquiry link on each page opens `/contact?service=<id>#contact` and preselects the corresponding service. Existing reference-project prefilling remains supported. No change to form delivery or office details is included.
 
