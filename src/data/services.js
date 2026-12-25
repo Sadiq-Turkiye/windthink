@@ -28,7 +28,7 @@ export const SERVICE_CATALOGUE = [
 })
 
 export const OVERVIEW_STEPS = [
-  { title: 'Assess', text: 'Understand the site, requirements and project risks.' },
-  { title: 'Design', text: 'Develop coordinated engineering solutions.' },
-  { title: 'Deliver', text: 'Support execution, review and project completion.' },
+  { title: 'Assess', text: 'Review the site, project requirements and available data. Identify key constraints and technical risks to establish a clear basis for the next stage.' },
+  { title: 'Design', text: 'Bring the engineering disciplines together to develop practical, coordinated solutions. Align the design with site conditions, project priorities and technical requirements.' },
+  { title: 'Deliver', text: 'Support execution through technical reviews, coordination and progress monitoring. Help resolve engineering issues and keep the project aligned with its requirements through completion.' },
 ]

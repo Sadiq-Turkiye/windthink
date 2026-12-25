@@ -57,7 +57,11 @@ test('concept-to-completion section appears once on Home and is accessible', asy
     const approach = page.getByRole('region', { name: 'Support from concept to completion.', exact: true })
     await expect(approach).toHaveCount(1)
     await expect(approach.getByRole('heading', { level: 3 })).toHaveText(['Assess', 'Design', 'Deliver'])
-    await expect(approach.locator('li p')).toHaveText(['Understand the site, requirements and project risks.', 'Develop coordinated engineering solutions.', 'Support execution, review and project completion.'])
+    await expect(approach.locator('li p')).toHaveText([
+      'Review the site, project requirements and available data. Identify key constraints and technical risks to establish a clear basis for the next stage.',
+      'Bring the engineering disciplines together to develop practical, coordinated solutions. Align the design with site conditions, project priorities and technical requirements.',
+      'Support execution through technical reviews, coordination and progress monitoring. Help resolve engineering issues and keep the project aligned with its requirements through completion.',
+    ])
     await approach.scrollIntoViewIfNeeded()
     await approach.screenshot({ path: `artifacts/home-approach-${width}.png` })
     const results = await new AxeBuilder({ page }).include('.home-approach').withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze()

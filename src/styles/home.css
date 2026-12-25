@@ -54,24 +54,30 @@
 .home-service-detail li a:hover { color: #202b42; text-decoration: underline; text-underline-offset: 4px; }
 .home-service-detail li svg { flex: none; }
 .home-approach { color: #fff; background: #27344b; }
+.home-approach.home-section { padding-block: 48px; }
+.home-approach .home-section-heading { margin-bottom: 28px; }
+.home-approach .home-section-heading .home-eyebrow { margin-bottom: 12px; }
 .home-approach .home-eyebrow { color: #bdc8d8; }
 .home-approach p { color: #d4dce6; }
-.home-approach-steps { display: grid; grid-template-columns: repeat(3, 1fr); padding: 0; margin: 64px 0 0; list-style: none; gap: 46px; }
-.home-approach-steps li { position: relative; display: flex; flex-direction: column; gap: 36px; border-top: 1px solid #607087; padding-top: 24px; }
+.home-approach-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 0; margin: 0; list-style: none; gap: 36px; }
+.home-approach-steps li { border-top: 1px solid #607087; padding-top: 20px; }
+.home-step-heading { display: flex; align-items: baseline; gap: 14px; }
 .home-step-number { font-size: 12px; color: #bdc8d8; }
-.home-approach-steps h3 { font-size: 29px; font-weight: 400; margin-bottom: 14px; letter-spacing: -.025em; }
-.home-approach-steps p { max-width: 280px; font-size: 14px; }
-.home-approach-steps svg { position: absolute; top: 21px; right: 0; color: #bdc8d8; }
-.home-team { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 64px; }
-.home-team h2 { margin-bottom: 24px; }
-.home-team-copy > p:not(.home-eyebrow) { max-width: 460px; font-size: 15px; }
-.home-team .home-link { margin-top: 20px; }
-.home-contact { background: #eef2f6; padding-block: 70px; }
-.home-contact-inner { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: 72px; }
-.home-contact h2 { font-size: clamp(46px, 5vw, 70px); font-weight: 400; line-height: 1.05; letter-spacing: -.05em; }
-.home-contact .home-eyebrow { margin-bottom: 22px; }
-.home-contact-copy { max-width: 360px; justify-self: end; }
-.home-contact-copy p { font-size: 16px; margin-bottom: 25px; }
+.home-approach-steps h3 { font-size: 24px; font-weight: 400; margin: 0; letter-spacing: -.025em; }
+.home-approach-steps p { margin-top: 12px; font-size: 15px; }
+.home-team { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 36px; }
+.home-team.home-section { padding-block: 48px; }
+.home-team .home-eyebrow { margin-bottom: 16px; }
+.home-team h2 { margin-bottom: 18px; }
+.home-team-copy > p:not(.home-eyebrow) { max-width: 520px; font-size: 16px; }
+.home-team-copy > p + p { margin-top: 12px; }
+.home-team .home-link { margin-top: 12px; }
+.home-contact { background: #fff; }
+.home-contact-inner { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 48px; padding-block: 36px; border-top: 1px solid var(--home-line); }
+.home-contact h2 { font-size: clamp(28px, 2.6vw, 38px); font-weight: 400; line-height: 1.2; letter-spacing: -.035em; margin-bottom: 12px; }
+.home-contact-copy { max-width: 760px; min-width: 0; }
+.home-contact-copy p { max-width: 680px; font-size: 16px; margin: 0; }
+.home-contact .home-link--solid { min-height: 52px; min-width: 216px; justify-self: end; }
 
 /* Reuse the same material and line treatment as the service models. */
 .home-page .service-object { display: block; width: 100%; height: 100%; overflow: visible; }
@@ -116,7 +122,7 @@
   .home-team { grid-template-columns: 1fr; gap: 36px; }
   .home-team-copy { max-width: 620px; }
   .home-team-copy > p:not(.home-eyebrow) { max-width: none; }
-  .home-contact-inner { gap: 40px; }
+  .home-contact-inner { gap: 28px; }
 }
 @media (max-width: 700px) {
   .home-hero { grid-template-columns: 1fr; padding-top: 36px; padding-bottom: 52px; gap: 4px; }
@@ -147,16 +153,15 @@
   .home-service-detail { padding-top: 8px; }
   .home-service-detail h3 { font-size: 27px; }
   .home-service-detail ul { margin-top: 18px; }
-  .home-approach-steps { grid-template-columns: 1fr; gap: 28px; margin-top: 34px; }
-  .home-approach-steps li { flex-direction: row; gap: 25px; padding-top: 23px; padding-right: 34px; }
-  .home-step-number { margin-top: 7px; }
-  .home-approach-steps h3 { font-size: 27px; margin-bottom: 10px; }
-  .home-approach-steps p { max-width: none; }
+  .home-approach.home-section { padding-block: 36px; }
+  .home-approach .home-section-heading { margin-bottom: 24px; }
+  .home-approach-steps { grid-template-columns: 1fr; gap: 22px; }
+  .home-approach-steps li { padding-top: 18px; }
   .home-team { gap: 25px; }
-  .home-contact { padding-block: 52px; }
-  .home-contact-inner { grid-template-columns: 1fr; gap: 28px; }
-  .home-contact h2 { font-size: 40px; }
-  .home-contact-copy { max-width: 400px; justify-self: start; }
+  .home-team.home-section { padding-block: 36px; }
+  .home-contact-inner { grid-template-columns: 1fr; gap: 20px; padding-block: 28px; }
+  .home-contact h2 { font-size: 30px; }
+  .home-contact .home-link--solid { justify-self: start; }
   .home-contact-copy p { font-size: 15px; }
 }
 @media (max-width: 580px) {
@@ -176,15 +181,8 @@
   .home-hero-figure figcaption { font-size: 9px; }
 }
 
-/* "What are you working on?" stays on one line wherever the heading sits beside the text. */
-@media (min-width: 701px) {
-  .home-contact-inner { grid-template-columns: auto minmax(0, 360px); justify-content: space-between; }
-  .home-contact h2 { white-space: nowrap; font-size: clamp(30px, 3.5vw, 50px); }
-}
 /* "How we work": heading and step titles scaled down to sit closer to the short step text. */
 .home-approach #home-approach-heading { font-size: clamp(30px, 2.8vw, 40px); }
-.home-approach-steps h3 { font-size: 24px; }
-.home-approach-steps p { font-size: 15px; }
 /* Team diagram: a wider column and larger labels on tablet and desktop. */
 @media (min-width: 851px) {
   .home-team { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); }
@@ -193,3 +191,4 @@
   .home-team .who-discipline svg { width: 22px; height: 22px; }
   .home-team .who-team-caption { font-size: 10.5px; }
 }
+.home-contact h2:last-child { margin-bottom: 0; }

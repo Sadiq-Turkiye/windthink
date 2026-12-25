@@ -93,17 +93,31 @@ export default function Home() {
         <div className="home-section-heading">
           <div><p className="home-eyebrow">How we work</p><h2 id="home-approach-heading">Support from concept to completion.</h2></div>
         </div>
-        <ol className="home-approach-steps">{OVERVIEW_STEPS.map((step, index) => <li key={step.title}><span className="home-step-number">0{index + 1}</span><div><h3>{step.title}</h3><p>{step.text}</p></div><ArrowUpRight size={25} strokeWidth={1} aria-hidden="true" /></li>)}</ol>
+        <ol className="home-approach-steps">{OVERVIEW_STEPS.map((step, index) => <li key={step.title}>
+          <div className="home-step-heading"><span className="home-step-number" aria-hidden="true">0{index + 1}</span><h3>{step.title}</h3></div>
+          <p>{step.text}</p>
+        </li>)}</ol>
       </div>
     </section>
 
     <section className="container home-team home-section" aria-labelledby="home-team-heading" data-home-reveal="initial">
-      <div className="home-team-copy"><p className="home-eyebrow">The people behind the project</p><h2 id="home-team-heading">One team.<br />A complete perspective.</h2><p>Wind resource, electrical, civil, structural, geotechnical and financial expertise. We connect the disciplines to turn complex requirements into practical solutions.</p><HomeLink href="/about">Get to know WINDTHINK</HomeLink></div>
+      <div className="home-team-copy">
+        <p className="home-eyebrow">The people behind the project</p>
+        <h2 id="home-team-heading">One team.<br />A complete perspective.</h2>
+        <p>We bring together wind resource, electrical, civil, structural, geotechnical and financial expertise to turn complex project requirements into practical, coordinated solutions.</p>
+        <p>From early assessment and design to technical review and delivery, we help developers, owners and lenders make informed decisions, with clear communication across every workstream.</p>
+        <HomeLink href="/about">Get to know WINDTHINK</HomeLink>
+      </div>
       <WhoVisual />
     </section>
 
     <section className="home-contact" aria-labelledby="home-contact-heading">
-      <div className="container home-contact-inner"><div><p className="home-eyebrow">Let's think forward, together</p><h2 id="home-contact-heading">What are you working on?</h2></div><div className="home-contact-copy"><p>Tell us about your project. We'll help you find the right expertise and the next step.</p><HomeLink href="/contact#contact" primary>Start a conversation</HomeLink></div></div>
+      <div className="container home-contact-inner">
+        <div className="home-contact-copy">
+          <h2 id="home-contact-heading">Let's discuss your project.</h2>
+        </div>
+        <HomeLink href="/contact#contact" primary>Discuss your project</HomeLink>
+      </div>
     </section>
   </article>
 }

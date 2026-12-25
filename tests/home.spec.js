@@ -69,7 +69,7 @@ test('homepage navigation and calls to action reach their destinations', async (
     ['View all services', /\/services$/],
     ['Get to know WINDTHINK', /\/about$/],
     ["Let's talk", /\/contact#contact$/],
-    ['Start a conversation', /\/contact#contact$/],
+    ['Discuss your project', /\/contact#contact$/],
   ]) {
     await page.goto('/')
     await page.locator('.home-page').getByRole('link', { name, exact: true }).click()
