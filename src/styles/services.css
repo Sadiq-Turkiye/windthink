@@ -28,14 +28,13 @@
 .services-overview .service-card:hover, .services-overview .service-card:focus-visible { border-color: #8d9baa; box-shadow: 0 4px 15px #2023440d; }
 .services-overview .service-catalogue-image { width: 100%; aspect-ratio: 2.2; flex-shrink: 0; }
 .services-overview .service-catalogue-image img { transition: transform .3s, filter .3s; }
-.services-overview .service-card:hover img, .services-overview .service-card:focus-visible img { filter: saturate(1); transform: scale(1.025); }
+.services-overview .service-card:hover img, .services-overview .service-card:focus-visible img { filter: saturate(1); }
 .services-overview .service-body { display: flex; flex: 1; flex-direction: column; padding: 15px 20px 19px; min-height: 188px; }
 .services-overview .service-num { display: block; font-size: 11px; color: #424f68; margin-bottom: 5px; }
 .services-overview .service-name { font-size: 22px; font-weight: 600; line-height: 1.16; overflow-wrap: break-word; }
 .services-overview .service-summary { color: var(--overview-muted); font-size: 16px; line-height: 1.35; margin: 9px 0 18px; max-width: 320px; }
 .services-overview .explore { display: flex; align-items: center; gap: 12px; margin-top: auto; font-size: 11px; text-transform: uppercase; min-height: 20px; }
 .services-overview .explore svg { transition: transform .2s; }
-.services-overview .service-card:hover .explore svg, .services-overview .service-card:focus-visible .explore svg { transform: translateX(4px); }
 .service-help { display: flex; flex-direction: column; justify-content: center; min-width: 0; padding: 25px 24px; border: 1px solid #e7ebf0; border-radius: 5px; background: #f7f8fa; }
 .service-help > svg { align-self: center; margin-bottom: 18px; color: var(--ink); }
 .service-help h3 { font-size: 23px; line-height: 1.25; }

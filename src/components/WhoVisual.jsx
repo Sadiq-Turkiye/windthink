@@ -4,12 +4,12 @@ import { Logo } from './Icons.jsx'
 import '../styles/who-visual.css'
 
 const DISCIPLINES = [
-  { id: 'wind', label: 'Wind assessment', Icon: Wind, x: 400, y: 58 },
-  { id: 'electrical', label: 'Electrical', Icon: Zap, x: 625, y: 142 },
-  { id: 'civil', label: 'Civil', Icon: Building2, x: 625, y: 308 },
-  { id: 'structural', label: 'Structural', Icon: Columns3, x: 400, y: 392 },
-  { id: 'geotechnical', label: 'Geotechnical', Icon: Layers, x: 175, y: 308 },
-  { id: 'financial', label: 'Financial', Icon: ChartNoAxesCombined, x: 175, y: 142 },
+  { id: 'wind', label: 'Wind assessment', Icon: Wind, x: 400, y: 50 },
+  { id: 'electrical', label: 'Electrical', Icon: Zap, x: 655, y: 132 },
+  { id: 'civil', label: 'Civil', Icon: Building2, x: 655, y: 318 },
+  { id: 'structural', label: 'PCV', Icon: Columns3, x: 400, y: 400 },
+  { id: 'geotechnical', label: 'Geotechnical', Icon: Layers, x: 145, y: 318 },
+  { id: 'financial', label: 'Financial', Icon: ChartNoAxesCombined, x: 145, y: 132 },
 ]
 
 export default function WhoVisual() {
@@ -42,7 +42,7 @@ export default function WhoVisual() {
         className={`who-discipline${active === id ? ' is-active' : ''}`}
         style={{ left: `${x / 8}%`, top: `${y / 4.5}%` }}
         aria-pressed={selected === id}
-        onPointerEnter={event => { if (event.pointerType === 'mouse') setHovered(id) }}
+        onPointerEnter={event => { if (event.pointerType !== 'touch') setHovered(id) }}
         onPointerLeave={() => setHovered(null)}
         onFocus={event => { if (event.currentTarget.matches(':focus-visible')) setFocused(id) }}
         onBlur={() => setFocused(null)}

@@ -46,7 +46,6 @@
 .services-overview .service-card:hover,
 .services-overview .service-card:focus-visible { border-color: #a8b7c9; box-shadow: 0 12px 28px #26395710; }
 .services-overview .service-card .so-model { transform-origin: 300px 260px; transition: transform .65s cubic-bezier(.2, .7, .2, 1); }
-.services-overview .service-card:is(:hover, :focus-visible) .so-model { transform: translateY(-4px) scale(1.025); }
 .services-overview .so-etch { fill: none; stroke: #8298af; stroke-width: .8; stroke-linecap: round; stroke-linejoin: round; }
 .services-overview .so-ink { fill: none; stroke: #435b78; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
 .services-overview .so-support { fill: none; stroke: #8096ae; stroke-width: 2.4; stroke-linecap: round; }

@@ -36,8 +36,7 @@
 .service-approach-steps li > div { min-width: 0; transition: transform .22s ease; }
 .service-approach-steps .service-approach-icon { transition: transform .22s ease, background-color .22s ease, color .22s ease, box-shadow .22s ease; }
 @media (hover: hover) and (pointer: fine) {
-  .service-approach-steps li:hover > div { transform: translateY(-6px); }
-  .service-approach-steps li:hover > .service-approach-icon { transform: translateY(-6px) scale(1.08); background: #fff; color: var(--ink); box-shadow: 0 8px 20px #20234450; }
+  .service-approach-steps li:hover > .service-approach-icon { background: #fff; color: var(--ink); box-shadow: 0 8px 20px #20234450; }
 }
 @media (prefers-reduced-motion: reduce) {
   .service-approach-steps li > div, .service-approach-steps .service-approach-icon { transition: none; }
@@ -199,5 +198,4 @@
 @keyframes si-spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .si-acc-flow, .si-spin { animation: none; } }
 .service-related-link .si-label, .service-related-link .si-text { display: none; }
-.services-overview .service-card:hover .si { transform: scale(1.03); }
 .services-overview .service-catalogue-image .si { transition: transform .3s; }

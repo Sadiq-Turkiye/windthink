@@ -7,7 +7,7 @@
 .home-page .home-link svg { flex: none; transition: transform .2s; }
 .home-page .home-link:hover svg { transform: translate(2px, -2px); }
 .home-page .home-link--solid { padding-inline: 24px; background: #424f68; color: #fff; border: 1px solid #424f68; border-radius: 3px; }
-.home-page .home-link--solid:hover { background: #202b42; border-color: #202b42; color: #fff; }
+.home-page .home-link--solid:hover { background: var(--fill-hover); border-color: var(--fill-hover); color: #fff; }
 .home-page a:focus-visible, .home-page button:focus-visible, .home-page [role='tabpanel']:focus-visible { outline: 2px solid #647e9d; outline-offset: 5px; }
 .home-section { padding-block: 100px; }
 .home-hero { position: relative; display: grid; grid-template-columns: .95fr 1.05fr; align-items: center; gap: 24px; padding-top: 44px; padding-bottom: 76px; min-height: 680px; }

@@ -18,7 +18,7 @@
 .who-team-hub .logo-a { color: #7b899d; }
 .who-team-caption { width: 90%; font-size: 9.5px; line-height: 1.5; letter-spacing: .06em; text-transform: uppercase; text-align: center; color: #52627a; }
 .who-discipline {
-  position: absolute; transform: translate(-50%, -50%); width: 28%; min-height: max(56px, 14.3%);
+  position: absolute; transform: translate(-50%, -50%); width: 26%; min-height: max(56px, 14.3%);
   display: flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 8px;
   border: 1px solid #cad4e1; border-radius: 12px; background: #fff; color: #424f68;
   box-shadow: 0 3px 8px #35486105; font: 500 14px/1.35 Inter, sans-serif; text-align: center; cursor: pointer;
@@ -26,6 +26,8 @@
 }
 .who-discipline svg { flex: none; width: 21px; height: 21px; }
 .who-discipline:focus-visible { outline: 2px solid #647e9d; outline-offset: 4px; }
+/* Fill on hover too, for any pointer that can hover (mouse, touchpad, pen). */
+@media (hover: hover) { .who-discipline:hover { background: #424f68; border-color: #424f68; color: #fff; box-shadow: 0 5px 14px #35486124; } }
 .who-discipline.is-active { background: #424f68; border-color: #424f68; color: #fff; box-shadow: 0 5px 14px #35486124; }
 @container (max-width: 620px) {
   .who-discipline { font-size: 13px; gap: 6px; padding-inline: 6px; }
@@ -41,7 +43,7 @@
 /* About Us, tablet and desktop: the diagram gets a wider column than the text, with slightly larger labels. */
 @media (min-width: 851px) {
   .about-page .who { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
-  .about-page .who-visual { max-width: 720px; }
+  .about-page .who-visual { max-width: 720px; justify-self: end; }
   .about-page .who-discipline { font-size: 15px; }
   .about-page .who-discipline svg { width: 22px; height: 22px; }
   .about-page .who-team-caption { font-size: 10.5px; }

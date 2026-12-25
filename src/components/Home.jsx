@@ -52,7 +52,6 @@ export default function Home() {
       </div>
       <figure className="home-hero-figure">
         <div className="home-hero-model home-parallax"><ServiceObject type="campus" label="Wind turbines, solar arrays and a transformer connected on a single engineering model" /></div>
-        <figcaption><span>Connected expertise.</span><span>From resource to delivery.</span></figcaption>
       </figure>
       <a className="home-scroll" href="#home-services"><ArrowDown size={17} aria-hidden="true" /> Discover WINDTHINK</a>
     </section>
@@ -93,7 +92,6 @@ export default function Home() {
       <div className="container">
         <div className="home-section-heading">
           <div><p className="home-eyebrow">How we work</p><h2 id="home-approach-heading">Support from concept to completion.</h2></div>
-          <p>Understand the challenge. Connect the disciplines. Keep the project moving.</p>
         </div>
         <ol className="home-approach-steps">{OVERVIEW_STEPS.map((step, index) => <li key={step.title}><span className="home-step-number">0{index + 1}</span><div><h3>{step.title}</h3><p>{step.text}</p></div><ArrowUpRight size={25} strokeWidth={1} aria-hidden="true" /></li>)}</ol>
       </div>

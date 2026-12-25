@@ -80,8 +80,8 @@
   .hero.hero-aligned.contact-hero .hero-grid { grid-template-columns: minmax(0, 1fr); }
   .contact-hero-visual { display: none; }
 }
-/* Ghost hero button: fill on hover. */
-.page-hero-actions > a.btn.hero-action.btn-ghost:hover { background: #424f68; border-color: #424f68; color: #fff; }
+/* Ghost hero button: fills with the same navy as every other button on hover. */
+.page-hero-actions > a.btn.hero-action.btn-ghost:hover { background: var(--fill-hover); border-color: var(--fill-hover); color: #fff; }
 /* While the ghost button is hovered, the solid one swaps to white. */
 .page-hero-actions:has(> a.btn-ghost:hover) > a.btn.hero-action.btn-solid { background: #fff; border-color: #e7ebf0; color: var(--ink); }
 .page-hero-actions > a.btn.hero-action { transition: background-color .18s ease, border-color .18s ease, color .18s ease; }
@@ -93,8 +93,8 @@
 .contact-hero-art .lag-1 .partner-blades { animation-delay: -1.5s; }
 .contact-hero-art .lag-2 .partner-blades { animation-delay: -3.5s; }
 .contact-hero-art .lag-3 .partner-blades { animation-delay: -5.5s; }
-/* Contact hero: the active button is always slate blue, never navy. */
-.contact-hero .page-hero-actions > a.btn.hero-action.btn-solid:is(:hover,:focus-visible) { background: #424f68; border-color: #424f68; color: #fff; box-shadow: 0 6px 16px #424f6833; }
+/* Contact hero: the main button darkens to navy on hover, like the other hero buttons. */
+.contact-hero .page-hero-actions > a.btn.hero-action.btn-solid:is(:hover,:focus-visible) { background: var(--fill-hover); border-color: var(--fill-hover); color: #fff; box-shadow: 0 6px 16px #20234433; }
 /* References hero: same compact single-column layout as the Contact hero. */
 .hero.hero-aligned.hero-references { grid-template-columns: minmax(0, 1fr); }
 .hero.hero-aligned.hero-references .hero-copy { grid-template-rows: none; min-height: 0; }
