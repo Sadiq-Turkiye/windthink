@@ -160,8 +160,13 @@ section.container:is(.services-overview-hero, .service-detail-hero, .corporate-h
 :root main.about-page .who > div:first-child { align-self: start; }
 @media (max-width: 1399px) { :root main.about-page .who { padding-top: 82px; } }
 @media (max-width: 1100px) { :root main.about-page .who { padding-top: 40px; } }
-.about-page .who .who-title { font-size: 35px; line-height: 1.12; font-weight: 600; margin-bottom: 13px; }
-@media (max-width: 850px) { .about-page .who .who-title { font-size: 28px; } :root main.about-page .who { padding-top: 40px; } }
+/* "Who We Are" uses the same heading scale as the other page headings (e.g. References). */
+.about-page .who .who-title { font-size: 56px; line-height: 1.08; font-weight: 600; margin-bottom: 20px; }
+@media (max-width: 1439px) { .about-page .who .who-title { font-size: 48px; } }
+@media (max-width: 1100px) { .about-page .who .who-title { font-size: 44px; } }
+@media (max-width: 580px) { .about-page .who .who-title { font-size: 40px; } }
+@media (max-width: 360px) { .about-page .who .who-title { font-size: 36px; } }
+@media (max-width: 850px) { :root main.about-page .who { padding-top: 40px; } }
 @media (max-width: 580px) { :root main.about-page .who { padding-top: 29px; } }
 .home-page .about-experience .section-head h2 { font-size: 37px; max-width: none; }
 @media (max-width: 850px) { .home-page .about-experience .section-head h2 { font-size: 28px; } }
