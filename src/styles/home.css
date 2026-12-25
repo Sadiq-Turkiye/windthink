@@ -192,3 +192,29 @@
   .home-team .who-team-caption { font-size: 10.5px; }
 }
 .home-contact h2:last-child { margin-bottom: 0; }
+/* Team copy: justified so both edges of each paragraph line up. */
+.home-team-copy > p:not(.home-eyebrow) { text-align: justify; hyphens: auto; }
+/* Team section, two columns: the text stays centred and "Get to know WINDTHINK" drops to the bottom line of the diagram. */
+@media (min-width: 851px) {
+  .home-team { align-items: stretch; }
+  .home-team-copy { display: flex; flex-direction: column; align-items: flex-start; }
+  .home-team-copy > :first-child { margin-top: auto; }
+  .home-team-copy > .home-link { margin-top: auto; }
+}
+/* Bigger step numbers (01, 02, 03), same size as the step titles. */
+.home-step-number { font-size: 24px; line-height: 1.2; letter-spacing: -.02em; }
+/* Hero description: justified so both edges line up. */
+.home-page .home-hero-description { text-align: justify; hyphens: auto; }
+@media (min-width: 1151px) { .home-page .home-hero-description { max-width: 436px; } }
+/* Team diagram: let the top and bottom boxes show in full when their labels wrap. */
+.home-team .who-diagram { overflow: visible; }
+/* Wide screens: "Get to know WINDTHINK" drops to just above the divider line under the section. */
+@media (min-width: 851px) { .home-team-copy > .home-link { margin-bottom: -40px; } }
+/* Services heading on one line from tablet width up. */
+@media (min-width: 701px) { #home-services-heading { white-space: nowrap; } }
+/* How we work: step descriptions justified. */
+.home-page .home-approach-steps p { text-align: justify; hyphens: auto; }
+/* Services: no divider under the heading, and "View all services" sits a little lower. */
+.home-service-explorer { border-top: 0; padding-top: 0; }
+.home-page .home-all-services { margin-top: 44px; }
+@media (max-width: 700px) { .home-page .home-all-services { margin-top: 24px; } }

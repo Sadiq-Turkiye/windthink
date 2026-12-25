@@ -52,9 +52,9 @@ test('concept-to-completion section appears once on Home and is accessible', asy
   for (const width of [1440, 390]) {
     await page.setViewportSize({ width, height: 900 })
     await page.goto('/services')
-    await expect(page.getByRole('heading', { name: 'Support from concept to completion.', exact: true })).toHaveCount(0)
+    await expect(page.getByRole('heading', { name: 'Support From Concept To Completion.', exact: true })).toHaveCount(0)
     await page.goto('/')
-    const approach = page.getByRole('region', { name: 'Support from concept to completion.', exact: true })
+    const approach = page.getByRole('region', { name: 'Support From Concept To Completion.', exact: true })
     await expect(approach).toHaveCount(1)
     await expect(approach.getByRole('heading', { level: 3 })).toHaveText(['Assess', 'Design', 'Deliver'])
     await expect(approach.locator('li p')).toHaveText([

@@ -1,6 +1,6 @@
 ﻿import { test, expect } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
-import { HOME_CATEGORIES, HOME_SERVICE_COUNT } from '../src/data/home.js'
+import { HOME_CATEGORIES } from '../src/data/home.js'
 
 for (const [width, height] of [[1920, 1080], [1440, 900], [1024, 900], [768, 900], [390, 844], [320, 667]]) {
   test(`rebuilt home layout at ${width}px`, async ({ page }) => {
@@ -12,10 +12,12 @@ for (const [width, height] of [[1920, 1080], [1440, 900], [1024, 900], [768, 900
     page.on('response', response => { if (response.url().includes('/assets/') && response.status() >= 400) missing.push(response.url()) })
     await page.goto('/')
     await expect(page).toHaveTitle('WINDTHINK | Renewable Energy Engineering')
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Thinkforward.')
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('ThinkForward.')
     await expect(page.getByRole('tab')).toHaveCount(HOME_CATEGORIES.length)
     await expect(page.locator('.home-service-explorer')).toBeVisible()
-    await expect(page.locator('.home-section-heading').first()).toContainText(`${HOME_SERVICE_COUNT} services`)
+    await expect(page.locator('#home-services-heading')).toHaveText('Different disciplines. One clear direction.')
+    await expect(page.getByText('Engineering a better energy future')).toHaveCount(0)
+    await expect(page.locator('.home-section-heading').first()).not.toContainText('services, brought together')
     await expect(page.locator('.home-metrics')).toContainText('+5 GW')
     await expect(page.locator('.home-project-section, .home-project')).toHaveCount(0)
     await expect(page.getByText('Selected experience', { exact: true })).toHaveCount(0)

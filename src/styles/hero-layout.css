@@ -103,3 +103,6 @@
 .hero.hero-aligned.hero-references .intro { max-width: 720px; }
 @media (max-width: 1100px) { .hero.hero-aligned.hero-references h1 { white-space: normal; } }
 @media (min-width: 761px) { .hero.hero-aligned.hero-references .hero-copy { min-height: 312px; align-content: center; } }
+/* Footer logo: a little smaller than the header one. */
+.site-footer .logo-mark { font-size: 31px; }
+@media (max-width: 700px) { .site-footer .logo-mark { font-size: 24px; } }

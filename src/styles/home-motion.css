@@ -1,5 +1,3 @@
-﻿#windthink-homepage { --home-parallax-x: 0px; --home-parallax-y: 0px; }
-#windthink-homepage .home-parallax { transform: translate(var(--home-parallax-x), var(--home-parallax-y)); transition: transform .15s ease-out; }
 #windthink-homepage [data-home-reveal] { transition: opacity .45s ease-out, transform .45s ease-out; }
 #windthink-homepage [data-home-reveal='pending'] { opacity: .01; transform: translateY(12px); }
 #windthink-homepage[data-motion='paused'] *, #windthink-homepage[data-motion='paused'] *::before, #windthink-homepage[data-motion='paused'] *::after { transition: none !important; scroll-behavior: auto !important; }
@@ -7,6 +5,5 @@
 @media (prefers-reduced-motion: reduce) {
   #windthink-homepage *, #windthink-homepage *::before, #windthink-homepage *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   #windthink-homepage [data-home-reveal] { opacity: 1 !important; transform: none !important; }
-  #windthink-homepage .home-parallax { transform: none !important; }
   #windthink-homepage .home-link:hover svg { transform: none; }
 }

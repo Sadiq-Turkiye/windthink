@@ -33,7 +33,6 @@ test('touch changes services without leaving the homepage', async ({ browser }) 
       await expect(page.getByRole('tabpanel')).toHaveAccessibleName(category.name)
     }
     await expect(page).toHaveURL(/\/$/)
-    await expect(page.locator('#windthink-homepage')).toHaveCSS('--home-parallax-x', '0px')
   } finally { await context.close() }
 })
 
@@ -56,26 +55,23 @@ test('reduced motion and document visibility stop motion without hiding content'
     await expect(section).toHaveCSS('opacity', '1')
     await expect(section).toHaveCSS('transform', 'none')
   }
-  await expect(page.locator('.home-parallax')).toHaveCSS('transform', 'none')
   await page.emulateMedia({ reducedMotion: 'no-preference' })
   await expect(root).toHaveAttribute('data-motion', 'running')
   await expect(page.getByRole('button', { name: /pause|play|blueprint|layers/i })).toHaveCount(0)
 })
 
-test('hero parallax is small, desktop only and reset by reduced motion', async ({ page }) => {
+test('hero illustration stays still when the mouse moves over it', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto('/')
-  const root = page.locator('#windthink-homepage')
-  await expect(root).toHaveAttribute('data-motion', 'running')
+  const model = page.locator('.home-hero-model')
+  const before = await model.boundingBox()
   const hero = await page.locator('.home-hero').boundingBox()
-  await page.mouse.move(hero.x + hero.width - 20, hero.y + hero.height / 2)
-  await expect.poll(() => root.evaluate(node => parseFloat(getComputedStyle(node).getPropertyValue('--home-parallax-x')))).toBeGreaterThan(0)
-  const offsets = await root.evaluate(node => ['x', 'y'].map(axis => parseFloat(getComputedStyle(node).getPropertyValue(`--home-parallax-${axis}`))))
-  expect(Math.abs(offsets[0])).toBeLessThanOrEqual(3.5)
-  expect(Math.abs(offsets[1])).toBeLessThanOrEqual(2.5)
-  await page.emulateMedia({ reducedMotion: 'reduce' })
-  await expect(root).toHaveCSS('--home-parallax-x', '0px')
-  await expect(root).toHaveCSS('--home-parallax-y', '0px')
+  for (const [x, y] of [[hero.x + hero.width - 20, hero.y + hero.height / 2], [hero.x + 20, hero.y + 20], [before.x + before.width / 2, before.y + before.height / 2]]) {
+    await page.mouse.move(x, y, { steps: 5 })
+    await page.waitForTimeout(250)
+    expect(await model.boundingBox()).toEqual(before)
+    await expect(model).toHaveCSS('transform', 'none')
+  }
 })
 
 test('SVG models use unique local references and visible content survives route changes', async ({ page }) => {

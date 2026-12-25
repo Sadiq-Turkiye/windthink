@@ -9,7 +9,7 @@
 .who-connection.is-active { stroke: var(--fill-hover); stroke-width: 2.3; }
 .who-team-hub {
   position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
-  width: 26%; aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+  width: 24%; aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
   border: 1px solid #c7d2df; border-radius: 50%; background: linear-gradient(145deg, #fff, #f6f8fb);
   box-shadow: 0 0 0 8px #e9eef580, 0 8px 24px #3548610d;
 }
@@ -20,11 +20,11 @@
   position: absolute; transform: translate(-50%, -50%); width: 26%; min-height: max(56px, 14.3%);
   display: flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 8px;
   border: 1px solid #cad4e1; border-radius: 12px; background: #fff; color: #424f68;
-  box-shadow: 0 3px 8px #35486105; font: 500 14px/1.35 Inter, sans-serif; text-align: center; cursor: pointer;
+  box-shadow: 0 3px 8px #35486105; font: 500 14px/1.35 Inter, sans-serif; text-align: center; cursor: default; list-style: none; box-sizing: border-box;
   transition: color .2s, background .2s, border-color .2s, box-shadow .2s;
 }
 .who-discipline svg { flex: none; width: 21px; height: 21px; }
-.who-discipline:focus-visible { outline: 2px solid #647e9d; outline-offset: 4px; }
+.who-discipline-list { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; }
 /* Fill on hover too, for any pointer that can hover (mouse, touchpad, pen). */
 @media (hover: hover) { .who-discipline:hover { background: var(--fill-hover); border-color: var(--fill-hover); color: #fff; box-shadow: 0 5px 14px #35486124; } }
 .who-discipline.is-active { background: var(--fill-hover); border-color: var(--fill-hover); color: #fff; box-shadow: 0 5px 14px #35486124; }

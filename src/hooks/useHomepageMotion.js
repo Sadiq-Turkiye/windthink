@@ -23,41 +23,6 @@ export default function useHomepageMotion(rootRef) {
 
   useEffect(() => {
     const root = rootRef.current
-    const wideMouse = window.matchMedia('(min-width: 1024px) and (hover: hover) and (pointer: fine)')
-    let frame = 0
-    const reset = () => {
-      cancelAnimationFrame(frame)
-      frame = 0
-      root.style.setProperty('--home-parallax-x', '0px')
-      root.style.setProperty('--home-parallax-y', '0px')
-    }
-    reset()
-    if (!running) return reset
-    const onPointer = event => {
-      const region = event.target.closest('[data-home-parallax-region]')
-      if (event.pointerType !== 'mouse' || !wideMouse.matches || !region) return reset()
-      const box = region.getBoundingClientRect()
-      const x = Math.max(-1, Math.min(1, (event.clientX - box.left) / box.width * 2 - 1)) * 3.5
-      const y = Math.max(-1, Math.min(1, (event.clientY - box.top) / box.height * 2 - 1)) * 2.5
-      cancelAnimationFrame(frame)
-      frame = requestAnimationFrame(() => {
-        root.style.setProperty('--home-parallax-x', `${x}px`)
-        root.style.setProperty('--home-parallax-y', `${y}px`)
-      })
-    }
-    root.addEventListener('pointermove', onPointer)
-    root.addEventListener('pointerleave', reset)
-    wideMouse.addEventListener('change', reset)
-    return () => {
-      reset()
-      root.removeEventListener('pointermove', onPointer)
-      root.removeEventListener('pointerleave', reset)
-      wideMouse.removeEventListener('change', reset)
-    }
-  }, [running, rootRef])
-
-  useEffect(() => {
-    const root = rootRef.current
     const sections = [...root.querySelectorAll('[data-home-reveal]')]
     const reveal = node => { node.dataset.homeReveal = 'visible' }
     if (!running || !('IntersectionObserver' in window)) {

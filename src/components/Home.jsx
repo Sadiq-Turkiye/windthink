@@ -1,6 +1,6 @@
 ﻿import { useRef, useState } from 'react'
 import { ArrowDown, ArrowRight, ArrowUpRight } from 'lucide-react'
-import { HOME_CATEGORIES, HOME_SERVICE_COUNT, homeMetadata } from '../data/home.js'
+import { HOME_CATEGORIES, homeMetadata } from '../data/home.js'
 import { CORPORATE_STATS } from '../data/corporate.js'
 import { OVERVIEW_STEPS } from '../data/services.js'
 import usePageMetadata from '../hooks/usePageMetadata.js'
@@ -39,10 +39,9 @@ export default function Home() {
   }
 
   return <article id="windthink-homepage" className="home-page" ref={root} data-motion={motion.running ? 'running' : 'paused'} data-reduced-motion={motion.reduced}>
-    <section className="home-hero container" aria-labelledby="home-heading" data-home-parallax-region>
+    <section className="home-hero container" aria-labelledby="home-heading">
       <div className="home-hero-copy">
-        <p className="home-eyebrow">Engineering a better energy future</p>
-        <h1 id="home-heading">Think<br /><span>forward.</span></h1>
+        <h1 id="home-heading">Think<br /><span>Forward.</span></h1>
         <p className="home-hero-intro">Clear thinking. Confident projects.</p>
         <p className="home-hero-description">Multidisciplinary engineering and consultancy for renewable energy. From the potential of a site to the detail that makes it work.</p>
         <div className="home-actions">
@@ -51,7 +50,7 @@ export default function Home() {
         </div>
       </div>
       <figure className="home-hero-figure">
-        <div className="home-hero-model home-parallax"><ServiceObject type="campus" label="Wind turbines, solar arrays and a transformer connected on a single engineering model" /></div>
+        <div className="home-hero-model"><ServiceObject type="campus" label="Wind turbines, solar arrays and a transformer connected on a single engineering model" /></div>
       </figure>
       <a className="home-scroll" href="#home-services"><ArrowDown size={17} aria-hidden="true" /> Discover WINDTHINK</a>
     </section>
@@ -64,8 +63,7 @@ export default function Home() {
 
     <section className="home-services container home-section" id="home-services" aria-labelledby="home-services-heading" tabIndex={-1} data-home-reveal="initial">
       <div className="home-section-heading">
-        <div><p className="home-eyebrow">Our expertise</p><h2 id="home-services-heading">Different disciplines.<br />One clear direction.</h2></div>
-        <p>{HOME_SERVICE_COUNT} services, brought together around your project. Explore the expertise behind every stage.</p>
+        <div><h2 id="home-services-heading">Different disciplines. One clear direction.</h2></div>
       </div>
       <div className="home-service-explorer">
         <div className="home-service-navigation">
@@ -91,7 +89,7 @@ export default function Home() {
     <section className="home-approach home-section" aria-labelledby="home-approach-heading" data-home-reveal="initial">
       <div className="container">
         <div className="home-section-heading">
-          <div><p className="home-eyebrow">How we work</p><h2 id="home-approach-heading">Support from concept to completion.</h2></div>
+          <div><h2 id="home-approach-heading">Support From Concept To Completion.</h2></div>
         </div>
         <ol className="home-approach-steps">{OVERVIEW_STEPS.map((step, index) => <li key={step.title}>
           <div className="home-step-heading"><span className="home-step-number" aria-hidden="true">0{index + 1}</span><h3>{step.title}</h3></div>
@@ -102,9 +100,8 @@ export default function Home() {
 
     <section className="container home-team home-section" aria-labelledby="home-team-heading" data-home-reveal="initial">
       <div className="home-team-copy">
-        <p className="home-eyebrow">The people behind the project</p>
         <h2 id="home-team-heading">One team.<br />A complete perspective.</h2>
-        <p>We bring together wind resource, electrical, civil, structural, geotechnical and financial expertise to turn complex project requirements into practical, coordinated solutions.</p>
+        <p>We bring together wind resource, electrical, civil, structural, geotechnical and Financial expertise to turn complex project requirements into practical, coordinated solutions.</p>
         <p>From early assessment and design to technical review and delivery, we help developers, owners and lenders make informed decisions, with clear communication across every workstream.</p>
         <HomeLink href="/about">Get to know WINDTHINK</HomeLink>
       </div>
