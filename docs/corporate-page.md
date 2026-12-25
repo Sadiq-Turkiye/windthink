@@ -15,8 +15,8 @@ Scoped styles: `src/styles/corporate.css`.
 The supplied screenshot is the layout and wording reference. Company capabilities and figures were checked against [WINDTHINK's About Us page](https://wind-think.com/en/about-us/) on 2026-09-13.
 
 - +5 GW: project portfolio.
-- 1,400 MW: development technical support.
-- 1,700 MW: solar electrical balance-of-plant conceptual design, not installed or commissioned capacity.
+- 1,468 MW: development technical support.
+- 1,721 MW: solar electrical balance-of-plant conceptual design, not installed or commissioned capacity.
 - +1 GW: technical due diligence portfolio.
 
 The section is explicitly titled "Published project experience." These figures reproduce published company information; they are not an independent audit or a claim about newly completed work. No new certifications, client endorsements or performance guarantees are introduced.

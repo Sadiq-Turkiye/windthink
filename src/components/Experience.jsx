@@ -5,8 +5,8 @@ export default function Experience() {
     <dl className="stats experience-metrics">
       {[
         ['+5', 'GW', 'Project portfolio'],
-        ['1,400', 'MW', 'Development support'],
-        ['1,700', 'MW', 'Solar EBOP design'],
+        ['1,468', 'MW', 'Development support'],
+        ['1,721', 'MW', 'Solar EBOP design'],
         ['72', 'KM', 'Wind-farm access roads'],
         ['80+', '', 'Hardstands'],
         ['+1', 'GW', 'Technical due diligence'],

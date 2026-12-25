@@ -3,8 +3,8 @@ import AxeBuilder from '@axe-core/playwright'
 
 const metrics = [
   ['Project portfolio', '+5 GW'],
-  ['Development support', '1,400 MW'],
-  ['Solar EBOP design', '1,700 MW'],
+  ['Development support', '1,468 MW'],
+  ['Solar EBOP design', '1,721 MW'],
   ['Wind-farm access roads', '72 KM'],
   ['Hardstands', '80+'],
   ['Technical due diligence', '+1 GW'],
