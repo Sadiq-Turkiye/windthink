@@ -15,7 +15,6 @@
 }
 .who-team-hub .logo-mark { display: block; width: 76%; transform: none; }
 .who-team-hub .logo-mark svg { display: block; width: 100%; height: auto; }
-.who-team-hub .logo-a { color: #7b899d; }
 .who-team-caption { width: 90%; font-size: 9.5px; line-height: 1.5; letter-spacing: .06em; text-transform: uppercase; text-align: center; color: #52627a; }
 .who-discipline {
   position: absolute; transform: translate(-50%, -50%); width: 26%; min-height: max(56px, 14.3%);

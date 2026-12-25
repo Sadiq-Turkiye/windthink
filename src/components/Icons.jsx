@@ -62,22 +62,24 @@ export const Logo = ({ light = false }) => {
   const clip = `logo-clip-${useId().replace(/[^a-zA-Z0-9]/g, '')}`
   return (
   <span className={light ? 'logo-mark is-light' : 'logo-mark'} role="img" aria-label="WINDTHINK">
-    <svg viewBox="0 0 1600 213" fill="none" strokeWidth="17" strokeLinejoin="miter" aria-hidden="true">
+    {/* Traced from the official WINDTHINK artwork (1280 × 170): stroke positions, stroke weight and the
+        D/T overlap were measured from the supplied logo file, so proportions match the original. */}
+    <svg viewBox="0 0 1280 170" fill="none" strokeWidth="10.4" strokeLinejoin="miter" aria-hidden="true">
       {/* Trim pointed joins and diagonal ends flat to the cap and base lines, as in the artwork. */}
-      <clipPath id={clip}><rect x="-20" y="-2.5" width="1660" height="218" /></clipPath>
+      <clipPath id={clip}><rect x="-10" y="1" width="1300" height="169" /></clipPath>
       <g clipPath={`url(#${clip})`}>
       <g className="logo-a" stroke="currentColor">
-        <path d="M-2.8 -12 80 207 157 6 234 207 316.8 -12" />
-        <path d="M331 6V207" />
-        <path d="M380 207V6L550 207V6" />
-        <path d="M603 6H690A100.5 100.5 0 0 1 690 207H603Z" />
+        <path d="M2 -10 62.3 173 123.5 -3 185.5 173 245.4 -10" />
+        <path d="M263.8 -10V180" />
+        <path d="M303 180V-0.6L443 170.6V-10" />
+        <path d="M482 6H574.6A50.4 79 0 0 1 574.6 164.5H482Z" />
       </g>
       <g className="logo-b" stroke="currentColor">
-        <path d="M705 6H887M796 6V207" />
-        <path d="M913 6V207M1081 6V207M913 100H1081" />
-        <path d="M1162 6V207" />
-        <path d="M1222 207V6L1393 207V6" />
-        <path d="M1418 6V207M1622 -12 1418 135M1475 94 1617.6 225" />
+        <path d="M561 6H708M635 6V180" />
+        <path d="M725 -10V180M867 -10V180M725 80H867" />
+        <path d="M906.5 -10V180" />
+        <path d="M946 180V0.3L1087.5 168.5V-10" />
+        <path d="M1126.5 -10V180M1275.7 -10 1126.5 107.8M1175.6 69 1282.6 180" />
       </g>
       </g>
     </svg>

@@ -103,7 +103,7 @@ export default function Home() {
     </section>
 
     <section className="home-contact" aria-labelledby="home-contact-heading">
-      <div className="container home-contact-inner"><div><p className="home-eyebrow">Let's think forward, together</p><h2 id="home-contact-heading">What are you<br />working on?</h2></div><div className="home-contact-copy"><p>Tell us about your project. We'll help you find the right expertise and the next step.</p><HomeLink href="/contact#contact" primary>Start a conversation</HomeLink></div></div>
+      <div className="container home-contact-inner"><div><p className="home-eyebrow">Let's think forward, together</p><h2 id="home-contact-heading">What are you working on?</h2></div><div className="home-contact-copy"><p>Tell us about your project. We'll help you find the right expertise and the next step.</p><HomeLink href="/contact#contact" primary>Start a conversation</HomeLink></div></div>
     </section>
   </article>
 }

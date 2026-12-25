@@ -155,7 +155,7 @@
   .home-team { gap: 25px; }
   .home-contact { padding-block: 52px; }
   .home-contact-inner { grid-template-columns: 1fr; gap: 28px; }
-  .home-contact h2 { font-size: 52px; }
+  .home-contact h2 { font-size: 40px; }
   .home-contact-copy { max-width: 400px; justify-self: start; }
   .home-contact-copy p { font-size: 15px; }
 }
@@ -174,4 +174,22 @@
   .home-category-list > button { font-size: 12px; }
   .home-metrics dd { font-size: 29px; }
   .home-hero-figure figcaption { font-size: 9px; }
+}
+
+/* "What are you working on?" stays on one line wherever the heading sits beside the text. */
+@media (min-width: 701px) {
+  .home-contact-inner { grid-template-columns: auto minmax(0, 360px); justify-content: space-between; }
+  .home-contact h2 { white-space: nowrap; font-size: clamp(30px, 3.5vw, 50px); }
+}
+/* "How we work": heading and step titles scaled down to sit closer to the short step text. */
+.home-approach #home-approach-heading { font-size: clamp(30px, 2.8vw, 40px); }
+.home-approach-steps h3 { font-size: 24px; }
+.home-approach-steps p { font-size: 15px; }
+/* Team diagram: a wider column and larger labels on tablet and desktop. */
+@media (min-width: 851px) {
+  .home-team { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); }
+  .home-team .who-visual { max-width: 760px; justify-self: end; }
+  .home-team .who-discipline { font-size: 15px; }
+  .home-team .who-discipline svg { width: 22px; height: 22px; }
+  .home-team .who-team-caption { font-size: 10.5px; }
 }
