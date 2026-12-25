@@ -155,9 +155,14 @@ section.container:is(.services-overview-hero, .service-detail-hero, .corporate-h
 .partner-join:hover .partner-join-button svg { transform: translateX(4px); }
 
 /* About Us opens directly with "Who we are" (no hero). */
-:root main.about-page .who { padding-top: 56px; }
+:root main.about-page .who { padding-top: 93px; }
+/* Heading sits the same distance below the menu as the Contact and References headings. */
+:root main.about-page .who > div:first-child { align-self: start; }
+@media (max-width: 1399px) { :root main.about-page .who { padding-top: 82px; } }
+@media (max-width: 1100px) { :root main.about-page .who { padding-top: 40px; } }
 .about-page .who .who-title { font-size: 35px; line-height: 1.12; font-weight: 600; margin-bottom: 13px; }
-@media (max-width: 850px) { .about-page .who .who-title { font-size: 28px; } :root main.about-page .who { padding-top: 36px; } }
+@media (max-width: 850px) { .about-page .who .who-title { font-size: 28px; } :root main.about-page .who { padding-top: 40px; } }
+@media (max-width: 580px) { :root main.about-page .who { padding-top: 29px; } }
 .home-page .about-experience .section-head h2 { font-size: 37px; max-width: none; }
 @media (max-width: 850px) { .home-page .about-experience .section-head h2 { font-size: 28px; } }
 :root main.about-page .who p { hyphens: manual; -webkit-hyphens: manual; text-align: justify; text-align-last: start; }

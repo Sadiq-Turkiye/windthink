@@ -48,4 +48,6 @@
   .about-page .who-discipline svg { width: 22px; height: 22px; }
   .about-page .who-team-caption { font-size: 10.5px; }
 }
+/* Wide screens: slide the diagram into the empty margin inside the drawing, so the outer boxes meet the page edge. */
+@media (min-width: 1101px) { .about-page .who-visual { transform: translateX(5%); } }
 @media (prefers-reduced-motion: reduce) { .who-connection, .who-discipline { transition: none; } }
