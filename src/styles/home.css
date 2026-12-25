@@ -218,3 +218,18 @@
 .home-service-explorer { border-top: 0; padding-top: 0; }
 .home-page .home-all-services { margin-top: 44px; }
 @media (max-width: 700px) { .home-page .home-all-services { margin-top: 24px; } }
+/* How we work: slightly larger steps for the longer descriptions. */
+@media (min-width: 701px) {
+  .home-approach.home-section { padding-block: 64px; }
+  .home-approach .home-section-heading { margin-bottom: 36px; }
+  .home-approach-steps { gap: 44px; }
+  .home-approach-steps li { padding-top: 26px; }
+  .home-approach-steps h3, .home-step-number { font-size: 27px; }
+  .home-page .home-approach-steps p { margin-top: 16px; font-size: 16px; line-height: 1.75; }
+}
+@media (min-width: 701px) and (max-width: 1279px) {
+  .home-approach-steps { gap: 28px; }
+  .home-approach-steps h3, .home-step-number { font-size: 24px; }
+  .home-page .home-approach-steps p { font-size: 15px; line-height: 1.7; }
+}
+@media (max-width: 1090px) { .home-approach-steps { grid-template-columns: 1fr; gap: 26px; } }
