@@ -236,15 +236,15 @@ const scenes = {
   'wind-measurement': () => <>
     <Turbine x={42} h={122} r={22} duration="9s" />
     <Turbine x={278} h={114} r={21} duration="10s" />
-    <path className="si-m" d="M151 60L72 150M157 60L236 150M151 100L104 150M157 100L204 150" />
-    <Lattice x={150} top={36} bottom={150} w={8} />
-    {[48, 82, 116].map(y => <g key={y}>
+    <path className="si-m" d="M151 76L84 150M157 76L224 150M151 106L112 150M157 106L196 150" />
+    <Lattice x={150} top={62} bottom={150} w={8} />
+    {[[70, 100], [96, 67], [122, 33]].map(([y, height]) => <g key={y}>
       <path className="si-s" d={`M158 ${y}H190`} />
       <path className="si-s thin" d={`M190 ${y}V${y - 6}M184 ${y - 6}H196`} />
       <path className="si-k" d={`M184 ${y - 6}a2.2 2.2 0 1 0 0 .1ZM196 ${y - 6}a2.2 2.2 0 1 0 0 .1Z`} />
-      <text className="si-text sm" x="200" y={y + 2}>{`${Math.round((150 - y) * .98)} m`}</text>
+      <text className="si-text sm" x="207" y={y + 2}>{`${height} m`}</text>
     </g>)}
-    {[64, 98].map(y => <g key={y}>
+    {[83, 109].map(y => <g key={y}>
       <path className="si-s" d={`M150 ${y}H122`} />
       <path className="si-s thin" d={`M122 ${y}V${y - 6}M110 ${y - 6}H130`} />
       <path className="si-k" d={`M110 ${y - 6}l4-2.5v5ZM130 ${y - 6}l4-3.5v7Z`} />
