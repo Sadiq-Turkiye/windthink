@@ -239,3 +239,6 @@ section.container:is(.services-overview-hero, .service-detail-hero, .corporate-h
   :root main.about-page .who { align-items: center; }
 }
 @media (min-width: 1101px) { :root main.about-page .who > div:first-child, :root main.about-page .who > .who-visual { align-self: center; } }
+/* Hero buttons: more breathing room under the text, the same on every page. */
+html:root main .page-hero-actions.page-hero-actions { margin-top: 36px; }
+html:root main .hero-aligned .page-hero-actions.page-hero-actions { margin-top: 16px; }
