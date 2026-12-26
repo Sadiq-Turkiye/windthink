@@ -240,3 +240,9 @@
 .home-page .home-metrics > div,
 .home-page .home-metrics > div:first-child,
 .home-page .home-metrics > div:nth-child(odd) { align-items: center; text-align: center; padding-left: 0; border-left: 0; }
+
+/* "Think Forward." at the same size as the inner-page headings ("Who We Are"). */
+.home-page .home-hero h1 { font-size: 56px; line-height: 1.08; letter-spacing: -.03em; margin-bottom: 20px; }
+@media (max-width: 1439px) { .home-page .home-hero h1 { font-size: 48px; } }
+@media (max-width: 1100px) { .home-page .home-hero h1 { font-size: 44px; } }
+@media (max-width: 580px) { .home-page .home-hero h1 { font-size: 40px; } }
