@@ -213,3 +213,16 @@
 .si-grid { display: none; }
 /* Service page hero drawing sits directly on the page: no grey panel or border. */
 main .service-detail-hero > .service-detail-image.is-illustration { background: none; border: 0; border-radius: 0; }
+/* Realistic water (spillway): blue water, a sheet running down the steps, foam and moving streaks. */
+.si-water-body { fill: #cfe0eb; }
+.si-water-sheet { fill: #a9c7db; fill-opacity: .92; stroke: #6f97b4; stroke-width: .7; stroke-linejoin: round; }
+.si-tailwater { fill: #b9d3e3; stroke: #6f97b4; stroke-width: .7; stroke-linejoin: round; }
+.si-ripple { fill: none; stroke: #6f97b4; stroke-width: .9; stroke-linecap: round; }
+.si-ripple.soft { stroke-width: .6; opacity: .6; }
+.si-foam { fill: #fff; opacity: .7; }
+.si-splash circle { fill: #fff; stroke: #8fb1c8; stroke-width: .5; }
+.si-stream { fill: none; stroke: #fff; stroke-width: .9; stroke-linecap: round; stroke-dasharray: 7 9; opacity: .85; animation: si-stream 1.2s linear infinite; }
+.si-ripple { animation: si-ripple 3s ease-in-out infinite alternate; }
+@keyframes si-stream { to { stroke-dashoffset: -32; } }
+@keyframes si-ripple { to { transform: translateX(3px); } }
+@media (prefers-reduced-motion: reduce) { .si-stream, .si-ripple { animation: none; } }

@@ -464,16 +464,27 @@ const scenes = {
   </>,
 
   spillway: () => {
+    // Water skims over the crest and runs down the steps as one sheet, with air trapped in each step
+    // corner, then plunges into a turbulent, foamy stilling basin.
     let steps = ''
     for (let i = 0; i < 9; i++) steps += `h12v9.4`
+    let underside = 'L220 148.6'
+    for (let i = 8; i >= 0; i--) underside += `L${124 + 12 * i} ${73.4 + 9.4 * i}L${124 + 12 * i} ${64 + 9.4 * i}L${112 + 12 * i} ${64 + 9.4 * i}`
+    const edge = x => 64 + (x - 124) * .783
+    const sheet = `M100 54.5C110 54 118 55 124 ${edge(124) - 7}L216 ${edge(216) - 7}Q222 ${edge(222) - 5} 226 143L224.5 148.6${underside}L112 60L100 60Z`
     return <>
-      <rect className="si-water" x="14" y="60" width="90" height="90" />
-      <path className="si-acc" d="M18 64c6-3 10 3 16 0s10 3 16 0 10 3 16 0 10 3 16 0 10 3 16 0" />
+      <rect className="si-water-body" x="14" y="54.5" width="86" height="95.5" />
+      <path className="si-ripple" d="M18 59c5-1.6 9 1.6 14 0s9 1.6 14 0 9 1.6 14 0 9 1.6 14 0 9 1.6 14 0" />
+      <path className="si-ripple soft" d="M22 72c5-1.4 9 1.4 14 0s9 1.4 14 0 9 1.4 14 0 9 1.4 14 0" />
       <path className="si-concrete" d={`M100 150V60H112V64${steps}H224V150Z`} />
-      {[0, 6, 12].map(o => <path key={o} className="si-acc-flow" d={`M${104 + o * .4} ${58 - o}L${236 + o * .8} ${140 - o * .9}`} />)}
-      <rect className="si-water" x="224" y="140" width="82" height="10" />
-      <path className="si-acc-flow" d="M234 136H296" />
-      <Arrow x={300} y={136} />
+      <path className="si-water-sheet" d={sheet} />
+      {range(8, i => <ellipse key={i} className="si-foam" cx={129 + 12 * i} cy={70.5 + 9.4 * i} rx="3.6" ry="1.8" />)}
+      {[2.6, 5].map(o => <path key={o} className="si-stream" d={`M126 ${edge(126) - o}L214 ${edge(214) - o}`} />)}
+      <path className="si-tailwater" d="M224 150V140C228 133 233 136 237 139S246 135 252 138 262 137 270 139 284 137.5 292 139 302 138 306 139V150Z" />
+      <path className="si-ripple" d="M256 140c4-1.3 7 1.3 11 0s7 1.3 11 0 7 1.3 11 0 7 1.3 11 0" />
+      <g className="si-splash">
+        {[[227, 139, 2.4], [232, 135.5, 1.8], [237, 138.5, 2], [242, 136, 1.4], [246, 139.5, 1.6], [229, 143.5, 1.5], [251, 141, 1.1]].map(([cx, cy, r]) => <circle key={cx + '-' + cy} cx={cx} cy={cy} r={r} />)}
+      </g>
       <text className="si-text sm" x="150" y="48">Stepped spillway</text>
       <rect className="si-soil" x="14" y="150" width="292" height="16" />
       <path className="si-s" d="M14 150H306" />
