@@ -100,7 +100,6 @@ export default function Home() {
         <h2 id="home-team-heading">One team.<br />A complete perspective.</h2>
         <p>We bring together wind resource, electrical, civil, structural, geotechnical and Financial expertise to turn complex project requirements into practical, coordinated solutions.</p>
         <p>From early assessment and design to technical review and delivery, we help developers, owners and lenders make informed decisions, with clear communication across every workstream.</p>
-        <HomeLink href="/about">Get to know WINDTHINK</HomeLink>
       </div>
       <WhoVisual />
     </section>
