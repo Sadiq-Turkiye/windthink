@@ -1,12 +1,6 @@
+import { useId } from 'react'
 // Line-drawn technical illustrations for the services pages (replace photographs).
 // Every scene uses a 320 x 180 canvas, the site palette and a short label naming the object shown.
-
-const GRID = (() => {
-  let d = ''
-  for (let x = 20; x < 320; x += 20) d += `M${x} 0V180`
-  for (let y = 20; y < 180; y += 20) d += `M0 ${y}H320`
-  return d
-})()
 
 const range = (n, f) => Array.from({ length: n }, (_, i) => f(i))
 
@@ -240,8 +234,8 @@ const scenes = {
   </>,
 
   'wind-measurement': () => <>
-    <Turbine x={40} h={48} r={16} duration="9s" />
-    <Turbine x={280} h={40} r={14} duration="10s" />
+    <Turbine x={42} h={122} r={22} duration="9s" />
+    <Turbine x={278} h={114} r={21} duration="10s" />
     <path className="si-m" d="M151 60L72 150M157 60L236 150M151 100L104 150M157 100L204 150" />
     <Lattice x={150} top={36} bottom={150} w={8} />
     {[48, 82, 116].map(y => <g key={y}>
@@ -977,10 +971,13 @@ export const SERVICE_ILLUSTRATION_LABELS = {
 }
 
 export default function ServiceIllustration({ image, label }) {
+  // A soft light behind the drawing gives it depth (no grid lines).
+  const glow = `si-glow-${useId().replace(/:/g, '')}`
   const Scene = scenes[image] || scenes.grid
   const caption = SERVICE_ILLUSTRATION_LABELS[image] || SERVICE_ILLUSTRATION_LABELS.grid
   return <svg className="si" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid meet" role="img" aria-label={label || caption}>
-    <path className="si-grid" d={GRID} />
+    <defs><radialGradient id={glow}><stop stopColor="#fff" /><stop offset=".55" stopColor="#fff" stopOpacity=".7" /><stop offset="1" stopColor="#fff" stopOpacity="0" /></radialGradient></defs>
+    <ellipse className="si-glow" cx="160" cy="88" rx="168" ry="92" fill={`url(#${glow})`} />
     <Scene />
   </svg>
 }

@@ -124,3 +124,6 @@ main .services-overview section.container.services-overview-hero > .service-obje
   .hs-scene .hs-draw path { animation: none; stroke-dashoffset: 0; }
   .hs-scene .hs-wind path { animation: none; opacity: .9; }
 }
+
+/* No grid lines behind the service models. */
+.services-overview .service-object-frame::before { display: none; }

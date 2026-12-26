@@ -210,3 +210,4 @@
 .service-feature .service-feature-cta { display: inline-flex; align-items: center; gap: 14px; margin-top: 26px; }
 .service-feature .service-feature-cta:hover, .service-feature .service-feature-cta:focus-visible { background: var(--fill-hover); border-color: var(--fill-hover); color: #fff; }
 @media (max-width: 580px) { .service-deliverables ul { font-size: 15px; } }
+.si-grid { display: none; }
