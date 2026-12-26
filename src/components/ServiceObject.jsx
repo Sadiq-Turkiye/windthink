@@ -401,16 +401,6 @@ function MetMast({ x, z, height = 104 }) {
   </g>
 }
 
-function Callout({ x, y, lx, ly, text, delay }) {
-  const width = text.length * 5.9 + 18, left = lx - (lx < x ? width : 0)
-  return <g className="hs-callout" style={{ '--d': delay }}>
-    <path d={`M${x} ${y}L${lx} ${ly}`} stroke="#8fa3bb" strokeWidth=".8" fill="none" />
-    <circle cx={x} cy={y} r="2.6" fill="#202344" stroke="#fff" strokeWidth="1.2" />
-    <rect x={left} y={ly - 10} width={width} height="20" rx="10" fill="#fff" stroke="#cad4e1" strokeWidth=".8" />
-    <text x={left + width / 2} y={ly + 3.4} textAnchor="middle" fontSize="9" fontWeight="600" letterSpacing=".8" fill="#424f68">{text.toUpperCase()}</text>
-  </g>
-}
-
 export function HeroScene({ label }) {
   const id = `wt-scene-${useId().replace(/:/g, '')}`
   const [motion, setMotion] = useState(false)
@@ -477,12 +467,6 @@ export function HeroScene({ label }) {
       {[0, 1.1].map(begin => <circle key={'s' + begin} r="2.6" className="hs-pulse" style={{ animationDelay: `${3.4 + begin}s` }}><animateMotion dur="2.2s" begin={`${3.4 + begin}s`} repeatCount="indefinite" path={solarRoute} /></circle>)}
     </g>}
 
-    <g className="hs-callouts">
-      <Callout x={turbines[1].bx} y={turbines[1].by - turbines[1].height} lx={250} ly={-24} text="Wind resource" delay="3.3s" />
-      <Callout x={P(78, 34, 14)[0]} y={P(78, 34, 14)[1]} lx={466} ly={376} text="Solar PV" delay="3.5s" />
-      <Callout x={P(-94, 35, 46)[0]} y={P(-94, 35, 46)[1]} lx={112} ly={226} text="Grid connection" delay="3.7s" />
-      <Callout x={P(-110, 100, -24)[0]} y={P(-110, 100, -24)[1]} lx={96} ly={318} text="Ground conditions" delay="3.9s" />
-    </g>
   </svg>
 }
 

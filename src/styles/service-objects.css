@@ -108,23 +108,19 @@ main .services-overview section.container.services-overview-hero > .service-obje
 .hs-scene .hs-draw path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: hs-draw 1s ease-out var(--d, 0s) forwards; }
 .hs-scene .hs-draw[stroke-dasharray] path { stroke-dasharray: none; stroke-dashoffset: 0; animation: so-fade .8s ease-out var(--d, 0s) both; }
 .hs-scene .hs-cable { stroke: #7fa1bd; stroke-width: 1.8; }
-.hs-scene .hs-wind path { stroke-dasharray: 46 34; stroke-width: .8; opacity: 0; animation: hs-wind-in 1s ease-out var(--d, 0s) forwards, hs-wind 4s linear infinite; }
+.hs-scene .hs-wind path { stroke: #6f8fae; stroke-dasharray: 52 30; stroke-width: 2; opacity: 0; animation: hs-wind-in 1s ease-out var(--d, 0s) forwards, hs-wind 4s linear infinite; }
 .hs-scene .hs-wind path:nth-child(2) { animation-duration: 1s, 5s; }
 .hs-scene .hs-wind path:nth-child(3) { animation-duration: 1s, 6s; }
 .hs-scene .hs-pulse { fill: #4f8fc0; filter: drop-shadow(0 0 3px #7fb6dd); opacity: 0; animation: so-fade .3s ease-out 3.2s forwards; }
-.hs-scene .hs-callout { opacity: 0; animation: hs-callout .6s cubic-bezier(.2, .8, .2, 1) var(--d, 0s) forwards; }
-.hs-scene .hs-callout text { font-family: Inter, Arial, sans-serif; }
 .hs-scene .so-rotor { animation: so-spin 12s linear infinite; }
 .hs-scene .so-etch { fill: none; stroke: #9fb0c3; stroke-width: .7; }
 .hs-scene .so-support { fill: none; stroke: #7d8fa6; stroke-width: 1.2; }
 .hs-scene .so-fin { stroke: #8a9bb0; stroke-width: 1; }
 @keyframes hs-draw { to { stroke-dashoffset: 0; } }
-@keyframes hs-wind-in { to { opacity: .55; } }
-@keyframes hs-wind { to { stroke-dashoffset: -80; } }
-@keyframes hs-callout { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-@media (max-width: 700px) { .hs-scene .hs-callouts { display: none; } }
+@keyframes hs-wind-in { to { opacity: .9; } }
+@keyframes hs-wind { to { stroke-dashoffset: -164; } }
 @media (prefers-reduced-motion: reduce) {
-  .hs-scene .hs-piece, .hs-scene .hs-rise, .hs-scene .hs-drop, .hs-scene .hs-grow, .hs-scene .so-rotor, .hs-scene .hs-callout { animation: none; opacity: 1; }
+  .hs-scene .hs-piece, .hs-scene .hs-rise, .hs-scene .hs-drop, .hs-scene .hs-grow, .hs-scene .so-rotor { animation: none; opacity: 1; }
   .hs-scene .hs-draw path { animation: none; stroke-dashoffset: 0; }
-  .hs-scene .hs-wind path { animation: none; opacity: .8; }
+  .hs-scene .hs-wind path { animation: none; opacity: .9; }
 }
