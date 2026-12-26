@@ -83,3 +83,6 @@
 
 /* Lifecycle band keeps its dark background on About Us. */
 .about-page > section.lifecycle.partner-lifecycle { background: var(--fill); }
+
+/* "From greenfield to ready-to-build": every description uses its full column, with balanced lines. */
+main .about-timeline p { max-width: none; text-align: left; hyphens: manual; text-wrap: balance; }
