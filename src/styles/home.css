@@ -246,3 +246,10 @@
 @media (max-width: 1439px) { .home-page .home-hero h1 { font-size: 48px; } }
 @media (max-width: 1100px) { .home-page .home-hero h1 { font-size: 44px; } }
 @media (max-width: 580px) { .home-page .home-hero h1 { font-size: 40px; } }
+
+/* Home hero: same heading weight as the other pages, and a shorter opening now the heading is smaller. */
+.home-page .home-hero h1 { font-weight: 600; letter-spacing: -.01em; }
+@media (min-width: 1151px) {
+  .home-hero { min-height: 0; padding-top: 72px; padding-bottom: 88px; }
+  .home-hero-model { height: 430px; }
+}

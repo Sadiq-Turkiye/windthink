@@ -193,3 +193,22 @@ section.container:is(.services-overview-hero, .service-detail-hero, .corporate-h
 @media (min-width: 1101px) and (max-width: 1399px) {
   main section.container.services-overview-hero { padding-top: 82px; padding-bottom: 51px; }
 }
+
+/* Every inner-page hero uses the About Us measurements on desktop: the heading starts at the same
+   height (93px below the header) and the section ends at the same line (394px visual area + 56px). */
+@media (min-width: 1101px) {
+  :root { --hero-visual-h: 394px; }
+  main .hero.hero-aligned,
+  main section.container:is(.services-overview-hero, .service-detail-hero, .corporate-hero) { padding-top: 93px; padding-bottom: 56px; align-items: start; }
+  main .hero.hero-aligned .hero-copy { min-height: var(--hero-visual-h); align-content: start; }
+  main .hero.hero-aligned.hero-references, main .hero.hero-aligned.contact-hero .hero-grid { align-items: start; }
+  main .hero.hero-aligned.hero-references .gw-counter, main .contact-hero-visual { align-self: center; }
+  main .hero.hero-aligned.contact-hero .hero-grid { min-height: var(--hero-visual-h); }
+}
+@media (min-width: 1101px) and (max-width: 1399px) {
+  main .hero.hero-aligned,
+  main section.container:is(.services-overview-hero, .service-detail-hero, .corporate-hero) { padding-top: 82px; padding-bottom: 51px; }
+}
+@media (min-width: 1101px) {
+  main .hero.hero-aligned.hero-references .hero-copy { grid-template-rows: none; min-height: var(--hero-visual-h); align-content: start; }
+}

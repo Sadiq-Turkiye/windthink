@@ -109,3 +109,6 @@ main .original-partner .partner-foot { flex-wrap: wrap; }
   .site-footer { padding-block: 36px; }
   .site-footer .footer-grid { row-gap: 32px; }
 }
+
+/* Short text in the narrow "Not sure where to start?" card reads better left-aligned (no wide word gaps). */
+main .services-overview .service-catalogue-grid .service-help p { text-align: left; hyphens: manual; }
