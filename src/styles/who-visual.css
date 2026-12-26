@@ -78,3 +78,7 @@
   .who-team-hub { width: 21%; }
   .who-discipline { width: 32%; }
 }
+/* Diagram centred in its column on Home and About Us. */
+@media (min-width: 851px) {
+  .about-page .who-visual, .home-page .home-team .who-visual { justify-self: center; transform: none; }
+}
