@@ -253,3 +253,18 @@
   .home-hero { min-height: 0; padding-top: 72px; padding-bottom: 88px; }
   .home-hero-model { height: 430px; }
 }
+
+/* Home hero text set like every other page hero: 56px heading, 20px subtitle and description,
+   the same spacing and colours, then the shared buttons. */
+.home-page .home-hero h1 { margin-bottom: 16px; }
+.home-page .home-hero .home-hero-intro { font-size: 20px; line-height: 1.5; font-weight: 500; color: var(--ink); margin: 0 0 6px; }
+.home-page .home-hero .home-hero-description { max-width: 560px; font-size: 20px; line-height: 1.5; color: #424f68; margin: 0 0 20px; text-align: justify; text-align-last: start; hyphens: manual; }
+.home-page .home-hero .home-hero-actions { margin-top: 0; }
+.home-page .home-hero .home-scroll { font-size: 11px; }
+@media (max-width: 580px) {
+  .home-page .home-hero .home-hero-intro, .home-page .home-hero .home-hero-description { font-size: 18px; }
+}
+.home-page .home-hero .home-hero-description { max-width: 620px; text-wrap: pretty; hyphens: auto; }
+@media (max-width: 580px) { .home-page .home-hero .home-hero-description { text-align: left; } }
+@media (min-width: 1440px) { .home-page .home-hero .home-hero-description { max-width: 700px; } }
+@media (min-width: 581px) and (max-width: 1439px) { .home-page .home-hero .home-hero-description { font-size: 18px; } }
