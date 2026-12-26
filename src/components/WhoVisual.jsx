@@ -4,16 +4,16 @@ import { Logo } from './Icons.jsx'
 import '../styles/who-visual.css'
 
 const DISCIPLINES = [
-  { id: 'wind', label: 'Wind assessment', Icon: Wind, x: 400, y: 50 },
-  { id: 'electrical', label: 'Electrical', Icon: Zap, x: 672, y: 132 },
-  { id: 'civil', label: 'Civil', Icon: Building2, x: 672, y: 318 },
-  { id: 'structural', label: 'PCV', Icon: Columns3, x: 400, y: 400 },
-  { id: 'geotechnical', label: 'Geotechnical', Icon: Layers, x: 128, y: 318 },
-  { id: 'financial', label: 'Financial', Icon: ChartNoAxesCombined, x: 128, y: 132 },
+  { id: 'wind', label: 'Wind assessment', Icon: Wind, x: 400, y: 42, href: '/services/wind-energy' },
+  { id: 'electrical', label: 'Electrical', Icon: Zap, x: 668, y: 132, href: '/services/electrical-engineering' },
+  { id: 'civil', label: 'Civil', Icon: Building2, x: 668, y: 318, href: '/services/civil-geotechnical' },
+  { id: 'structural', label: 'PCV', Icon: Columns3, x: 400, y: 408, href: '/services/project-contract-management' },
+  { id: 'geotechnical', label: 'Geotechnical', Icon: Layers, x: 132, y: 318, href: '/services/civil-geotechnical' },
+  { id: 'financial', label: 'Financial', Icon: ChartNoAxesCombined, x: 132, y: 132, href: '/services/lenders-engineering' },
 ]
 
 export default function WhoVisual() {
-  // Boxes only highlight while a mouse or pen is over them; they are labels, not controls, so nothing stays pressed.
+  // Each box links to its service page; it highlights while a mouse or pen is over it or it has keyboard focus.
   const [hovered, setHovered] = useState(null)
 
   return <div className="who-visual" role="group" aria-label="Engineering disciplines connected through WINDTHINK">
@@ -28,15 +28,18 @@ export default function WhoVisual() {
         <span className="who-team-caption">One connected team</span>
       </div>
       <ul className="who-discipline-list">
-        {DISCIPLINES.map(({ id, label, Icon, x, y }) => <li
+        {DISCIPLINES.map(({ id, label, Icon, x, y, href }) => <li
           key={id} data-discipline={id}
           className={`who-discipline${hovered === id ? ' is-active' : ''}`}
           style={{ left: `${x / 8}%`, top: `${y / 4.5}%` }}
           onPointerEnter={event => { if (event.pointerType !== 'touch') setHovered(id) }}
           onPointerLeave={() => setHovered(null)}
         >
-          <Icon aria-hidden="true" strokeWidth={1.6} />
-          <span>{label}</span>
+          <a className="who-discipline-link" href={href}
+            onFocus={() => setHovered(id)} onBlur={() => setHovered(null)}>
+            <Icon aria-hidden="true" strokeWidth={1.6} />
+            <span>{label}</span>
+          </a>
         </li>)}
       </ul>
     </div>
