@@ -219,3 +219,15 @@ section.container:is(.services-overview-hero, .service-detail-hero, .corporate-h
   main .hero.hero-aligned.hero-references .gw-counter { justify-self: center; align-self: center; position: relative; top: -9px; }
 }
 @media (min-width: 1101px) and (max-width: 1399px) { main .hero.hero-aligned.hero-references .gw-counter { top: -6px; } }
+
+/* Tighter heroes (less white space), still identical on every inner page:
+   48px below the header, 394px visual area, 40px before the next section. */
+@media (min-width: 1101px) {
+  :root { --hero-visual-h: 394px; }
+  main .hero.hero-aligned,
+  main section.container:is(.services-overview-hero, .service-detail-hero, .corporate-hero),
+  main .hero.hero-aligned.hero-references { padding-top: 48px; padding-bottom: 40px; }
+  :root main.about-page .who { padding-top: 48px; padding-bottom: 40px; }
+  main .services-overview section.container.services-overview-hero > .service-object-hero { height: var(--hero-visual-h); }
+  main .hero.hero-aligned.hero-references .gw-counter { top: 6px; }
+}
