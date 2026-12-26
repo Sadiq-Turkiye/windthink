@@ -5,7 +5,7 @@ import { CORPORATE_STATS } from '../data/corporate.js'
 import { OVERVIEW_STEPS } from '../data/services.js'
 import usePageMetadata from '../hooks/usePageMetadata.js'
 import useHomepageMotion from '../hooks/useHomepageMotion.js'
-import ServiceObject from './ServiceObject.jsx'
+import ServiceObject, { HeroScene } from './ServiceObject.jsx'
 import WhoVisual from './WhoVisual.jsx'
 import HeroActions from './HeroActions.jsx'
 import '../styles/home.css'
@@ -49,7 +49,7 @@ export default function Home() {
           secondary={{ label: "Let's talk", href: '/contact#contact' }} />
       </div>
       <figure className="home-hero-figure">
-        <div className="home-hero-model"><ServiceObject type="campus" label="Wind turbines, solar arrays and a transformer connected on a single engineering model" /></div>
+        <div className="home-hero-model"><HeroScene label="An engineering landscape: wind turbines and a measurement mast on a ridge, a solar farm and a substation, linked by cables on layered ground" /></div>
       </figure>
     </section>
 

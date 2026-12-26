@@ -1,4 +1,4 @@
-import { useId } from 'react'
+import { useEffect, useId, useState } from 'react'
 
 // A small, shared axonometric drawing system. All objects remain resolution-independent.
 const P = (x, z, y = 0) => [300 + (x - z) * .866, 260 + (x + z) * .5 - y]
@@ -379,6 +379,111 @@ const MODELS = {
   'due-diligence': ReviewModel, 'project-contract-management': ContractModel,
   'lenders-engineering': FinanceModel, 'owners-engineering': OwnerModel,
   campus: CampusModel,
+}
+
+// Home hero: a small engineering landscape that assembles like a puzzle, then comes to life.
+// Layered ground (civil and geotechnical), a wind ridge with a measurement mast, a solar farm and a
+// substation, linked by cables that carry energy pulses, with labels for each discipline.
+const ring = (cx, cz, r, y = 0) => sequence(37, i => P(cx + r * Math.cos(i * Math.PI / 18), cz + r * Math.sin(i * Math.PI / 18), y)).map((point, i) => `${i ? 'L' : 'M'}${point.map(v => v.toFixed(1)).join(',')}`).join('') + 'Z'
+const line = (...vertices) => vertices.map((vertex, i) => `${i ? 'L' : 'M'}${P(...vertex).map(v => v.toFixed(1)).join(',')}`).join('')
+
+function MetMast({ x, z, height = 104 }) {
+  const [bx, by] = P(x, z, 0), top = by - height
+  return <g className="hs-mast" fill="none" stroke="#6b7e98" strokeWidth="1" strokeLinecap="round">
+    <path d={`M${bx} ${by}V${top}`} strokeWidth="1.6" />
+    {sequence(7, i => <path key={i} d={`M${bx - 4} ${by - i * 14}L${bx + 4} ${by - i * 14 - 14}`} strokeWidth=".6" opacity=".7" />)}
+    {[0, 38].map(offset => <g key={offset}>
+      <path d={`M${bx} ${top + offset}h16m-16 0h-12`} />
+      <circle cx={bx + 16} cy={top + offset - 4} r="3" fill="#fff" />
+      <path d={`M${bx + 16} ${top + offset}v-1`} />
+    </g>)}
+    <path d={`M${bx} ${top}l-18 ${height * .62}M${bx} ${top}l18 ${height * .66}`} strokeWidth=".5" opacity=".55" />
+  </g>
+}
+
+function Callout({ x, y, lx, ly, text, delay }) {
+  const width = text.length * 5.9 + 18, left = lx - (lx < x ? width : 0)
+  return <g className="hs-callout" style={{ '--d': delay }}>
+    <path d={`M${x} ${y}L${lx} ${ly}`} stroke="#8fa3bb" strokeWidth=".8" fill="none" />
+    <circle cx={x} cy={y} r="2.6" fill="#202344" stroke="#fff" strokeWidth="1.2" />
+    <rect x={left} y={ly - 10} width={width} height="20" rx="10" fill="#fff" stroke="#cad4e1" strokeWidth=".8" />
+    <text x={left + width / 2} y={ly + 3.4} textAnchor="middle" fontSize="9" fontWeight="600" letterSpacing=".8" fill="#424f68">{text.toUpperCase()}</text>
+  </g>
+}
+
+export function HeroScene({ label }) {
+  const id = `wt-scene-${useId().replace(/:/g, '')}`
+  const [motion, setMotion] = useState(false)
+  useEffect(() => { setMotion(!window.matchMedia('(prefers-reduced-motion: reduce)').matches) }, [])
+  const turbines = [
+    { x: -138, z: -84, height: 112, radius: 45, d: '2.35s', spin: '-2s' },
+    { x: -30, z: -86, height: 142, radius: 55, d: '2.55s', spin: '-7s' },
+    { x: 78, z: -88, height: 108, radius: 43, d: '2.75s', spin: '-4s' },
+  ].map(t => { const [bx, by] = P(t.x, t.z, 0); return { ...t, bx, by } })
+  const solarCable = line([18, 52, 1], [-40, 52, 1], [-40, 40, 1], [-62, 40, 1])
+  const windCable = line([78, -88, 1], [78, -62, 1], [-138, -62, 1], [-138, -84, 1]) + line([-30, -86, 1], [-30, -62, 1]) + line([-90, -62, 1], [-90, 18, 1])
+  const windRoute = line([78, -88, 1], [78, -62, 1], [-90, -62, 1], [-90, 18, 1])
+  const solarRoute = line([18, 52, 1], [-40, 52, 1], [-40, 40, 1], [-62, 40, 1])
+  return <svg className="service-object hs-scene" viewBox="56 -44 488 480" role="img" aria-label={label} focusable="false">
+    <Materials id={id} />
+    <defs>
+      <radialGradient id={`${id}-sky`}><stop stopColor="#e6edf5" /><stop offset="1" stopColor="#e6edf5" stopOpacity="0" /></radialGradient>
+    </defs>
+    <circle className="hs-glow" cx="318" cy="118" r="190" fill={`url(#${id}-sky)`} />
+    <ellipse className="hs-piece hs-rise" style={{ '--d': '0s' }} cx="300" cy="338" rx="262" ry="112" fill={material(id, 'shadow')} />
+
+    <g className="hs-piece hs-rise" style={{ '--d': '0s' }}><Box id={id} x={-150} z={-100} w={300} d={200} y={-36} h={12} top="side" front="navy" side="navy" /></g>
+    <g className="hs-piece hs-rise" style={{ '--d': '.16s' }}><Box id={id} x={-150} z={-100} w={300} d={200} y={-24} h={12} top="side" front="side" side="side" /></g>
+    <g className="hs-piece hs-rise" style={{ '--d': '.32s' }}>
+      <Box id={id} x={-150} z={-100} w={300} d={200} y={-12} h={12} top="porcelain" front="porcelain" side="side" />
+      {sequence(11, i => <path key={i} className="so-etch" d={line([-138 + i * 27, 100, -14], [-138 + i * 27, 100, -10])} />)}
+    </g>
+
+    <g className="hs-draw" style={{ '--d': '.7s' }} fill="none" stroke="#b3c2d1" strokeWidth=".8">
+      {[14, 28, 42, 56].map(r => <path key={r} d={ring(-30, -40, r * 1.2)} pathLength="1" />)}
+    </g>
+    <g className="hs-draw" style={{ '--d': '.9s' }} fill="none" stroke="#c4d0dc" strokeWidth=".7">
+      {sequence(3, i => <path key={i} d={line([4, 8 + i * 30, 0], [146, 8 + i * 30, 0])} pathLength="1" />)}
+    </g>
+
+    {[{ z: 0, d: '1.05s' }, { z: 30, d: '1.25s' }, { z: 60, d: '1.45s' }].map(row => <g key={row.z} className="hs-piece hs-drop" style={{ '--d': row.d }}>
+      <SolarPanel id={id} x={20} z={row.z + 4} w={118} d={20} y={12} />
+    </g>)}
+
+    <g className="hs-draw" style={{ '--d': '1.75s' }} fill="none" stroke="#8fa3bb" strokeWidth=".8" strokeDasharray="3 3">
+      <path d={line([-142, 6, 0], [-52, 6, 0], [-52, 96, 0], [-142, 96, 0], [-142, 6, 0])} pathLength="1" />
+    </g>
+    <g className="hs-piece hs-drop" style={{ '--d': '1.85s' }}><Transformer id={id} x={-122} z={16} compact /></g>
+    <g className="hs-piece hs-drop" style={{ '--d': '2.05s' }}><Box id={id} x={-132} z={66} w={44} d={22} h={24} top="porcelain" front="silver" side="side" /></g>
+
+    <g className="hs-draw hs-cable" style={{ '--d': '2.15s' }} fill="none" strokeLinejoin="round" strokeLinecap="round">
+      <path d={windCable} pathLength="1" />
+      <path d={solarCable} pathLength="1" />
+    </g>
+
+    {turbines.map(t => <g key={t.x} className="hs-piece hs-grow" style={{ '--d': t.d }}>
+      <Turbine id={id} x={t.bx} y={t.by - t.height} height={t.height} radius={t.radius} delay={t.spin} />
+    </g>)}
+    <g className="hs-piece hs-grow" style={{ '--d': '2.95s' }}><MetMast x={140} z={-86} height={92} /></g>
+
+    <g className="hs-wind" style={{ '--d': '3.1s' }} fill="none" stroke="#9db4ca" strokeWidth="1" strokeLinecap="round">
+      <path d="M96 58C170 34 236 66 300 46S420 26 500 52" />
+      <path d="M110 92C186 70 250 98 318 80S436 64 508 88" opacity=".7" />
+      <path d="M140 22C206 4 262 30 326 14S430 0 488 18" opacity=".55" />
+    </g>
+
+    {motion && <g className="hs-pulses" style={{ '--d': '3.2s' }}>
+      {[0, 1.2].map(begin => <circle key={'w' + begin} r="2.6" className="hs-pulse" style={{ animationDelay: `${3.2 + begin}s` }}><animateMotion dur="2.4s" begin={`${3.2 + begin}s`} repeatCount="indefinite" path={windRoute} /></circle>)}
+      {[0, 1.1].map(begin => <circle key={'s' + begin} r="2.6" className="hs-pulse" style={{ animationDelay: `${3.4 + begin}s` }}><animateMotion dur="2.2s" begin={`${3.4 + begin}s`} repeatCount="indefinite" path={solarRoute} /></circle>)}
+    </g>}
+
+    <g className="hs-callouts">
+      <Callout x={turbines[1].bx} y={turbines[1].by - turbines[1].height} lx={250} ly={-24} text="Wind resource" delay="3.3s" />
+      <Callout x={P(78, 34, 14)[0]} y={P(78, 34, 14)[1]} lx={466} ly={376} text="Solar PV" delay="3.5s" />
+      <Callout x={P(-94, 35, 46)[0]} y={P(-94, 35, 46)[1]} lx={112} ly={226} text="Grid connection" delay="3.7s" />
+      <Callout x={P(-110, 100, -24)[0]} y={P(-110, 100, -24)[1]} lx={96} ly={318} text="Ground conditions" delay="3.9s" />
+    </g>
+  </svg>
 }
 
 export default function ServiceObject({ type, label }) {
