@@ -57,7 +57,6 @@ export default function Services() {
     <section className="container services-overview-hero">
       <div className="services-overview-copy">
         <h1>Our services</h1>
-        <p className="services-overview-subtitle">Expertise for every stage of your project.</p>
         <p className="services-overview-description">Renewable energy, engineering design and project consultancy from one multidisciplinary team.</p>
         <HeroActions className="service-detail-actions"
           primary={{ label: 'Explore our services', href: '#expertise' }}
