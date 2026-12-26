@@ -231,3 +231,11 @@ section.container:is(.services-overview-hero, .service-detail-hero, .corporate-h
   main .services-overview section.container.services-overview-hero > .service-object-hero { height: var(--hero-visual-h); }
   main .hero.hero-aligned.hero-references .gw-counter { top: 6px; }
 }
+/* Hero text sits vertically centred against the visual beside it. */
+@media (min-width: 1101px) {
+  main section.container:is(.services-overview-hero, .service-detail-hero, .corporate-hero) { align-items: center; }
+  main .hero.hero-aligned .hero-copy, main .hero.hero-aligned.hero-references .hero-copy { align-content: center; }
+  main .hero.hero-aligned.contact-hero .hero-grid { align-items: center; }
+  :root main.about-page .who { align-items: center; }
+}
+@media (min-width: 1101px) { :root main.about-page .who > div:first-child, :root main.about-page .who > .who-visual { align-self: center; } }
