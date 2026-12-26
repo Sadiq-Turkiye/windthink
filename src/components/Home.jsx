@@ -7,6 +7,7 @@ import usePageMetadata from '../hooks/usePageMetadata.js'
 import useHomepageMotion from '../hooks/useHomepageMotion.js'
 import ServiceObject from './ServiceObject.jsx'
 import WhoVisual from './WhoVisual.jsx'
+import HeroActions from './HeroActions.jsx'
 import '../styles/home.css'
 import '../styles/home-motion.css'
 
@@ -44,10 +45,9 @@ export default function Home() {
         <h1 id="home-heading">Think<br /><span>Forward.</span></h1>
         <p className="home-hero-intro">Clear thinking. Confident projects.</p>
         <p className="home-hero-description">Multidisciplinary engineering and consultancy for renewable energy. From the potential of a site to the detail that makes it work.</p>
-        <div className="home-actions">
-          <HomeLink href="#home-services" primary>Explore our expertise</HomeLink>
-          <HomeLink href="/contact#contact">Let's talk</HomeLink>
-        </div>
+        <HeroActions className="home-hero-actions"
+          primary={{ label: 'Explore our expertise', href: '#home-services' }}
+          secondary={{ label: "Let's talk", href: '/contact#contact' }} />
       </div>
       <figure className="home-hero-figure">
         <div className="home-hero-model"><ServiceObject type="campus" label="Wind turbines, solar arrays and a transformer connected on a single engineering model" /></div>
