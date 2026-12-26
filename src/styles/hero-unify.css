@@ -212,3 +212,10 @@ section.container:is(.services-overview-hero, .service-detail-hero, .corporate-h
 @media (min-width: 1101px) {
   main .hero.hero-aligned.hero-references .hero-copy { grid-template-rows: none; min-height: var(--hero-visual-h); align-content: start; }
 }
+/* References: the "+5 GW" counter sits in the exact middle of the empty space beside the text,
+   from the end of the text to the page edge, and from the header to the references panel. */
+@media (min-width: 1101px) {
+  main .hero.hero-aligned.hero-references { grid-template-columns: max-content minmax(0, 1fr); gap: 0; }
+  main .hero.hero-aligned.hero-references .gw-counter { justify-self: center; align-self: center; position: relative; top: -9px; }
+}
+@media (min-width: 1101px) and (max-width: 1399px) { main .hero.hero-aligned.hero-references .gw-counter { top: -6px; } }

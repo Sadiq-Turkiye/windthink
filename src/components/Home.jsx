@@ -1,5 +1,5 @@
 ﻿import { useRef, useState } from 'react'
-import { ArrowDown, ArrowRight, ArrowUpRight } from 'lucide-react'
+import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { HOME_CATEGORIES, homeMetadata } from '../data/home.js'
 import { CORPORATE_STATS } from '../data/corporate.js'
 import { OVERVIEW_STEPS } from '../data/services.js'
@@ -52,7 +52,6 @@ export default function Home() {
       <figure className="home-hero-figure">
         <div className="home-hero-model"><ServiceObject type="campus" label="Wind turbines, solar arrays and a transformer connected on a single engineering model" /></div>
       </figure>
-      <a className="home-scroll" href="#home-services"><ArrowDown size={17} aria-hidden="true" /> Discover WINDTHINK</a>
     </section>
 
     <section className="home-track-record" aria-label="Our project experience">
@@ -72,7 +71,6 @@ export default function Home() {
               <span className="home-category-number" aria-hidden="true">0{index + 1}</span><span>{category.name}</span><ArrowUpRight size={21} strokeWidth={1.4} aria-hidden="true" />
             </button>)}
           </div>
-          <HomeLink href="/services" className="home-all-services">View all services</HomeLink>
         </div>
         <div className="home-service-scenes">
           {HOME_CATEGORIES.map((category, index) => <div key={category.id} id={`wt-home-panel-${index}`} role="tabpanel" aria-labelledby={`wt-home-tab-${index}`} hidden={selected !== index} tabIndex={0} className="home-service-panel" data-scene={category.id}>

@@ -268,3 +268,5 @@
 @media (max-width: 580px) { .home-page .home-hero .home-hero-description { text-align: left; } }
 @media (min-width: 1440px) { .home-page .home-hero .home-hero-description { max-width: 700px; } }
 @media (min-width: 581px) and (max-width: 1439px) { .home-page .home-hero .home-hero-description { font-size: 18px; } }
+/* No scroll cue under the hero any more: even space above and below. */
+@media (min-width: 1151px) { .home-hero { padding-bottom: 72px; } }
