@@ -281,19 +281,19 @@ function OwnerModel({ id }) {
 }
 
 function CampusModel({ id }) {
-  return <Plinth id={id} terrain>
-    <g className="so-explode-guides" stroke="#8397b1" strokeDasharray="3 5" fill="none">
-      <path d="M215 210V302M353 200V323M282 240V340" />
-    </g>
+  // Assembles like a puzzle when it appears: the base, the solar panels, the transformer, the cable
+  // linking them, then the turbines rising. Pieces are drawn back to front; CSS delays set the order.
+  return <g className="so-campus">
+    <g className="so-piece so-piece-base"><Plinth id={id} terrain /></g>
     <g className="so-equipment-layer">
-      <Turbine id={id} x={229} y={114} height={139} radius={72} />
-      <Turbine id={id} x={311} y={139} height={89} radius={42} delay="-5s" />
-      <SolarPanel id={id} x={12} z={-64} w={101} d={35} y={20} />
-      <SolarPanel id={id} x={12} z={-17} w={101} d={35} y={20} />
-      <Transformer id={id} x={-55} z={35} compact />
-      <path className="so-cable so-animated" d={`M${P(-83, -1, 5)}L${P(-83, 70, 5)}L${P(112, 70, 5)}L${P(112, 36, 5)}`} />
+      <g className="so-piece so-piece-turbine so-piece-turbine-big"><Turbine id={id} x={229} y={114} height={139} radius={72} /></g>
+      <g className="so-piece so-piece-turbine so-piece-turbine-small"><Turbine id={id} x={311} y={139} height={89} radius={42} delay="-5s" /></g>
+      <g className="so-piece so-piece-panel so-piece-panel-back"><SolarPanel id={id} x={12} z={-64} w={101} d={35} y={20} /></g>
+      <g className="so-piece so-piece-panel so-piece-panel-front"><SolarPanel id={id} x={12} z={-17} w={101} d={35} y={20} /></g>
+      <g className="so-piece so-piece-transformer"><Transformer id={id} x={-55} z={35} compact /></g>
+      <g className="so-piece so-piece-cable"><path className="so-cable so-animated" d={`M${P(-83, -1, 5)}L${P(-83, 70, 5)}L${P(112, 70, 5)}L${P(112, 36, 5)}`} /></g>
     </g>
-  </Plinth>
+  </g>
 }
 
 // Reliability & asset integrity: wind-turbine models only (no grid equipment).

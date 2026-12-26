@@ -76,3 +76,26 @@
 /* Services hero: the illustration sits directly on the page, with no panel behind it. */
 main .services-overview section.container.services-overview-hero > .service-object-hero { background: none; border: 0; border-radius: 0; box-shadow: none; overflow: visible; }
 main .services-overview section.container.services-overview-hero > .service-object-hero::before { display: none; }
+
+/* Campus model (home and Services heroes): assembles like a puzzle.
+   The base rises into place, the solar panels drop in one after the other, the transformer lands,
+   the cable appears and energy starts flowing, then the turbines grow from the ground and start turning. */
+.so-campus .so-piece { animation: so-drop .75s cubic-bezier(.22, .9, .3, 1.18) both; }
+.so-campus .so-piece-base { animation: so-rise .8s cubic-bezier(.2, .8, .2, 1) both; }
+.so-campus .so-piece-panel-back { animation-delay: .45s; }
+.so-campus .so-piece-panel-front { animation-delay: .7s; }
+.so-campus .so-piece-transformer { animation-delay: 1s; }
+.so-campus .so-piece-cable { animation: so-fade .5s ease-out 1.4s both; }
+.so-campus .so-piece-turbine { transform-box: fill-box; transform-origin: 50% 100%; animation: so-grow .9s cubic-bezier(.2, .8, .2, 1) both; }
+.so-campus .so-piece-turbine-big { animation-delay: 1.6s; }
+.so-campus .so-piece-turbine-small { animation-delay: 1.85s; }
+/* Once assembled, the model comes to life gently: the rotors turn and energy flows along the cable. */
+.so-campus .so-rotor { animation: so-spin 14s linear infinite; }
+.so-campus .so-cable { animation: so-flow 1.4s linear infinite; }
+@keyframes so-drop { from { opacity: 0; transform: translateY(-56px); } 55% { opacity: 1; } to { opacity: 1; transform: none; } }
+@keyframes so-rise { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+@keyframes so-grow { from { opacity: 0; transform: scaleY(0); } 30% { opacity: 1; } to { opacity: 1; transform: none; } }
+@keyframes so-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes so-spin { to { transform: rotate(360deg); } }
+@keyframes so-flow { to { stroke-dashoffset: 10; } }
+@media (prefers-reduced-motion: reduce) { .so-campus .so-piece, .so-campus .so-rotor, .so-campus .so-cable { animation: none; } }
