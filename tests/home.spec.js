@@ -12,7 +12,7 @@ for (const [width, height] of [[1920, 1080], [1440, 900], [1024, 900], [768, 900
     page.on('response', response => { if (response.url().includes('/assets/') && response.status() >= 400) missing.push(response.url()) })
     await page.goto('/')
     await expect(page).toHaveTitle('WINDTHINK | Renewable Energy Engineering')
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('ThinkForward.')
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Think Forward.')
     await expect(page.getByRole('tab')).toHaveCount(HOME_CATEGORIES.length)
     await expect(page.locator('.home-service-explorer')).toBeVisible()
     await expect(page.locator('#home-services-heading')).toHaveText('Different disciplines. One clear direction.')

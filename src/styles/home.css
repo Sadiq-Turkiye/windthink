@@ -275,3 +275,6 @@
   .home-hero { padding-top: 40px; padding-bottom: 48px; }
   .home-hero-model { height: 400px; }
 }
+
+.home-page .home-hero h1 { white-space: nowrap; }
+.home-page .home-hero h1 { margin-bottom: 20px; }

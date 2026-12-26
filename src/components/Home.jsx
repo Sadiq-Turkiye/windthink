@@ -42,8 +42,7 @@ export default function Home() {
   return <article id="windthink-homepage" className="home-page" ref={root} data-motion={motion.running ? 'running' : 'paused'} data-reduced-motion={motion.reduced}>
     <section className="home-hero container" aria-labelledby="home-heading">
       <div className="home-hero-copy">
-        <h1 id="home-heading">Think<br /><span>Forward.</span></h1>
-        <p className="home-hero-intro">Clear thinking. Confident projects.</p>
+        <h1 id="home-heading">Think <span>Forward.</span></h1>
         <p className="home-hero-description">Multidisciplinary engineering and consultancy for renewable energy. From the potential of a site to the detail that makes it work.</p>
         <HeroActions className="home-hero-actions"
           primary={{ label: 'Explore our expertise', href: '#home-services' }}
