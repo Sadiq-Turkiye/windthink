@@ -50,3 +50,22 @@
 /* Wide screens: slide the diagram into the empty margin inside the drawing, so the outer boxes meet the page edge. */
 @media (min-width: 1101px) { .about-page .who-visual { transform: translateX(5%); } }
 @media (prefers-reduced-motion: reduce) { .who-connection, .who-discipline { transition: none; } }
+/* Smaller hub, larger discipline boxes. */
+.who-team-hub { width: 20%; gap: 9px; }
+.who-discipline { width: 29%; min-height: max(60px, 16%); border-radius: 13px; }
+@media (min-width: 851px) {
+  :is(.about-page, .home-team) .who-discipline { font-size: 16px; gap: 9px; }
+  :is(.about-page, .home-team) .who-discipline svg { width: 23px; height: 23px; }
+  :is(.about-page, .home-team) .who-team-caption { font-size: 9.5px; }
+}
+@container (max-width: 480px) {
+  .who-team-hub { width: 22%; }
+  .who-discipline { width: 31%; }
+  .who-team-caption { font-size: 8px; }
+}
+.who-team-caption { width: 100%; white-space: nowrap; letter-spacing: .04em; }
+@container (max-width: 480px) { .who-team-caption { white-space: normal; } }
+@container (max-width: 480px) {
+  :is(.about-page, .home-team) .who-diagram .who-discipline { font-size: 13px; }
+  :is(.about-page, .home-team) .who-diagram .who-discipline svg { width: 20px; height: 20px; }
+}

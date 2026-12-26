@@ -106,3 +106,9 @@
 /* Footer logo: a little smaller than the header one. */
 .site-footer .logo-mark { font-size: 31px; }
 @media (max-width: 700px) { .site-footer .logo-mark { font-size: 24px; } }
+
+/* Contact hero: the turbine drawing sits centred in the space beside the text. */
+@media (min-width: 1101px) {
+  .hero.hero-aligned.contact-hero .hero-grid { grid-template-columns: minmax(0, 720px) minmax(320px, 1fr); }
+  .contact-hero-visual { justify-content: center; }
+}
