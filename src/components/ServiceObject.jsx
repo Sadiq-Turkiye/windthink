@@ -121,9 +121,25 @@ function WindModel({ id }) {
   </Plinth>
 }
 
+function Sun({ cx, cy }) {
+  return <g className="so-sun">
+    <circle className="so-sun-glow" cx={cx} cy={cy} r="30" />
+    <g className="so-sun-rays" style={{ transformOrigin: `${cx}px ${cy}px` }}>
+      {sequence(12, i => <path key={i} transform={`rotate(${i * 30} ${cx} ${cy})`} d={`M${cx} ${cy - 21}v-7`} />)}
+    </g>
+    <circle className="so-sun-disc" cx={cx} cy={cy} r="13" />
+  </g>
+}
+
 function SolarModel({ id }) {
+  // The panels tilt toward +z (the lower left of the drawing), so the sun sits up on that side.
+  const targets = [[-56, -44], [57, -44], [-56, 10], [57, 10], [-56, 64], [57, 64]]
   return <Plinth id={id}>
+    <Sun cx={128} cy={52} />
     {[-64, -10, 44].map(z => [-107, 6].map(x => <SolarPanel key={`${x}-${z}`} id={id} x={x} z={z} w={101} d={40} />))}
+    <g className="so-sunbeams">
+      {targets.map(([x, z], i) => { const [tx, ty] = P(x, z, 28); return <path key={i} style={{ animationDelay: `${-i * .45}s` }} d={`M${128 + (tx - 128) * .16} ${52 + (ty - 52) * .16}L${tx} ${ty}`} /> })}
+    </g>
     <path className="so-cable so-animated" d={`M${P(118, -63, 6)}L${P(118, 80, 6)}L${P(-100, 80, 6)}`} />
   </Plinth>
 }
@@ -132,6 +148,7 @@ function ElectricalModel({ id }) {
   return <Plinth id={id}>
     <Pylon x={354} y={249} height={157} />
     <path className="so-etch" d="M317 171Q274 227 222 189M325 144Q283 209 249 207M391 171q20 60 53 84" />
+    <path className="so-power" d="M444 255Q411 231 391 171M317 171Q274 227 222 189M325 144Q283 209 249 207" />
     <Transformer id={id} x={-84} z={-6} />
     <Box id={id} x={63} z={13} w={34} d={34} h={48} front="porcelain" />
     <Bushing id={id} x={P(80, 30)[0]} y={P(80, 30, 48)[1]} height={36} />
@@ -140,11 +157,11 @@ function ElectricalModel({ id }) {
 
 function CivilModel({ id }) {
   return <Plinth id={id}>
-    <Box id={id} x={-104} z={-66} w={208} d={132} h={21} y={4} top="side" front="side" side="navy" />
-    <Box id={id} x={-104} z={-66} w={208} d={132} h={12} y={25} top="porcelain" front="porcelain" side="side" />
-    {[-56, 0, 56].map(x => <Box key={x} id={id} x={x - 5} z={37} y={-10} w={10} d={10} h={58} top="silver" front="silver" />)}
-    <Box id={id} x={-74} z={-47} y={37} w={148} d={94} h={14} top="porcelain" front="porcelain" />
-    <g className="so-model-float so-animated">
+    <g className="so-block" style={{ animationName: 'so-asm-0' }}><Box id={id} x={-104} z={-66} w={208} d={132} h={21} y={4} top="side" front="side" side="navy" /></g>
+    <g className="so-block" style={{ animationName: 'so-asm-1' }}><Box id={id} x={-104} z={-66} w={208} d={132} h={12} y={25} top="porcelain" front="porcelain" side="side" /></g>
+    {[-56, 0, 56].map((x, i) => <g key={x} className="so-block" style={{ animationName: `so-asm-${2 + i}` }}><Box id={id} x={x - 5} z={37} y={-10} w={10} d={10} h={58} top="silver" front="silver" /></g>)}
+    <g className="so-block" style={{ animationName: 'so-asm-5' }}><Box id={id} x={-74} z={-47} y={37} w={148} d={94} h={14} top="porcelain" front="porcelain" /></g>
+    <g className="so-block" style={{ animationName: 'so-asm-6' }}>
       <Box id={id} x={-41} z={-30} y={55} w={82} d={60} h={29} front="porcelain" />
       <path className="so-face" d="M280 177L286 83H314L320 177Q301 188 280 177Z" fill={material(id, 'silver')} stroke="#8394a9" strokeWidth=".8" />
       <ellipse className="so-face" cx="300" cy="83" rx="14" ry="5" fill={material(id, 'side')} stroke="#8292a7" strokeWidth=".8" />
@@ -186,8 +203,12 @@ function HydroModel({ id }) {
     <polygon className="so-face" points={points([P(-110, -4, 82), P(110, -4, 82), P(110, 54, 8), P(-110, 54, 8)])} fill={material(id, 'porcelain')} stroke="#8c9eaf" />
     {[-94, -38, 18, 74].map(x => <g key={x}>
       <polygon className="so-face" points={points([P(x, -4, 83), P(x + 30, -4, 83), P(x + 30, 55, 9), P(x, 55, 9)])} fill={material(id, 'water')} />
-      <path className="so-water-flow so-animated" d={`M${P(x + 15, -4, 83)}L${P(x + 15, 55, 9)}L${P(x + 15, 77, 8)}`} />
+      {[[.3, 0], [.55, -.6], [.8, -1.1]].map(([u, delay]) => <path key={u} className="so-water-flow so-animated" style={{ animationDelay: `${delay + x / 97}s` }} d={`M${P(x + 30 * u, -4, 83)}L${P(x + 30 * u, 55, 9)}L${P(x + 30 * u, 77, 8)}`} />)}
+      {[0, 1, 2].map(i => <ellipse key={i} className="so-foam" style={{ animationDelay: `${-i * .7 + x / 60}s` }} cx={P(x + 8 + i * 7, 64, 8)[0]} cy={P(x + 8 + i * 7, 64, 8)[1]} rx="4" ry="1.6" />)}
     </g>)}
+    <g className="so-ripples">
+      {[[-80, -52, 0], [-10, -36, -1.6], [52, -58, -3.1], [-44, -24, -4.4]].map(([x, z, delay]) => <path key={x} style={{ animationDelay: `${delay}s` }} d={`M${P(x, z, 66)}q9 -3 18 0t18 0`} />)}
+    </g>
     <Box id={id} x={-119} z={-13} y={83} w={238} d={11} h={8} top="porcelain" front="porcelain" />
     <path className="so-etch" d={`M${P(-110, -8, 101)}L${P(110, -8, 101)}`} />
     {sequence(12, i => <path key={i} className="so-etch" d={`M${P(-110 + i * 20, -8, 90)}v-11`} />)}
@@ -209,7 +230,8 @@ function Document({ id, x = 170, y = 80, kind = 'review' }) {
     </g> : <g>
       {[63, 88, 113, 138].map((cy, i) => <g key={cy}>
         <rect className="so-face" x="28" y={cy - 8} width="11" height="11" fill="#edf3f7" stroke="#8396ad" strokeWidth=".8" />
-        <path className="so-ink" d={`M30 ${cy - 3}l3 3 6 -7M49 ${cy - 5}H${i % 2 ? 119 : 142}`} />
+        <path className="so-ink so-tick" style={{ '--i': i }} pathLength="1" d={`M30 ${cy - 3}l3 3 6 -7`} />
+        <path className="so-ink" d={`M49 ${cy - 5}H${i % 2 ? 119 : 142}`} />
       </g>)}
     </g>}
     <path d="M139 0H168V29Z" fill="#e0e8f1" stroke="#a1b0c2" strokeWidth=".6" />
@@ -220,13 +242,13 @@ function ReviewModel({ id }) {
   return <>
     <ellipse className="so-ground-shadow" cx="300" cy="325" rx="185" ry="48" fill={material(id, 'shadow')} />
     <g className="so-model-float so-animated"><Document id={id} x={191} y={86} /></g>
-    <g transform="translate(366 226) rotate(-32)">
+    <g className="so-scan"><g transform="translate(366 226) rotate(-32)">
       <rect className="so-face" x="-7" y="32" width="15" height="83" rx="6" fill={material(id, 'navy')} stroke="#59718f" />
       <circle className="so-face" r="49" fill={material(id, 'silver')} stroke="#7d92ac" strokeWidth="1.4" />
       <circle className="so-lens" r="39" fill="#d1e3ed" fillOpacity=".6" stroke="#f4f9fc" strokeWidth="3" />
       <path d="M-25 -14A29 29 0 0 1 15 -26" fill="none" stroke="white" strokeWidth="3" strokeLinecap="round" />
       <path className="so-ink" d="m-15 3 10 10 22 -26" strokeWidth="2.5" fill="none" />
-    </g>
+    </g></g>
   </>
 }
 
@@ -240,22 +262,22 @@ function ContractModel({ id }) {
       <g className="so-etch">{sequence(7, i => <path key={i} d={`M${88 + i * 24} 46V154`} />)}{sequence(4, i => <path key={i} d={`M20 ${57 + i * 26}H251`} />)}</g>
       {[0, 1, 2, 3].map(i => <g key={i}>
         <path className="so-etch" d={`M22 ${66 + i * 26}H65`} strokeWidth="3" />
-        <rect className="so-face" x={82 + i * 35} y={59 + i * 26} width={80 - i * 8} height="13" rx="3" fill={material(id, i % 2 ? 'side' : 'navy')} />
+        <rect className="so-face so-bar" style={{ '--i': i }} x={82 + i * 35} y={59 + i * 26} width={80 - i * 8} height="13" rx="3" fill={material(id, i % 2 ? 'side' : 'navy')} />
         <circle cx={162 + i * 27} cy={65 + i * 26} r="3" fill="#e6f3fa" stroke="#8399b1" />
       </g>)}
     </g>
     <g transform="translate(340 259) rotate(-20)">
       <rect className="so-face" width="96" height="60" rx="7" fill={material(id, 'navy')} stroke="#5f7692" />
-      <path d="m24 31 13 12 32 -28" fill="none" stroke="#e7eff6" strokeWidth="3" />
+      <path className="so-badge-tick" pathLength="1" d="m24 31 13 12 32 -28" fill="none" stroke="#e7eff6" strokeWidth="3" />
     </g>
   </>
 }
 
 function FinanceModel({ id }) {
   return <Plinth id={id}>
-    {[-87, -34, 19, 72].map((x, i) => <Box key={x} id={id} x={x} z={-15} w={30} d={41} y={4} h={42 + i * 35} top="porcelain" front={i === 3 ? 'navy' : 'side'} side="navy" />)}
-    <path className="so-ink" d={`M${P(-72, -20, 65)}L${P(-19, -20, 98)}L${P(34, -20, 133)}L${P(87, -20, 170)}`} fill="none" strokeWidth="2" />
-    {sequence(4, i => <circle key={i} className="so-face" cx={P(-72 + i * 53, -20)[0]} cy={P(-72 + i * 53, -20, 65 + i * 35)[1]} r="4" fill="#f5f8fb" stroke="#577390" strokeWidth="1.5" />)}
+    {[-87, -34, 19, 72].map((x, i) => <g key={x} className="so-grow-bar" style={{ '--i': i }}><Box id={id} x={x} z={-15} w={30} d={41} y={4} h={42 + i * 35} top="porcelain" front={i === 3 ? 'navy' : 'side'} side="navy" /></g>)}
+    <path className="so-ink so-trend" pathLength="1" d={`M${P(-72, -20, 65)}L${P(-19, -20, 98)}L${P(34, -20, 133)}L${P(87, -20, 170)}`} fill="none" strokeWidth="2" />
+    {sequence(4, i => <circle key={i} style={{ '--i': i }} className="so-face so-trend-dot" cx={P(-72 + i * 53, -20)[0]} cy={P(-72 + i * 53, -20, 65 + i * 35)[1]} r="4" fill="#f5f8fb" stroke="#577390" strokeWidth="1.5" />)}
     <g transform="translate(211 275) rotate(27)">
       <rect className="so-face" x="3" y="4" width="87" height="58" rx="3" fill={material(id, 'side')} />
       <rect className="so-face" width="87" height="58" rx="3" fill={material(id, 'porcelain')} stroke="#9caec1" />
@@ -314,7 +336,7 @@ function Dashboard({ id, x, y, w = 150, h = 100 }) {
 function ReliabilityModel({ id }) {
   return <Plinth id={id} terrain>
     <Turbine id={id} x={216} y={104} height={176} radius={78} />
-    <path className="so-etch" d="M232 98Q280 82 316 134" strokeDasharray="3 5" />
+    <path className="so-etch so-data-link" d="M232 98Q280 82 316 134" strokeDasharray="3 5" />
     <g className="so-model-float so-animated"><Dashboard id={id} x={300} y={150} w={146} h={96} /></g>
   </Plinth>
 }
@@ -323,11 +345,11 @@ function Gear({ cx, cy, r, teeth, id }) {
   const step = Math.PI * 2 / teeth
   const d = 'M' + sequence(teeth, i => {
     const a = i * step
-    return [[r - 4, a], [r, a + step * .2], [r, a + step * .5], [r - 4, a + step * .7]].map(([rr, t]) => `${(cx + Math.cos(t) * rr).toFixed(1)} ${(cy + Math.sin(t) * rr * .58).toFixed(1)}`).join('L')
+    return [[r - 4, a], [r, a + step * .2], [r, a + step * .5], [r - 4, a + step * .7]].map(([rr, t]) => `${(Math.cos(t) * rr).toFixed(1)} ${(Math.sin(t) * rr).toFixed(1)}`).join('L')
   }).join('L') + 'Z'
-  return <g>
-    <path d={d} fill={material(id, 'silver')} stroke="#7d8fa6" strokeWidth=".8" />
-    <ellipse cx={cx} cy={cy} rx={r * .35} ry={r * .2} fill={material(id, 'navy')} />
+  return <g transform={`translate(${cx} ${cy}) scale(1 .58)`}>
+    <g className="so-gear"><path d={d} fill={material(id, 'silver')} stroke="#7d8fa6" strokeWidth=".8" vectorEffect="non-scaling-stroke" /></g>
+    <circle r={r * .35} fill={material(id, 'navy')} />
   </g>
 }
 
@@ -348,12 +370,12 @@ function IntegrityModel({ id }) {
     <Box id={id} x={-22} z={-22} y={4} w={52} d={44} h={44} top="porcelain" front="silver" side="side" />
     <Gear id={id} cx={P(4, 0, 48)[0]} cy={P(4, 0, 48)[1]} r={20} teeth={16} />
     <Box id={id} x={40} z={-14} y={4} w={18} d={28} h={34} top="porcelain" front="porcelain" side="navy" />
-    <g transform={`translate(${P(20, 40, 20)[0] + 38} ${P(20, 40, 20)[1] + 22}) rotate(-32) scale(.55)`}>
+    <g className="so-scan so-scan-small"><g transform={`translate(${P(20, 40, 20)[0] + 38} ${P(20, 40, 20)[1] + 22}) rotate(-32) scale(.55)`}>
       <rect className="so-face" x="-7" y="32" width="15" height="83" rx="6" fill={material(id, 'navy')} stroke="#59718f" />
       <circle className="so-face" r="49" fill={material(id, 'silver')} stroke="#7d92ac" strokeWidth="1.4" />
       <circle className="so-lens" r="39" fill="#d1e3ed" fillOpacity=".6" stroke="#f4f9fc" strokeWidth="3" />
       <path d="M-25 -14A29 29 0 0 1 15 -26" fill="none" stroke="white" strokeWidth="3" strokeLinecap="round" />
-    </g>
+    </g></g>
   </Plinth>
 }
 

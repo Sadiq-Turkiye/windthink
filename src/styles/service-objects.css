@@ -127,3 +127,70 @@ main .services-overview section.container.services-overview-hero > .service-obje
 
 /* No grid lines behind the service models. */
 .services-overview .service-object-frame::before { display: none; }
+
+/* Service models come to life, each in a way that fits what it shows. Calm, continuous motion. */
+:where(.service-object) .so-rotor { animation: so-spin 10s linear infinite; }
+:where(.service-object) .so-model-float { animation: so-float 6s ease-in-out infinite; }
+:where(.service-object) .so-air { animation: so-air 3.4s linear infinite; }
+:where(.service-object) .so-air path:nth-child(even) { animation: so-air 4.6s linear infinite; }
+:where(.service-object) .so-cable { animation: so-cable 1.4s linear infinite; }
+@keyframes so-float { 50% { transform: translateY(-6px); } }
+@keyframes so-air { to { stroke-dashoffset: -95; } }
+@keyframes so-cable { to { stroke-dashoffset: -10; } }
+/* Solar: the sun glows and its light travels down onto the panels. */
+.so-sun-glow { fill: #fbe7b0; opacity: .45; transform-box: fill-box; transform-origin: center; animation: so-sun-glow 4s ease-in-out infinite; }
+.so-sun-disc { fill: #fdeec4; stroke: #e2b85c; stroke-width: 1.3; }
+.so-sun-rays { fill: none; stroke: #e2b85c; stroke-width: 1.5; stroke-linecap: round; animation: so-spin 40s linear infinite; }
+.so-sunbeams path { fill: none; stroke: #eac46e; stroke-width: 1.3; stroke-linecap: round; stroke-dasharray: 5 13; opacity: .75; animation: so-beam 2.2s linear infinite; }
+@keyframes so-sun-glow { 50% { opacity: .75; transform: scale(1.12); } }
+@keyframes so-beam { to { stroke-dashoffset: -18; } }
+/* Electrical: current runs along the conductors. */
+.so-power { fill: none; stroke: #4f8fc0; stroke-width: 1.8; stroke-linecap: round; stroke-dasharray: 2 24; animation: so-power 1.9s linear infinite; filter: drop-shadow(0 0 2px #8cc0e3); }
+@keyframes so-power { to { stroke-dashoffset: -26; } }
+/* Civil: the blocks assemble like a puzzle, one on top of the other, then start again. */
+:where(.service-object) .so-block { animation: 12s cubic-bezier(.3, .8, .3, 1) infinite both; }
+@keyframes so-asm-0 { 0% { opacity: 0; transform: translateY(-38px); } 6.67%, 88% { opacity: 1; transform: none; } 95%, 100% { opacity: 0; transform: none; } }
+@keyframes so-asm-1 { 0%, 5.83% { opacity: 0; transform: translateY(-38px); } 12.5%, 88% { opacity: 1; transform: none; } 95%, 100% { opacity: 0; transform: none; } }
+@keyframes so-asm-2 { 0%, 10.83% { opacity: 0; transform: translateY(-38px); } 17.5%, 88% { opacity: 1; transform: none; } 95%, 100% { opacity: 0; transform: none; } }
+@keyframes so-asm-3 { 0%, 12.92% { opacity: 0; transform: translateY(-38px); } 19.58%, 88% { opacity: 1; transform: none; } 95%, 100% { opacity: 0; transform: none; } }
+@keyframes so-asm-4 { 0%, 15.0% { opacity: 0; transform: translateY(-38px); } 21.67%, 88% { opacity: 1; transform: none; } 95%, 100% { opacity: 0; transform: none; } }
+@keyframes so-asm-5 { 0%, 20.0% { opacity: 0; transform: translateY(-38px); } 26.67%, 88% { opacity: 1; transform: none; } 95%, 100% { opacity: 0; transform: none; } }
+@keyframes so-asm-6 { 0%, 25.83% { opacity: 0; transform: translateY(-38px); } 32.5%, 88% { opacity: 1; transform: none; } 95%, 100% { opacity: 0; transform: none; } }
+/* Hydro: water runs down the chutes at slightly different speeds, foams at the toe and ripples on the reservoir. */
+:where(.service-object) .so-water-flow { animation: so-water 1.1s linear infinite; }
+:where(.service-object) .so-water-flow:nth-of-type(2n) { animation-duration: 1.35s; opacity: .7; }
+:where(.service-object) .so-water-flow:nth-of-type(3n) { animation-duration: .95s; opacity: .55; stroke-width: 1.1; }
+.so-foam { fill: #f4fafc; opacity: .6; transform-box: fill-box; transform-origin: center; animation: so-foam 2.1s ease-in-out infinite; }
+.so-ripples path { fill: none; stroke: #eef7fa; stroke-width: 1.2; stroke-linecap: round; opacity: 0; animation: so-ripple 6s ease-in-out infinite; }
+@keyframes so-water { to { stroke-dashoffset: -20; } }
+@keyframes so-foam { 50% { opacity: .95; transform: scale(1.35, 1.2); } }
+@keyframes so-ripple { 0% { opacity: 0; transform: translateX(-6px); } 40% { opacity: .9; } 100% { opacity: 0; transform: translateX(10px); } }
+/* Due diligence and asset integrity: the magnifier moves over the work and zooms in and out. */
+.so-scan { transform-box: fill-box; transform-origin: 35% 35%; animation: so-scan 10s ease-in-out infinite; }
+.so-scan-small { animation-name: so-scan-small; animation-duration: 8s; }
+@keyframes so-scan { 0%, 100% { transform: none; } 30% { transform: translate(-72px, -58px) scale(1.12); } 62% { transform: translate(-36px, -118px) scale(.94); } }
+@keyframes so-scan-small { 0%, 100% { transform: none; } 45% { transform: translate(-26px, -12px) scale(1.12); } }
+.so-gear { animation: so-spin 9s linear infinite; }
+/* Contract management: the programme bars fill in and the approval is ticked. */
+.so-bar { transform-box: fill-box; transform-origin: 0 50%; animation: so-bar 9s cubic-bezier(.3, .7, .3, 1) calc(var(--i) * .45s) infinite both; }
+.so-badge-tick { stroke-dasharray: 1; animation: so-badge 9s ease-out infinite both; }
+@keyframes so-bar { 0% { transform: scaleX(0); opacity: 1; } 14%, 86% { transform: none; opacity: 1; } 95%, 100% { transform: none; opacity: 0; } }
+@keyframes so-badge { 0%, 28% { stroke-dashoffset: 1; } 36%, 88% { stroke-dashoffset: 0; } 96%, 100% { stroke-dashoffset: 1; } }
+/* Lender's: the bars grow one after another, then the trend line draws through them. */
+.so-grow-bar { transform-box: fill-box; transform-origin: 50% 100%; animation: so-bar-up 10s cubic-bezier(.3, .8, .3, 1) calc(var(--i) * .35s) infinite both; }
+.so-trend { stroke-dasharray: 1; animation: so-trend 10s ease-out infinite both; }
+.so-trend-dot { opacity: 0; animation: so-dot 10s ease-out calc(1.8s + var(--i) * .25s) infinite both; }
+@keyframes so-bar-up { 0% { transform: scaleY(.04); opacity: 0; } 4% { opacity: 1; } 12%, 86% { transform: none; opacity: 1; } 95% { opacity: 1; } 99%, 100% { transform: scaleY(.04); opacity: 0; } }
+@keyframes so-trend { 0%, 18% { stroke-dashoffset: 1; } 32%, 86% { stroke-dashoffset: 0; opacity: 1; } 95%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes so-dot { 0% { opacity: 0; } 6%, 68% { opacity: 1; } 76%, 100% { opacity: 0; } }
+/* Checklists: the boxes are ticked one by one. */
+.so-tick { stroke-dasharray: 1; animation: so-tick 8s ease-out calc(var(--i) * .6s) infinite both; }
+@keyframes so-tick { 0%, 4% { stroke-dashoffset: 1; } 12%, 80% { stroke-dashoffset: 0; } 92%, 100% { stroke-dashoffset: 1; } }
+/* Reliability: data travels from the turbine to the dashboard. */
+.so-data-link { animation: so-data 1s linear infinite; }
+@keyframes so-data { to { stroke-dashoffset: -8; } }
+@media (prefers-reduced-motion: reduce) {
+  :where(.service-object) :is(.so-rotor, .so-model-float, .so-air, .so-air path, .so-cable, .so-block, .so-water-flow, .so-foam, .so-scan, .so-gear, .so-bar, .so-badge-tick, .so-grow-bar, .so-trend, .so-trend-dot, .so-tick, .so-data-link, .so-power, .so-sunbeams path, .so-sun-glow, .so-sun-rays) { animation: none !important; }
+  .so-trend-dot { opacity: 1; }
+  .so-ripples path { animation: none; opacity: .6; }
+}
