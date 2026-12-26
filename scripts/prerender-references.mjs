@@ -92,11 +92,30 @@ ${(entry.css || []).map(css => '<link rel="stylesheet" href="/' + escape(css) + 
     if (route !== '/') await writeFile(path.join(root, 'dist', route + '.html'), html)
   }
   // Give the remaining public routes real entry files on static hosts.
-  for (const route of ['about', 'contact', ...LEGAL_PAGES.map(page => page.id)]) {
-    const directory = path.join(root, 'dist', route)
+  // Each gets its own title, description, canonical link and sharing preview, so search engines and
+  // LinkedIn see the right page without running JavaScript.
+  const shareImage = new URL('/assets/home/turbine-hero-1600.webp', origin).href
+  const shellPages = [
+    { route: 'about', title: 'About Us | WINDTHINK', description: 'WINDTHINK is a multidisciplinary engineering and consultancy team for energy projects, combining wind resource, electrical, civil, structural, geotechnical and financial expertise from greenfield to ready-to-build.' },
+    { route: 'contact', title: 'Contact Us | WINDTHINK', description: 'Talk to WINDTHINK about your renewable energy project. Visit our İstanbul office, call +90 212 497 09 82 or email info@wind-think.com.' },
+    ...LEGAL_PAGES.map(page => ({ route: page.id, title: page.title + ' | WINDTHINK', description: page.title + ' for the WINDTHINK website: how we handle your information and the terms for using this site.' })),
+  ]
+  for (const page of shellPages) {
+    const url = new URL('/' + page.route, origin).href
+    const head = `<title>${escape(page.title)}</title>
+<meta name="description" content="${escape(page.description)}">
+<link rel="canonical" href="${escape(url)}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="${escape(page.title)}">
+<meta property="og:description" content="${escape(page.description)}">
+<meta property="og:url" content="${escape(url)}">
+<meta property="og:image" content="${escape(shareImage)}">
+<meta name="twitter:card" content="summary_large_image">`
+    const html = appShell.replace(/<title>[\s\S]*?<\/title>/, () => head)
+    const directory = path.join(root, 'dist', page.route)
     await mkdir(directory, { recursive: true })
-    await writeFile(path.join(directory, 'index.html'), appShell)
-    await writeFile(path.join(root, 'dist', route + '.html'), appShell)
+    await writeFile(path.join(directory, 'index.html'), html)
+    await writeFile(path.join(root, 'dist', page.route + '.html'), html)
   }
   // Retired service URLs: a static page that forwards to the replacement service.
   for (const [from, to] of Object.entries(SERVICE_REDIRECTS)) {
@@ -108,6 +127,7 @@ ${(entry.css || []).map(css => '<link rel="stylesheet" href="/' + escape(css) + 
     await writeFile(path.join(root, 'dist', 'services', from + '.html'), html)
   }
   const urls = ['/', '/about', '/corporate', '/services', '/references', '/contact', ...LEGAL_PAGES.map(legalPath), ...PROJECTS.map(projectPath), ...SERVICE_PAGES.map(servicePath)]
+  await writeFile(path.join(root, 'dist/robots.txt'), 'User-agent: *\nAllow: /\n\nSitemap: ' + new URL('/sitemap.xml', origin).href + '\n')
   await writeFile(path.join(root, 'dist/sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + urls.map(url => '<url><loc>' + escape(new URL(url, origin).href) + '</loc></url>').join('') + '</urlset>')
   console.log('Pre-rendered References and ' + PROJECTS.length + ' project pages, with metadata and sitemap.')
   console.log('Pre-rendered the Services overview and ' + SERVICE_PAGES.length + ' service detail pages.')

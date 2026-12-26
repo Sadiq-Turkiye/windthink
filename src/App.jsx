@@ -1,10 +1,11 @@
-import { useEffect, useRef, useState } from 'react'
+import { Suspense, lazy, useEffect, useRef, useState } from 'react'
 import { ArrowRight, X } from 'lucide-react'
 import { ArrowUpRight, Logo } from './components/Icons.jsx'
 import Header from './components/Header.jsx'
 import Footer from './components/Footer.jsx'
 import QuickContact from './components/QuickContact.jsx'
-import WorldMap from './components/WorldMap.jsx'
+// The project map carries the world outline data (~250 KB), so it loads only when About Us is shown.
+const WorldMap = lazy(() => import('./components/WorldMap.jsx'))
 import ContactHero from './components/Hero.jsx'
 import ContactSection from './components/ContactSection.jsx'
 import MapSection from './components/MapSection.jsx'
@@ -48,7 +49,7 @@ function Hero({ page }) {
 function About() { return <>
   <section className="container who" id="who"><div><h1 className="who-title">Who We Are</h1><p>WIND THINK is a multidisciplinary engineering and consultancy service provider specialising in energy projects. Our goal is to be a trusted, one-stop engineering partner, delivering comprehensive solutions across the entire project lifecycle.</p><p>We combine wind resource assessment, electrical, civil, structural, geotechnical and financial expertise to transform complex requirements into practical, reliable and economically viable solutions.</p><p>Through engineering excellence, innovation and technical expertise, we help our clients minimise risks, optimise project performance and deliver sustainable energy solutions worldwide.</p></div><WhoVisual /></section>
   <AboutTimeline />
-  <WorldMap />
+  <Suspense fallback={<section className="project-footprint" id="project-footprint" aria-busy="true" style={{ minHeight: 640 }} />}><WorldMap /></Suspense>
   <PartnerGrid />
 </> }
 function PartnerGrid() {
