@@ -189,7 +189,7 @@
   .home-team .who-visual { max-width: 760px; justify-self: end; }
   .home-team .who-discipline { font-size: 16px; }
   .home-team .who-discipline svg { width: 23px; height: 23px; }
-  .home-team .who-team-caption { font-size: 9.5px; }
+  .home-team .who-team-caption { font-size: 8px; letter-spacing: .03em; }
 }
 .home-contact h2:last-child { margin-bottom: 0; }
 /* Team copy: justified so both edges of each paragraph line up. */

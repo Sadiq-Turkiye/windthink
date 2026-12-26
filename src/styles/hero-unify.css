@@ -173,3 +173,14 @@ section.container:is(.services-overview-hero, .service-detail-hero, .corporate-h
 :root main.about-page .who p { hyphens: manual; -webkit-hyphens: manual; text-align: justify; text-align-last: start; }
 /* Phones: narrow lines leave wide gaps when justified, so align left. */
 @media (max-width: 580px) { :root main.about-page .who p { text-align: left; } }
+
+/* References hero: the "+5 GW" counter, larger and centred in the space beside the heading. */
+@media (min-width: 1101px) {
+  .hero.hero-aligned.hero-references { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .hero.hero-aligned.hero-references .gw-counter { justify-self: center; --gw-size: 150px; gap: 20px; }
+  .hero.hero-aligned.hero-references .gw-steps { max-width: 300px; gap: 8px; }
+  .hero.hero-aligned.hero-references .gw-steps span { height: 5px; }
+}
+@media (min-width: 1101px) and (max-width: 1439px) { .hero.hero-aligned.hero-references .gw-counter { --gw-size: 124px; } }
+@media (max-width: 1100px) { .gw-counter { --gw-size: 96px; } }
+@media (max-width: 580px) { .gw-counter { --gw-size: 80px; } }

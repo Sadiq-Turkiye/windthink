@@ -69,3 +69,12 @@
   :is(.about-page, .home-team) .who-diagram .who-discipline { font-size: 13px; }
   :is(.about-page, .home-team) .who-diagram .who-discipline svg { width: 20px; height: 20px; }
 }
+/* Smaller hub, wider boxes. */
+.who-team-hub { width: 18%; gap: 7px; }
+.who-team-hub .logo-mark { width: 80%; }
+.who-discipline { width: 31%; }
+@media (min-width: 851px) { :is(.about-page, .home-team) .who-team-caption { font-size: 8px; letter-spacing: .03em; } }
+@container (max-width: 480px) {
+  .who-team-hub { width: 21%; }
+  .who-discipline { width: 32%; }
+}
