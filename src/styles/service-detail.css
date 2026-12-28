@@ -226,3 +226,6 @@ main .service-detail-hero > .service-detail-image.is-illustration { background: 
 @keyframes si-stream { to { stroke-dashoffset: -32; } }
 @keyframes si-ripple { to { transform: translateX(3px); } }
 @media (prefers-reduced-motion: reduce) { .si-stream, .si-ripple { animation: none; } }
+
+/* Shadows on the ground plane (solar rows, city buildings). */
+.si-shade { fill: #cfd8e2; }

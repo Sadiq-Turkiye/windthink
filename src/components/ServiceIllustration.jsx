@@ -10,14 +10,15 @@ function Ground({ y = 150, x1 = 14, x2 = 306 }) {
   return <g><path className="si-m" d={ticks} /><path className="si-s" d={`M${x1} ${y}H${x2}`} /></g>
 }
 
-function Turbine({ x, y = 150, h = 90, r = 30, duration }) {
+function Turbine({ x, y = 150, h = 90, r = 30, duration, angle = 0, still = false }) {
+  // `still` parks the rotor (for example during maintenance) at `angle` degrees.
   const top = y - h
   return <g>
     <path className="si-w" d={`M${x - 3} ${y}L${x - 1.4} ${top}H${x + 1.4}L${x + 3} ${y}Z`} />
     <rect className="si-w" x={x - 3} y={top - 3.5} width="10" height="5" rx="1.5" />
     <g transform={`translate(${x} ${top - 1})`}>
-      <g className="si-spin" style={duration ? { animationDuration: duration } : undefined}>
-        {[0, 120, 240].map(a => <path key={a} className="si-w" transform={`rotate(${a})`} d={`M0 0C2.6 ${-r * .25} 2 ${-r * .75} 0 ${-r}C-1 ${-r * .7} -1.4 ${-r * .3} 0 0Z`} />)}
+      <g className={still ? undefined : 'si-spin'} style={duration && !still ? { animationDuration: duration } : undefined}>
+        {[0, 120, 240].map(a => <path key={a} className="si-w" transform={`rotate(${a + angle})`} d={`M0 0C2.6 ${-r * .25} 2 ${-r * .75} 0 ${-r}C-1 ${-r * .7} -1.4 ${-r * .3} 0 0Z`} />)}
       </g>
       <circle className="si-w" r="2.4" />
     </g>
@@ -77,6 +78,52 @@ function pylon(x, base, h) {
   return { node, points: tips.map(([tx, ty]) => [tx, ty + drop]) }
 }
 
+// Transmission tower seen side-on, looking across the line: the cross-arms point toward the viewer,
+// so the three phase levels hang one above the other, with the earth wire on the peak.
+function sidePylon(x, base, h) {
+  const lw = t => h * (.1 * (1 - t) + .022 * t)
+  const yAt = t => base - h * t
+  const levels = [0, .16, .32, .46, .6, .72, .84, .94, 1]
+  const d = levels.map((t, i) => `${i ? 'L' : 'M'}${x - lw(t)} ${yAt(t)}`).join('') + [...levels].reverse().map(t => `L${x + lw(t)} ${yAt(t)}`).join('') + 'Z'
+  let brace = ''
+  for (let i = 0; i < levels.length - 1; i++) {
+    const a = levels[i], b = levels[i + 1]
+    brace += `M${x - lw(a)} ${yAt(a)}L${x + lw(b)} ${yAt(b)}M${x + lw(a)} ${yAt(a)}L${x - lw(b)} ${yAt(b)}`
+  }
+  const arms = [.62, .76, .9]
+  const arm = arms.map(t => { const y = yAt(t), r = lw(t) + h * .045; return `M${x - r} ${y}H${x + r}M${x - r} ${y}L${x - lw(t)} ${y - h * .03}M${x + r} ${y}L${x + lw(t)} ${y - h * .03}` }).join('')
+  const strings = arms.map(t => [x, yAt(t) + 1])
+  const points = strings.map(([sx, sy]) => [sx, sy + 9])
+  const peak = [x, yAt(1) - h * .05]
+  const node = <g>
+    <path className="si-s thin" d={brace} />
+    <path className="si-s" d={d} />
+    <path className="si-s thin" d={arm} />
+    <path className="si-s thin" d={`M${x - lw(1)} ${yAt(1)}L${x} ${peak[1]}L${x + lw(1)} ${yAt(1)}`} />
+    {strings.map(([sx, sy]) => <Insulator key={sy} x={sx} y={sy} n={4} gap={2.6} rx={2.4} />)}
+  </g>
+  return { node, points, peak }
+}
+
+// Side view of a PV module on its frame: low edge at (x, y), rising to the right at `tilt` degrees,
+// so the glass faces up and to the left.
+function TiltPanel({ x, y, len = 48, tilt = 27, ground = 150 }) {
+  const t = tilt * Math.PI / 180, c = Math.cos(t), s = Math.sin(t)
+  const at = k => [x + len * c * k, y - len * s * k]
+  const nx = s * 3.4, ny = c * 3.4, f = v => v.toFixed(1)
+  const [hx, hy] = at(1)
+  const cells = range(5, i => { const [px, py] = at((i + 1) / 6); return `M${f(px)} ${f(py)}l${f(nx)} ${f(ny)}` }).join('')
+  const [fx, fy] = at(.18), [rx, ry] = at(.82)
+  return <g>
+    <path className="si-s thin" d={`M${f(fx + nx)} ${f(fy + ny)}V${ground}M${f(rx + nx)} ${f(ry + ny)}V${ground}M${f(fx + nx)} ${ground - 3}L${f(rx + nx)} ${f(ry + ny + 8)}`} />
+    <path className="si-panel" d={`M${x} ${y}L${f(hx)} ${f(hy)}L${f(hx + nx)} ${f(hy + ny)}L${f(x + nx)} ${f(y + ny)}Z`} />
+    <path className="si-cell" d={cells} />
+  </g>
+}
+
+// A steel support stand for substation equipment.
+const Stand = ({ x, w, top }) => <path className="si-s thin" d={`M${x - w / 2 + 2} 150V${top}M${x + w / 2 - 2} 150V${top}M${x - w / 2} ${top}H${x + w / 2}M${x - w / 2 + 2} ${(150 + top) / 2}L${x + w / 2 - 2} ${top + 2}`} />
+
 const span = (a, b, sag = 10) => `M${a[0]} ${a[1]}Q${(a[0] + b[0]) / 2} ${Math.max(a[1], b[1]) + sag} ${b[0]} ${b[1]}`
 
 function PanelRow({ x1, x2, y, dx = 8, dy = 22, n = 8, legs = 8 }) {
@@ -107,10 +154,11 @@ const Sun = ({ x, y, r = 10 }) => <g>
   }).join('')} />
 </g>
 
-function Transformer({ x, y, w = 60, h = 44 }) {
+function Transformer({ x, y, w = 60, h = 44, phases = [.22, .5, .78] }) {
+  // `phases`: where the HV bushings sit along the tank (one in a side elevation, three from the front).
   let fins = ''
   for (let i = 1; i < 6; i++) fins += `M${x - 14 + i * 2.6} ${y + 6}V${y + h - 6}`
-  const bushings = [x + w * .22, x + w * .5, x + w * .78]
+  const bushings = phases.map(k => x + w * k)
   return <g>
     <rect className="si-w" x={x - 14} y={y + 6} width="14" height={h - 12} />
     <path className="si-s thin" d={fins} />
@@ -167,17 +215,31 @@ const scenes = {
   </>,
 
   'electrical-substation': () => <>
-    <Lattice x={30} top={60} bottom={150} w={8} />
-    <Lattice x={112} top={60} bottom={150} w={8} />
-    <LatticeH x1={30} x2={120} y={54} h={6} />
-    {[56, 75, 94].map(x => <Insulator key={x} x={x} y={62} n={4} />)}
-    {[[56, 194], [75, 214], [94, 234]].map(([a, b]) => <path key={a} className="si-s thin" d={`M${a} 72Q${(a + b) / 2} 96 ${b} 64`} />)}
-    <Transformer x={182} y={104} w={64} h={46} />
-    <Insulator x={278} y={70} n={12} gap={3.4} />
-    <rect className="si-w" x="268" y="112" width="20" height="38" rx="1.5" />
-    <path className="si-s thin" d="M272 120H284M272 126H284" />
-    <path className="si-s thin" d="M246 116Q262 96 278 70" />
+    {/* Side elevation of one bay: the line ends on strain insulators at the gantry, then runs through a
+        disconnector, a circuit breaker and a current transformer into the transformer bushing. */}
+    <Lattice x={40} top={46} bottom={150} w={8} />
+    <path className="si-s" d="M38 46H50" />
+    <path className="si-s thin" d="M14 45Q18 49 21 51" />
+    <path className="si-s thin" d="M40 51H23" />
+    {range(5, i => <ellipse key={i} className="si-w thin" cx={36.5 - i * 3.2} cy="51" rx="1.1" ry="3.2" />)}
+    <path className="si-s thin" d="M22 52C22 70 56 66 78 92" />
+    <Stand x={86} w={26} top={116} />
+    {[78, 94].map(x => <Insulator key={x} x={x} y={94} n={7} gap={3.1} rx={2.6} />)}
+    <path className="si-s" d="M78 92H94" />
+    <path className="si-s thin" d="M94 92Q110 80 122 76" />
+    <Stand x={128} w={20} top={120} />
+    <rect className="si-w" x="121" y="106" width="14" height="14" rx="1.5" />
+    <Insulator x={128} y={80} n={9} gap={2.9} rx={2.8} />
+    <rect className="si-w" x="122" y="72" width="12" height="7" rx="1.5" />
+    <path className="si-s thin" d="M134 76Q148 74 160 80" />
+    <Stand x={166} w={16} top={122} />
+    <Insulator x={166} y={88} n={11} gap={3} rx={2.6} />
+    <ellipse className="si-w" cx="166" cy="83" rx="6.5" ry="4.5" />
+    <path className="si-s thin" d="M172.5 83Q196 70 216 73" />
+    <Transformer x={200} y={104} w={62} h={46} phases={[.26]} />
+    <path className="si-m" d="M274 150V126M290 150V126M304 150V126M274 126H306M274 150L290 126M290 150L304 128M274 126L290 150M290 126L304 148" />
     <Ground />
+    {[['Gantry', 30], ['Disconnector', 70], ['Breaker', 118], ['CT', 162], ['Transformer', 212], ['Fence', 280]].map(([t, x]) => <text key={t} className="si-text sm" x={x} y="168">{t}</text>)}
   </>,
 
   'collection-grid': () => <>
@@ -189,8 +251,8 @@ const scenes = {
     {[[164, 148], [176, 148], [170, 138]].map(([x, y]) => <g key={x + '' + y}><circle className="si-w" cx={x} cy={y} r="5" /><circle className="si-k" cx={x} cy={y} r="2" /></g>)}
     <Turbine x={58} y={96} h={60} r={20} />
     <Turbine x={262} y={96} h={60} r={20} duration="8s" />
-    <path className="si-acc-flow" d="M58 96V108H128" />
-    <path className="si-acc-flow" d="M262 96V108H212" />
+    <path className="si-acc-flow" d="M58 96V146H159" />
+    <path className="si-acc-flow" d="M262 96V146H181" />
     <path className="si-s" d="M14 96H306" />
     <path className="si-m" d="M226 96V156M222 96H230M222 156H230" />
     <text className="si-text sm" x="234" y="130">1.2 m</text>
@@ -198,13 +260,19 @@ const scenes = {
   </>,
 
   'overhead-lines': () => {
-    const a = pylon(56, 150, 104), b = pylon(176, 140, 74), c = pylon(270, 132, 52)
+    // Looking across the line: each tower carries three phase conductors on insulator strings and an
+    // earth wire on its peak; every conductor sags naturally between neighbouring towers.
+    const towers = [sidePylon(52, 150, 112), sidePylon(164, 146, 104), sidePylon(274, 142, 96)]
     return <>
-      <path className="si-hill" d="M14 150C70 140 120 142 176 140S250 128 306 130V150Z" />
-      {a.node}{b.node}{c.node}
-      {a.points.map((p, i) => <path key={'ab' + i} className="si-s thin" d={span(p, b.points[i], 12)} />)}
-      {b.points.map((p, i) => <path key={'bc' + i} className="si-s thin" d={span(p, c.points[i], 8)} />)}
-      
+      <path className="si-hill" d="M14 150C70 150 120 147 164 146S250 141 306 141V150Z" />
+      {towers.map((t, i) => <g key={i}>{t.node}</g>)}
+      {towers.slice(1).map((t, i) => <g key={i}>
+        {towers[i].points.map((p, k) => <path key={k} className="si-s thin" d={span(p, t.points[k], 13)} />)}
+        <path className="si-m" d={span(towers[i].peak, t.peak, 9)} />
+      </g>)}
+      {towers[0].points.map((p, k) => <path key={'l' + k} className="si-s thin" d={span([14, p[1] + 6], p, 3)} />)}
+      {towers[2].points.map((p, k) => <path key={'r' + k} className="si-s thin" d={span(p, [306, p[1] + 5], 3)} />)}
+      <path className="si-m" d={`${span([14, towers[0].peak[1] + 4], towers[0].peak, 2)}${span(towers[2].peak, [306, towers[2].peak[1] + 4], 2)}`} />
       <Ground />
     </>
   },
@@ -278,49 +346,73 @@ const scenes = {
     <text className="si-text sm" x="66" y="126">Wind vane</text>
   </>,
 
-  'wind-layout': () => <>
-    <g transform="rotate(-14 165 100)">
-      {[[132, 58], [100, 44], [70, 31], [40, 18]].map(([rx, ry], i) => <ellipse key={i} className={i === 3 ? 'si-l' : 'si-contour'} cx="165" cy="100" rx={rx} ry={ry} />)}
-    </g>
-    {[[78, 118], [122, 106], [166, 96], [210, 86], [254, 76]].map(([x, y], i) => <g key={i}>
-      <path className="si-wake" d={`M${x} ${y - 5}L${x + 42} ${y - 12}V${y + 12}L${x} ${y + 5}Z`} />
-      <path className="si-s" d={`M${x} ${y - 6}V${y + 6}`} />
-      <circle className="si-k" cx={x} cy={y} r="2.6" />
-      <text className="si-text sm" x={x - 8} y={y - 10}>T0{i + 1}</text>
-    </g>)}
-    <path className="si-acc" d="M22 100H52" />
-    <Arrow x={56} y={100} />
-    <text className="si-text sm" x="18" y="92">Wind</text>
-    <g transform="translate(290 44)">
-      <path className="si-k" d="M0-12L5 4L0 1L-5 4Z" />
-      <text className="si-text sm" x="-3" y="15">N</text>
-    </g>
-    <path className="si-s thin" d="M20 160H70M20 156V164M45 158V162M70 156V164" />
-    <text className="si-text sm" x="76" y="163">500 m</text>
-  </>,
+  'wind-layout': () => {
+    // Two rows run across the prevailing wind (from the west) along the ridge; the second row is
+    // staggered and about eight rotor diameters downwind, so no turbine stands in another's wake.
+    const turbines = [[110, 36], [114, 70], [116, 104], [112, 138], [224, 53], [228, 87], [226, 121]]
+    return <>
+      <g transform="rotate(-84 118 88)">
+        {[[118, 64], [92, 48], [66, 32], [40, 14]].map(([rx, ry], i) => <ellipse key={i} className={i === 3 ? 'si-l' : 'si-contour'} cx="118" cy="88" rx={rx} ry={ry} />)}
+      </g>
+      {turbines.map(([x, y], i) => <g key={i}>
+        <path className="si-wake" d={`M${x} ${y - 6}L${x + 60} ${y - 12}V${y + 12}L${x} ${y + 6}Z`} />
+        <path className="si-s" d={`M${x} ${y - 7}V${y + 7}`} />
+        <circle className="si-k" cx={x} cy={y} r="2.6" />
+        <text className="si-text sm" x={x - 22} y={y + 2}>T0{i + 1}</text>
+      </g>)}
+      <path className="si-acc" d="M20 90H50" />
+      <Arrow x={54} y={90} />
+      <text className="si-text sm" x="18" y="82">Wind</text>
+      <g transform="translate(296 30)">
+        <path className="si-k" d="M0-12L5 4L0 1L-5 4Z" />
+        <text className="si-text sm" x="-3" y="15">N</text>
+      </g>
+      <path className="si-s thin" d="M20 166H70M20 162V170M45 164V168M70 162V170" />
+      <text className="si-text sm" x="76" y="169">500 m</text>
+    </>
+  },
 
-  'solar-array': () => <>
-    <path className="si-hill" d="M14 96C60 70 100 80 140 74S230 58 306 80V100H14Z" />
-    <Sun x={270} y={40} r={10} />
-    <PanelRow x1={96} x2={262} y={96} dx={6} dy={13} n={12} legs={4} />
-    <PanelRow x1={64} x2={270} y={122} dx={8} dy={19} n={12} legs={5} />
-    <PanelRow x1={26} x2={278} y={154} dx={10} dy={25} n={12} legs={6} />
-  </>,
+  'solar-array': () => {
+    // Side view: sunlight arrives from the upper left, every row tilts up toward it, and each row's
+    // shadow falls behind it. The rows are spaced so a shadow never reaches the next row.
+    const rows = [56, 138, 220], len = 52, tilt = 27, low = 136
+    const c = Math.cos(tilt * Math.PI / 180), s = Math.sin(tilt * Math.PI / 180)
+    const ray = [.64, .77]
+    return <>
+      <rect className="si-soil" x="14" y="150" width="292" height="12" />
+      {rows.map(x => <path key={'s' + x} className="si-shade" d={`M${x + 12} 150H${x + 78}L${x + 84} 162H${x + 18}Z`} />)}
+      <Sun x={38} y={34} r={10} />
+      {rows.map(x => {
+        const mx = x + len * c * .5, my = low - len * s * .5
+        return <path key={'r' + x} className="si-acc-flow" d={`M${(mx - ray[0] * 86).toFixed(1)} ${(my - ray[1] * 86).toFixed(1)}L${(mx - ray[0] * 8).toFixed(1)} ${(my - ray[1] * 8).toFixed(1)}`} />
+      })}
+      {rows.map(x => <TiltPanel key={x} x={x} y={low} len={len} tilt={tilt} />)}
+      <path className="si-s" d="M14 150H306" />
+      <path className="si-m" d="M14 162H306" />
+    </>
+  },
 
   'solar-measurement': () => <>
-    <Sun x={40} y={44} r={10} />
-    <path className="si-acc-flow" d="M54 52L88 60M54 58L88 70" />
-    <PanelRow x1={188} x2={290} y={142} dx={14} dy={44} n={6} legs={8} />
+    {/* The panel tilts toward the sun; one pyranometer lies flat (global horizontal irradiance), the
+        other sits at the panel's tilt (plane of array). */}
+    <Sun x={38} y={40} r={10} />
+    <path className="si-acc-flow" d="M52 50L84 60M52 47L142 58M54 56L214 104" />
+    <TiltPanel x={196} y={134} len={96} tilt={27} />
     <path className="si-s" d="M120 54V150" />
-    <path className="si-s" d="M90 68H150" />
-    {[90, 150].map(x => <g key={x}>
-      <ellipse className="si-w" cx={x} cy="66" rx="9" ry="2.6" />
-      <path className="si-w" d={`M${x - 5} 64A5 5 0 0 1 ${x + 5} 64Z`} />
-    </g>)}
+    <path className="si-s" d="M90 68H152" />
+    <g>
+      <ellipse className="si-w" cx="90" cy="66" rx="9" ry="2.6" />
+      <path className="si-w" d="M85 64A5 5 0 0 1 95 64Z" />
+    </g>
+    <g transform="rotate(-27 150 66)">
+      <ellipse className="si-w" cx="150" cy="66" rx="9" ry="2.6" />
+      <path className="si-w" d="M145 64A5 5 0 0 1 155 64Z" />
+    </g>
     {range(5, i => <ellipse key={i} className="si-w thin" cx="120" cy={92 + i * 3.4} rx={7 - i * .4} ry="1.6" />)}
     <rect className="si-w" x="108" y="116" width="24" height="18" rx="1.5" />
     <rect className="si-l" x="112" y="120" width="16" height="6" />
-    <text className="si-text sm" x="60" y="86">Pyranometer</text>
+    <text className="si-text sm" x="62" y="80">Horizontal</text>
+    <text className="si-text sm" x="148" y="80">Plane of array</text>
     <text className="si-text sm" x="132" y="99">Temp.</text>
     <text className="si-text sm" x="136" y="128">Logger</text>
     <Ground />
@@ -347,7 +439,7 @@ const scenes = {
     <circle className="si-s" cx="110" cy="92" r="11" />
     <path className="si-m" d={range(8, i => { const a = i * Math.PI / 4; return `M${110 + Math.cos(a) * 11} ${92 + Math.sin(a) * 11}L${110 + Math.cos(a) * 36} ${92 + Math.sin(a) * 36}` }).join('')} />
     <path className="si-s thin" d="M74 48H146M74 44V52M146 44V52" />
-    <text className="si-text sm" x="98" y="44">Ø 22 m</text>
+    <text className="si-text sm" x="98" y="44">Ø 20 m</text>
     {range(5, i => <g key={i}>
       <path className="si-acc" d={`M168 ${60 + i * 14}l3 3 5-6`} />
       <path className="si-m" d={`M182 ${60 + i * 14}H${238 - (i % 2) * 14}`} />
@@ -376,18 +468,23 @@ const scenes = {
 
   foundations: () => <>
     <rect className="si-soil" x="14" y="104" width="292" height="62" />
-    <path className="si-backfill" d="M84 104H138V112L84 132ZM182 104H236V132L182 112Z" />
+    {/* The excavation is backfilled over the slab up to ground level; dashed lines mark its sides. */}
+    <path className="si-dots" d={range(10, i => `M${92 + (i % 5) * 10 + (i > 4 ? 5 : 0)} ${i > 4 ? 118 : 110}h.1M${186 + (i % 5) * 10 + (i > 4 ? 5 : 0)} ${i > 4 ? 118 : 110}h.1`).join('')} />
+    <path className="si-m dash" d="M62 104L76 148M258 104L244 148" />
     <path className="si-concrete" d="M76 148H244V134L182 112V96H138V112L76 134Z" />
     <path className="si-dots k" d={range(19, i => `M${84 + i * 8.5} 142h.1`).join('')} />
     <path className="si-m dash" d="M86 132L140 112M180 112L234 132" />
     <path className="si-s thin dash" d="M148 98V138M172 98V138" />
     <path className="si-s" d="M144 96L148 24M176 96L172 24M140 96H180" />
-    <path className="si-m" d="M14 104H76M244 104H306" />
+    <path className="si-m" d="M14 104H138M182 104H306" />
     <path className="si-s thin" d="M76 158H244M76 154V162M244 154V162" />
     <text className="si-text sm" x="148" y="168">Ø 20 m</text>
     <text className="si-text sm" x="186" y="40">Tower</text>
-    <text className="si-text sm" x="250" y="128">Reinforced</text>
-    <text className="si-text sm" x="250" y="136">concrete</text>
+    <path className="si-m" d="M262 128L234 140" />
+    <text className="si-text sm" x="264" y="126">Reinforced</text>
+    <text className="si-text sm" x="264" y="134">concrete</text>
+    <text className="si-text sm" x="18" y="98">Backfill</text>
+    <path className="si-m" d="M36 100L96 112" />
   </>,
 
   'project-planning': () => <>
@@ -404,7 +501,10 @@ const scenes = {
   </>,
 
   'site-engineer': () => <>
-    <Turbine x={256} h={100} r={30} />
+    {/* The checklist and hard hat are close to the viewer; the turbines stand far away on the ridge. */}
+    <path className="si-hill" d="M150 136C190 124 230 119 262 123S300 130 306 131V150H150Z" />
+    <Turbine x={226} y={121} h={56} r={18} />
+    <Turbine x={276} y={126} h={44} r={14} duration="8s" />
     <rect className="si-w" x="66" y="48" width="96" height="104" rx="4" />
     <rect className="si-k" x="96" y="42" width="36" height="12" rx="3" />
     {range(5, i => <g key={i}>
@@ -412,22 +512,33 @@ const scenes = {
       {i < 3 && <path className="si-acc" d={`M79 ${74 + i * 15}l2.5 2.5 4.5-5`} />}
       <path className="si-m" d={`M94 ${74 + i * 15}H${150 - (i % 2) * 14}`} />
     </g>)}
-    <HardHat x={198} y={150} s={.95} />
-    <Ground x1={170} />
+    <HardHat x={196} y={150} s={.8} />
+    <Ground />
   </>,
 
   grid: () => {
-    const a = pylon(52, 150, 100)
+    // Grid connection in side elevation: the line ends at the gantry, passes a circuit breaker and
+    // enters the transformer bushing; the meter on the right records the commissioning test.
+    const t = sidePylon(40, 150, 100)
     return <>
-      {a.node}
-      {a.points.filter((_, i) => i % 2).map((p, i) => <path key={i} className="si-s thin" d={span(p, [[162, 181, 200][i] || 200, 76], 8)} />)}
-      <Transformer x={150} y={106} w={56} h={44} />
-      <rect className="si-w" x="232" y="78" width="60" height="72" rx="3" />
-      <path className="si-s" d="M244 112A18 18 0 0 1 280 112" />
-      <path className="si-m" d="M244 112h4M280 112h-4M262 94v4" />
-      <path className="si-s" d="M262 112L272 100" />
-      <circle className="si-k" cx="262" cy="112" r="2" />
-      <path className="si-acc" d="M252 130l5 5 9-10" />
+      {t.node}
+      {t.points.map((p, i) => <path key={i} className="si-s thin" d={span(p, [92, 68], 5)} />)}
+      <Lattice x={104} top={62} bottom={150} w={7} />
+      <path className="si-s thin" d="M104 68H93" />
+      {range(4, i => <ellipse key={i} className="si-w thin" cx={101 - i * 2.8} cy="68" rx="1" ry="3" />)}
+      <path className="si-s thin" d="M92 69C92 86 118 80 134 84" />
+      <Stand x={140} w={18} top={124} />
+      <rect className="si-w" x="133.5" y="110" width="13" height="14" rx="1.5" />
+      <Insulator x={140} y={88} n={8} gap={2.8} rx={2.6} />
+      <rect className="si-w" x="134" y="80" width="12" height="7" rx="1.5" />
+      <path className="si-s thin" d="M146 84Q168 72 192 75" />
+      <Transformer x={178} y={106} w={52} h={44} phases={[.27]} />
+      <rect className="si-w" x="244" y="78" width="54" height="72" rx="3" />
+      <path className="si-s" d="M255 112A16 16 0 0 1 287 112" />
+      <path className="si-m" d="M255 112h4M287 112h-4M271 96v4" />
+      <path className="si-s" d="M271 112L280 101" />
+      <circle className="si-k" cx="271" cy="112" r="2" />
+      <path className="si-acc" d="M262 130l5 5 9-10" />
       <Ground />
     </>
   },
@@ -447,18 +558,27 @@ const scenes = {
   </>,
 
   dam: () => <>
-    <rect className="si-water" x="14" y="68" width="110" height="82" />
-    <path className="si-acc" d="M18 72c6-3 10 3 16 0s10 3 16 0 10 3 16 0 10 3 16 0 10 3 16 0 10 3 16 0" />
+    {/* Water enters the intake through the trash rack, runs down the penstock to the turbine and leaves
+        the powerhouse into the tailrace. */}
+    <rect className="si-water-body" x="14" y="68" width="110" height="82" />
+    <path className="si-ripple" d="M18 72c5-1.6 9 1.6 14 0s9 1.6 14 0 9 1.6 14 0 9 1.6 14 0 9 1.6 14 0 9 1.6 14 0" />
+    <path className="si-ripple soft" d="M24 86c5-1.4 9 1.4 14 0s9 1.4 14 0 9 1.4 14 0 9 1.4 14 0" />
     <path className="si-concrete" d="M122 150V54H138L204 150Z" />
-    <path className="si-pipe" d="M124 124L196 142H214" />
+    <path className="si-s thin" d="M118 116V134M120.5 116V134M118 116H122M118 125H122M118 134H122" />
+    <path className="si-pipe" d="M122 125L196 142H214" />
+    <path className="si-stream" d="M124 125.5L196 142.5H212" />
     <rect className="si-w" x="214" y="120" width="44" height="30" />
     <path className="si-s" d="M210 120L236 108L262 120" />
     <circle className="si-s" cx="236" cy="138" r="7" />
-    <rect className="si-water" x="258" y="140" width="48" height="10" />
+    <path className="si-tailwater" d="M258 150V139C264 136 270 140 278 138S294 136 306 138V150Z" />
+    <path className="si-stream" d="M260 145H304" />
+    <path className="si-ripple" d="M262 139c4-1.3 7 1.3 11 0s7 1.3 11 0 7 1.3 11 0 7 1.3 11 0" />
     <path className="si-k" d="M56 62h12l-6 6Z" />
     <text className="si-text sm" x="72" y="66">FSL</text>
-    <text className="si-text sm" x="36" y="110">Reservoir</text>
+    <text className="si-text sm" x="36" y="112">Reservoir</text>
+    <text className="si-text sm" x="80" y="140">Intake</text>
     <text className="si-text sm" x="216" y="100">Powerhouse</text>
+    <text className="si-text sm" x="266" y="130">Tailrace</text>
     <rect className="si-soil" x="14" y="150" width="292" height="16" />
     <path className="si-s" d="M14 150H306" />
   </>,
@@ -491,7 +611,28 @@ const scenes = {
     </>
   },
 
+  'river-works': () => <>
+    {/* River section: the channel banks are armoured with rock, and embankments on both sides hold
+        back the design flood level. */}
+    <path className="si-soil" d="M14 120H40L70 92H86L110 124L140 146H180L210 124L234 92H250L280 120H306V166H14Z" />
+    <path className="si-water-body" d="M121 132L140 146H180L199 132Z" />
+    <path className="si-ripple" d="M126 133c4-1.3 7 1.3 11 0s7 1.3 11 0 7 1.3 11 0 7 1.3 11 0 7 1.3 11 0 7 1.3 11 0" />
+    {range(6, i => { const t = (i + .5) / 6; return <g key={i}>
+      <circle className="si-w thin" cx={110 + 30 * t} cy={124 + 22 * t - 2.4} r="2.6" />
+      <circle className="si-w thin" cx={210 - 30 * t} cy={124 + 22 * t - 2.4} r="2.6" />
+    </g> })}
+    <path className="si-s" d="M14 120H40L70 92H86L110 124L140 146H180L210 124L234 92H250L280 120H306" />
+    <path className="si-acc-d" d="M92 100H228" />
+    <path className="si-k" d="M155 94h10l-5 5Z" />
+    <text className="si-text sm" x="124" y="92">Design flood level</text>
+    <text className="si-text sm" x="44" y="84">Embankment</text>
+    <text className="si-text sm" x="214" y="146">Rock armour</text>
+    <text className="si-text sm" x="148" y="160">River</text>
+  </>,
+
   'hydro-machinery': () => <>
+    {/* Water arrives through the penstock, spins the runner inside the spiral casing, then leaves
+        through the draft tube elbow into the tailwater. */}
     <path className="si-m dash" d="M24 100H296" />
     <ellipse className="si-w" cx="160" cy="76" rx="52" ry="10" />
     <path className="si-w" d="M108 46V76A52 10 0 0 0 212 76V46" />
@@ -499,19 +640,27 @@ const scenes = {
     <ellipse className="si-l" cx="160" cy="46" rx="20" ry="4" />
     <path className="si-m" d={range(7, i => `M${118 + i * 14} 55V${83 - Math.abs(3 - i)}`).join('')} />
     <rect className="si-w" x="155" y="86" width="10" height="28" />
+    <path className="si-tailwater" d="M14 150C20 148 26 151 32 149S40 150 46 149V176H14Z" />
+    <path className="si-water-sheet" d="M150 141L146 152Q146 158 138 158L44 154V174H150Q174 174 174 156L170 141Z" />
+    <path className="si-stream" d="M160 146C160 162 150 166 136 166L48 164" />
     <path className="si-pipe" d="M206 128H304" />
+    <path className="si-stream" d="M304 128H210" />
     <ellipse className="si-w" cx="160" cy="128" rx="50" ry="17" />
     <path className="si-s thin" d="M126 120C140 112 182 112 200 124" />
     <ellipse className="si-k" cx="160" cy="128" rx="16" ry="5" />
-    <path className="si-w" d="M148 140L136 166H184L172 140Z" />
-    <path className="si-acc-flow" d="M300 128H214" />
     <text className="si-text sm" x="222" y="50">Generator</text>
     <text className="si-text sm" x="218" y="148">Spiral casing</text>
-    <text className="si-text sm" x="190" y="164">Draft tube</text>
+    <text className="si-text sm" x="70" y="150">Draft tube</text>
+    <text className="si-text sm" x="16" y="144">Tailwater</text>
+    <text className="si-text sm" x="252" y="122">Penstock</text>
   </>,
 
   'urban-environment': () => <>
-    <path className="si-shadow" d="M96 150L150 150L140 130L96 140Z" />
+    {/* The sun is high on the right, behind the street: every building and tree casts its shadow to the
+        left, toward the viewer, in proportion to its height. */}
+    <rect className="si-soil" x="14" y="150" width="292" height="12" />
+    {[[54, 48, 40], [102, 82, 26], [192, 62, 42], [242, 100, 26]].map(([x, top, w]) => { const l = (150 - top) * .2; return <path key={'s' + x} className="si-shade" d={`M${x} 150H${x + w}L${x + w - l} 162H${x - l}Z`} /> })}
+    {[140, 172, 282].map(x => <path key={'t' + x} className="si-shade" d={`M${x - 5} 150H${x + 5}L${x + 1} 156H${x - 9}Z`} />)}
     {[[54, 48, 40], [102, 82, 26], [192, 62, 42], [242, 100, 26]].map(([x, top, w]) => <g key={x}>
       <rect className="si-w" x={x} y={top} width={w} height={150 - top} />
       <path className="si-m" d={range(Math.floor((150 - top - 10) / 10), i => `M${x + 5} ${top + 8 + i * 10}H${x + w - 5}`).join('')} />
@@ -524,7 +673,8 @@ const scenes = {
     <path className="si-acc-flow" d="M234 66C250 60 280 70 306 70" />
     <Arrow x={306} y={48} angle={-6} />
     <Sun x={290} y={24} r={7} />
-    <Ground />
+    <path className="si-s" d="M14 150H306" />
+    <path className="si-m" d="M14 162H306" />
   </>,
 
   'indoor-environment': () => <>
@@ -562,8 +712,15 @@ const scenes = {
       {box(160, 140, 22, 14, 58)}
       {box(190, 136, 18, 12, 34)}
       {box(214, 144, 22, 12, 24)}
-      {[60, 82, 112].map((y, i) => <path key={y} className="si-acc-flow" d={`M84 ${y}C130 ${y - 6} ${150 + i * 10} ${y - 14 + i * 6} 210 ${y - 10 + i * 4}S290 ${y - 2} 306 ${y}`} />)}
-      <text className="si-text sm" x="150" y="160">Turntable</text>
+      {/* Spires and floor roughness upstream build the atmospheric boundary layer. */}
+      {[96, 110, 124].map(x => <path key={x} className="si-w thin" d={`M${x} 160L${x + 4} 86L${x + 8} 160Z`} />)}
+      {range(4, i => <rect key={i} className="si-l" x={136 + i * 5} y="156" width="3" height="4" />)}
+      {/* Streamlines lift over the models, crowd together above the roofs, and a slow eddy forms behind. */}
+      <path className="si-acc-flow" d="M80 56C140 55 172 48 204 47S280 54 306 56" />
+      <path className="si-acc-flow" d="M80 78C126 78 146 72 162 64S204 56 230 64S286 82 306 84" />
+      <path className="si-acc-flow" d="M80 104C118 104 138 98 150 86S170 66 198 68S262 96 306 100" />
+      <path className="si-acc-flow" d="M248 136C250 120 272 118 273 128C274 138 259 141 255 133" />
+      <text className="si-text sm" x="218" y="166">Turntable</text>
     </>
   },
 
@@ -574,8 +731,8 @@ const scenes = {
     <path className="si-m" d={range(10, i => `M${22 + i * 28} ${118 + (i % 2) * 8}h16`).join('')} />
     <rect className="si-rock" x="14" y="138" width="292" height="28" />
     <path className="si-m" d={`M14 152H306${range(12, i => `M${24 + i * 24 + (i % 2) * 12} 138V152M${36 + i * 24} 152V166`).join('')}`} />
-    <rect className="si-w" x="103" y="88" width="8" height="64" />
-    <path className="si-s thin dash" d="M107 30V150" />
+    <rect className="si-w" x="103" y="88" width="8" height="74" />
+    <path className="si-s thin dash" d="M107 30V160" />
     <Lattice x={102} top={24} bottom={74} w={10} />
     <rect className="si-w" x="56" y="74" width="80" height="12" rx="1" />
     <path className="si-w" d="M136 86V68H150L156 76V86Z" />
@@ -731,10 +888,15 @@ const scenes = {
   </>,
 
   'nacelle-cutaway': () => <>
-    <path className="si-w" d="M188 104L184 172H204L200 104Z" />
+    {/* The rotor is seen edge-on: one blade points up, the other two point down at 120 degrees and
+        overlap, so they look half as long. The tower is shortened with a break line. */}
+    <path className="si-w" d="M188 104L186.6 128H201.4L200 104Z" />
+    <path className="si-s thin" d="M183 129l4-2.5 4 2.5 4-2.5 4 2.5 4-2.5 2 1.2M183 135l4-2.5 4 2.5 4-2.5 4 2.5 4-2.5 2 1.2" />
+    <path className="si-w" d="M186.2 136L184 172H204L201.8 136Z" />
     <Ground y={172} />
     <path className="si-w" d="M66 76C70 40 74 22 78 8L82 8C82 30 80 54 78 76Z" />
-    <path className="si-w" d="M66 84C70 120 74 144 78 170L82 170C82 146 80 112 78 84Z" />
+    <path className="si-w" d="M70 84C72 100 74 112 77 124L81 124C81 112 80 98 80 84Z" />
+    <path className="si-w" d="M66 84C68 100 70 112 73 126L77 126C77 113 77 100 77 84Z" />
     <path className="si-w" d="M92 58C74 60 60 70 56 80C60 90 74 100 92 102Z" />
     <rect className="si-w" x="92" y="56" width="178" height="48" rx="8" />
     <path className="si-s thin dash" d="M100 62H262M100 98H262" />
@@ -837,22 +999,27 @@ const scenes = {
   </>,
 
   'turbine-maintenance': () => {
-    const a = [104, 146], b = [198, 40], n = 12, off = 6
+    // Main-component exchange: the rotor is parked, the crawler crane's boom reaches above the hub
+    // and the component hangs beside the nacelle. The technician at the bottom gives the scale.
+    const a = [178, 132], b = [214, 6], n = 14, off = 5
     const len = Math.hypot(b[0] - a[0], b[1] - a[1]), ux = (b[0] - a[0]) / len, uy = (b[1] - a[1]) / len
     const px = -uy * off, py = ux * off
-    const rail = (k, t) => [a[0] + (b[0] - a[0]) * t + px * k, a[1] + (b[1] - a[1]) * t + py * k]
+    const rail = (k, t) => [a[0] + (b[0] - a[0]) * t + px * k, a[1] + (b[1] - a[1]) * t + py * k].map(v => v.toFixed(1))
     let boom = `M${rail(0, 0)}L${rail(0, 1)}M${rail(1, 0)}L${rail(1, 1)}`
     for (let i = 0; i < n; i++) boom += `M${rail(i % 2, i / n)}L${rail((i + 1) % 2, (i + 1) / n)}`
     return <>
-      <Turbine x={234} y={150} h={102} r={32} />
+      <Turbine x={252} h={124} r={34} still angle={60} />
       <path className="si-s thin" d={boom} />
-      <rect className="si-w" x="84" y="134" width="50" height="12" rx="2" />
-      <rect className="si-k" x="80" y="146" width="58" height="5" rx="2.5" />
-      <path className="si-s thin" d="M201 42V70" />
-      <rect className="si-w" x="192" y="70" width="20" height="14" rx="2" />
-      <circle className="si-s thin" cx="202" cy="77" r="4" />
-      <path className="si-acc-d" d="M214 72C222 64 226 56 230 50" />
-      <Person x={56} y={150} s={1.5} />
+      <path className="si-s thin" d="M216 7V20" />
+      <rect className="si-w" x="207" y="20" width="18" height="11" rx="2" />
+      <circle className="si-s thin" cx="216" cy="25.5" r="3" />
+      <path className="si-acc-d" d="M226 25.5H246" />
+      <path className="si-s thin" d="M172 124L196 70" />
+      <rect className="si-w" x="160" y="124" width="42" height="14" rx="2" />
+      <rect className="si-k" x="150" y="126" width="12" height="10" rx="1.5" />
+      <rect className="si-w" x="190" y="114" width="12" height="10" rx="1.5" />
+      <rect className="si-k" x="154" y="139" width="52" height="8" rx="4" />
+      <Person x={120} y={150} s={.6} />
       <Ground />
     </>
   },
@@ -961,6 +1128,7 @@ export const SERVICE_ILLUSTRATION_LABELS = {
   'indoor-environment': 'Natural ventilation · stack effect',
   'project-documents': 'Contracts & project documents',
   spillway: 'Spillway hydraulics',
+  'river-works': 'Flood protection · river works',
   foundations: 'Turbine foundation · section',
   dam: 'Dam & powerhouse · section',
   grid: 'Grid connection · commissioning',
