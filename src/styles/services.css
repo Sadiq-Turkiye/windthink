@@ -99,3 +99,28 @@
 /* Header: the menu underline follows the active section. */
 .site-header .nav-list>.has-menu>.nav-trigger:after { display: none; }
 .site-header .nav-list>.has-menu>.nav-trigger[aria-current="page"]:after { content: ''; display: block; position: absolute; bottom: 3px; left: 0; width: 72%; height: 2px; background: var(--fill); }
+/* "Not sure where to start?": the same navy card with rings as "Become our partner" on About Us. */
+main .services-overview .service-catalogue-grid .service-help {
+  position: relative; overflow: hidden; isolation: isolate; align-items: flex-start; justify-content: flex-start;
+  padding: 28px 26px; border: 0; background: var(--fill); color: #fff;
+  box-shadow: 0 10px 24px #20234426; transition: background .2s, transform .2s, box-shadow .2s;
+}
+main .services-overview .service-catalogue-grid .service-help:hover { background: var(--fill-hover); transform: translateY(-3px); box-shadow: 0 16px 32px #20234433; }
+.service-help-rings { position: absolute; z-index: -1; width: 300px; height: 300px; right: -120px; bottom: -140px; border: 1px solid #ffffff2e; border-radius: 50%; pointer-events: none; }
+.service-help-rings::before, .service-help-rings::after { content: ''; position: absolute; inset: 26px; border: 1px solid #ffffff22; border-radius: 50%; }
+.service-help-rings::after { inset: 58px; }
+main .services-overview .service-help > svg { align-self: flex-start; margin-bottom: 22px; color: #fff; opacity: .9; }
+.service-help-eyebrow { font-size: 10px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: #e7ebf0; }
+main .services-overview .service-catalogue-grid .service-help h3 { margin-top: 12px; font-size: 26px; line-height: 1.15; font-weight: 600; color: #fff; }
+main .services-overview .service-catalogue-grid .service-help p { margin: 12px 0 24px; max-width: 300px; font-size: 15px; line-height: 1.55; color: #e7ebf0; }
+.service-help-button {
+  margin-top: auto; display: inline-flex; align-items: center; gap: 10px;
+  padding: 11px 18px; border-radius: 4px; background: #fff; color: var(--ink);
+  font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase;
+}
+.service-help-button:hover { color: var(--ink); }
+.service-help-button svg { transition: transform .2s; }
+.service-help:hover .service-help-button svg { transform: translateX(4px); }
+.service-help-button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { main .services-overview .service-catalogue-grid .service-help, .service-help-button svg { transition: none; } }
+@media (min-width: 581px) { main .services-overview .service-catalogue-grid .service-help { justify-content: center; } .service-help-button { margin-top: 4px; } }

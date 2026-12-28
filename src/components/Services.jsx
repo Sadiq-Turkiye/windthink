@@ -77,10 +77,12 @@ export default function Services() {
         <div className="service-catalogue-grid" id="service-grid">
           {visible.map(service => <ServiceCard key={service.id} service={service} />)}
           <aside className="service-help" aria-labelledby="service-help-heading">
-            <MessagesSquare size={59} strokeWidth={1.15} aria-hidden="true" />
+            <span className="service-help-rings" aria-hidden="true" />
+            <MessagesSquare size={44} strokeWidth={1.2} aria-hidden="true" />
+            <span className="service-help-eyebrow">Project support</span>
             <h3 id="service-help-heading">Not sure where to start?</h3>
             <p>Tell us about your project. We'll help you find the right expertise.</p>
-            <a className="btn btn-solid" href="/contact#contact">Let's talk <ArrowRight size={18} aria-hidden="true" /></a>
+            <a className="service-help-button" href="/contact#contact">Let's talk <ArrowRight size={16} aria-hidden="true" /></a>
           </aside>
         </div>
       </div>
