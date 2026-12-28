@@ -511,8 +511,15 @@ const scenes = {
     <path className="si-s thin dash" d="M148 98V138M172 98V138" />
     <path className="si-s" d="M144 96L148 24M176 96L172 24M140 96H180" />
     <path className="si-m" d="M14 104H138M182 104H306" />
-    <path className="si-s thin" d="M76 158H244M76 154V162M244 154V162" />
-    <text className="si-text sm" x="148" y="168">Ø 20 m</text>
+    {[30, 44, 58].map((y, i) => <g key={y}>
+      <path className="si-acc-flow" d={`M${40 + i * 6} ${y}H${128 + i * 2}`} />
+      <Arrow x={132 + i * 2} y={y} />
+    </g>)}
+    <text className="si-text sm" x="40" y="22">Wind load</text>
+    {range(7, i => <path key={i} className="si-pressure" style={{ animationDelay: `${(i < 4 ? i : 6 - i) * .22}s` }}
+      d={`M${88 + i * 24} 160V151.5M${85.5 + i * 24} 154L${88 + i * 24} 150.5L${90.5 + i * 24} 154`} />)}
+    <path className="si-s thin" d="M76 166H244M76 162V170M244 162V170" />
+    <text className="si-text sm" x="252" y="169">Ø 20 m</text>
     <text className="si-text sm" x="186" y="40">Tower</text>
     <path className="si-m" d="M262 128L234 140" />
     <text className="si-text sm" x="264" y="126">Reinforced</text>
@@ -645,12 +652,23 @@ const scenes = {
     </>
   },
 
-  'river-works': () => <>
-    {/* River section: the channel banks are armoured with rock, and embankments on both sides hold
-        back the design flood level. */}
+  'river-works': () => {
+    // River section: the channel banks are armoured with rock, and embankments on both sides hold
+    // back the design flood level. Rain falls and the river rises towards that level, then falls back.
+    const clip = `si-channel-${useId().replace(/:/g, '')}`
+    return <>
+    <defs><clipPath id={clip}><path d="M86 92L110 124L140 146H180L210 124L234 92Z" /></clipPath></defs>
+    <path className="si-s thin" d="M40 34c0-7 9-10 14-6 3-7 15-7 18 0 6-2 12 2 11 8H40Z" />
+    <path className="si-s thin" d="M232 26c0-6 8-9 12-5 3-6 13-6 16 0 5-2 10 2 9 7H232Z" />
+    {range(6, i => <path key={i} className="si-rain" style={{ animationDelay: `${i * -.13}s` }} d={`M${46 + i * 7} 40l-3 22`} />)}
+    {range(5, i => <path key={'r' + i} className="si-rain" style={{ animationDelay: `${i * -.17}s` }} d={`M${238 + i * 7} 32l-3 22`} />)}
     <path className="si-soil" d="M14 120H40L70 92H86L110 124L140 146H180L210 124L234 92H250L280 120H306V166H14Z" />
-    <path className="si-water-body" d="M121 132L140 146H180L199 132Z" />
-    <path className="si-ripple" d="M126 133c4-1.3 7 1.3 11 0s7 1.3 11 0 7 1.3 11 0 7 1.3 11 0 7 1.3 11 0 7 1.3 11 0" />
+    <g clipPath={`url(#${clip})`}>
+      <g className="si-flood">
+        <rect className="si-water-body" x="80" y="132" width="160" height="40" />
+        <path className="si-ripple" d={`M84 133${range(14, () => 'c4-1.3 7 1.3 11 0').join('')}`} />
+      </g>
+    </g>
     {range(6, i => { const t = (i + .5) / 6; return <g key={i}>
       <circle className="si-w thin" cx={110 + 30 * t} cy={124 + 22 * t - 2.4} r="2.6" />
       <circle className="si-w thin" cx={210 - 30 * t} cy={124 + 22 * t - 2.4} r="2.6" />
@@ -662,7 +680,8 @@ const scenes = {
     <text className="si-text sm" x="44" y="84">Embankment</text>
     <text className="si-text sm" x="214" y="146">Rock armour</text>
     <text className="si-text sm" x="148" y="160">River</text>
-  </>,
+  </>
+  },
 
   'hydro-machinery': () => <>
     {/* Section through a vertical Francis unit in its powerhouse: water comes down the penstock into the
@@ -768,8 +787,11 @@ const scenes = {
     <path className="si-m" d={range(10, i => `M${22 + i * 28} ${118 + (i % 2) * 8}h16`).join('')} />
     <rect className="si-rock" x="14" y="138" width="292" height="28" />
     <path className="si-m" d={`M14 152H306${range(12, i => `M${24 + i * 24 + (i % 2) * 12} 138V152M${36 + i * 24} 152V166`).join('')}`} />
-    <rect className="si-w" x="103" y="88" width="8" height="74" />
-    <path className="si-s thin dash" d="M107 30V160" />
+    <g className="si-drill">
+      <rect className="si-w" x="103" y="88" width="8" height="74" />
+      <path className="si-s thin si-drill-line" d="M107 88V160" />
+    </g>
+    <path className="si-s thin dash" d="M107 30V88" />
     <Lattice x={102} top={24} bottom={74} w={10} />
     <rect className="si-w" x="56" y="74" width="80" height="12" rx="1" />
     <path className="si-w" d="M136 86V68H150L156 76V86Z" />
@@ -777,14 +799,16 @@ const scenes = {
     <rect className="si-w" x="196" y="30" width="96" height="42" rx="2" />
     {range(3, r => <g key={r}>
       <path className="si-m" d={`M196 ${44 + r * 14}H292`} />
-      <rect className={r === 2 ? 'si-rock' : r === 1 ? 'si-clay' : 'si-soil'} x="202" y={34 + r * 14} width="84" height="6" rx="3" />
-      <path className="si-s thin" d={`M${226 + r * 9} ${34 + r * 14}v6M${256 - r * 7} ${34 + r * 14}v6`} />
+      <g className="si-core" style={{ animationName: `si-core-${r}` }}>
+        <rect className={r === 2 ? 'si-rock' : r === 1 ? 'si-clay' : 'si-soil'} x="202" y={34 + r * 14} width="84" height="6" rx="3" />
+        <path className="si-s thin" d={`M${226 + r * 9} ${34 + r * 14}v6M${256 - r * 7} ${34 + r * 14}v6`} />
+      </g>
     </g>)}
     <text className="si-text sm" x="226" y="26">Core box</text>
     <path className="si-s" d="M14 88H306" />
-    <text className="si-text sm" x="250" y="104">Topsoil</text>
-    <text className="si-text sm" x="250" y="129">Clay</text>
-    <text className="si-text" x="250" y="162">Rock</text>
+    <text className="si-text sm si-halo" x="250" y="104">Topsoil</text>
+    <text className="si-text sm si-halo" x="250" y="129">Clay</text>
+    <text className="si-text sm si-halo" x="250" y="160">Rock</text>
   </>,
 
   'project-team': () => {

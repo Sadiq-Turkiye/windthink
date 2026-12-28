@@ -241,3 +241,24 @@ main .service-detail-hero > .service-detail-image.is-illustration { background: 
 }
 
 @media (max-width: 580px) { html main .service-feature p { text-align: left; } }
+
+/* Civil and geotechnical drawings in motion: soil pressure under the foundation, a drill going
+   down through the ground layers with core samples appearing in turn, and a river in flood. */
+.si-pressure { fill: none; stroke: #424f68; stroke-width: .9; stroke-linecap: round; stroke-linejoin: round; opacity: .25; animation: si-pressure 2.2s ease-in-out infinite; }
+@keyframes si-pressure { 50% { opacity: .95; transform: translateY(-1.5px); } }
+.si-drill { transform-box: view-box; transform-origin: 107px 88px; animation: si-drill 9s linear infinite; }
+@keyframes si-drill { 0% { transform: scaleY(.02); opacity: 1; } 70%, 92% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(1); opacity: 0; } }
+.si-drill-line { stroke-dasharray: 3 3; animation: si-drill-line .5s linear infinite; }
+@keyframes si-drill-line { to { stroke-dashoffset: -6; } }
+.si-core { opacity: 0; animation-duration: 9s; animation-timing-function: linear; animation-iteration-count: infinite; }
+@keyframes si-core-0 { 0%, 22% { opacity: 0; } 26%, 92% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes si-core-1 { 0%, 47% { opacity: 0; } 51%, 92% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes si-core-2 { 0%, 68% { opacity: 0; } 72%, 92% { opacity: 1; } 100% { opacity: 0; } }
+.si-rain { fill: none; stroke: #6f97b4; stroke-width: .8; stroke-linecap: round; stroke-dasharray: 4 7; opacity: .8; animation: si-rain .7s linear infinite; }
+@keyframes si-rain { to { stroke-dashoffset: -11; } }
+.si-flood { animation: si-flood 10s ease-in-out infinite alternate; }
+@keyframes si-flood { 0%, 15% { transform: translateY(0); } 85%, 100% { transform: translateY(-26px); } }
+@media (prefers-reduced-motion: reduce) {
+  .si-pressure, .si-drill, .si-drill-line, .si-rain, .si-flood { animation: none; }
+  .si-core { animation: none; opacity: 1; }
+}
