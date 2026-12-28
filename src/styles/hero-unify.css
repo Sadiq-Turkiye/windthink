@@ -249,3 +249,9 @@ html:root main .hero-aligned .page-hero-actions.page-hero-actions { margin-top: 
   html:root main .hero.hero-references .gw-counter { justify-self: center; justify-items: center; text-align: center; margin-inline: auto; }
   html:root main .contact-hero-actions .hero-action.btn-solid { display: none; }
 }
+
+/* Phones: "Find our office" is the only Contact hero button, so it takes the navy fill. */
+@media (max-width: 700px) {
+  html:root main .contact-hero-actions > a.btn.hero-action.btn-ghost { background: var(--fill); border-color: var(--fill); color: #fff; }
+  html:root main .contact-hero-actions > a.btn.hero-action.btn-ghost:is(:hover, :focus-visible, :active) { background: var(--fill-hover); border-color: var(--fill-hover); color: #fff; }
+}
