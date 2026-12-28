@@ -306,3 +306,12 @@
 
 /* Phones: smaller step numbers (01, 02, 03) next to the step titles. */
 @media (max-width: 700px) { .home-page .home-step-number { font-size: 13px; line-height: 1; } .home-page .home-approach-steps h3 { font-size: 16px; font-weight: 500; } .home-page .home-step-heading { gap: 9px; } }
+
+/* Phones: heading and text first, the landscape centred under them, the buttons under the landscape. */
+@media (max-width: 700px) {
+  .home-page .home-hero .home-hero-copy { display: contents; }
+  .home-page .home-hero h1 { order: 1; }
+  .home-page .home-hero .home-hero-description { order: 2; margin-bottom: 0; }
+  .home-page .home-hero .home-hero-figure { order: 3; margin: 8px auto 0; width: 100%; }
+  html:root main.home-page .home-hero .page-hero-actions.page-hero-actions, html:root .home-page .home-hero .page-hero-actions.page-hero-actions { order: 4; margin-top: 8px; }
+}
