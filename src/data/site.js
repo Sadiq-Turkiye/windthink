@@ -1,11 +1,3 @@
-export const CORPORATE_LINKS = [
-  { label: 'About Us', href: '/about' },
-  { label: 'Partners', href: '/about#partners' },
-  { label: 'References', href: '/references' },
-  { label: 'Our Approach', href: '/about#approach' },
-  { label: 'Project footprint', href: '/about#project-footprint' }
-]
-
 export const SERVICE_LINKS = [
   { label: 'Wind Energy', href: '/services/wind-energy' },
   { label: 'Solar Energy', href: '/services/solar-energy' },
@@ -22,6 +14,7 @@ export const SOCIALS = [
 export const CONTACT = {
   office: 'İstanbul Headquarters',
   address: ['Anadolu Mah. Yıldırım Beyazıt Cad.', 'Karaduman Sk. No:1 D:3, Arnavutköy', 'İstanbul, Türkiye'],
+  city: 'İstanbul, Türkiye',
   phone: '+90 212 497 09 82',
   phoneHref: 'tel:+902124970982',
   whatsappHref: '',

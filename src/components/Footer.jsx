@@ -1,5 +1,5 @@
 import { Instagram, LinkedIn, Logo, Mail, Phone, Pin } from './Icons.jsx'
-import { CONTACT, CORPORATE_LINKS, SERVICE_LINKS, SOCIALS } from '../data/site.js'
+import { CONTACT, SERVICE_LINKS, SOCIALS } from '../data/site.js'
 import { LEGAL_PAGES, legalPath } from '../data/legal.js'
 import '../styles/legal.css'
 
@@ -26,15 +26,6 @@ export default function Footer() {
           </div>
 
           <div className="footer-col">
-            <h4>CORPORATE</h4>
-            <ul>
-              {CORPORATE_LINKS.map((l) => (
-                <li key={l.label}><a href={l.href}>{l.label}</a></li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="footer-col">
             <h4>SERVICES</h4>
             <ul>
               {SERVICE_LINKS.map((l) => (
@@ -56,11 +47,7 @@ export default function Footer() {
               </li>
               <li>
                 <span className="ico"><Pin /></span>
-                <span>
-                  {CONTACT.address.map((line) => (
-                    <span key={line}>{line}<br /></span>
-                  ))}
-                </span>
+                <a href={CONTACT.directions} target="_blank" rel="noopener noreferrer" aria-label="WINDTHINK office in İstanbul, Türkiye: directions in Google Maps">{CONTACT.city}</a>
               </li>
             </ul>
           </div>
