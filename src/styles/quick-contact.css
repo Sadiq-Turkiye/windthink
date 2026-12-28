@@ -85,3 +85,10 @@ body:has(dialog[open]) .quick-contact { visibility: hidden; }
   .quick-contact { display: none; }
   body { padding-bottom: 0; }
 }
+
+/* Phones and small tablets: no floating contact buttons (the header and footer carry the contact links). */
+@media (max-width: 850px), (max-height: 540px) {
+  .quick-contact { display: none; }
+  body { padding-bottom: 0; }
+  html { scroll-padding-bottom: 0; }
+}
