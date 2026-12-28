@@ -305,4 +305,4 @@
 @media (prefers-reduced-motion: reduce) { .home-service-link-arrow, .home-page .home-service-detail .home-service-links li a { transition: none; } }
 
 /* Phones: smaller step numbers (01, 02, 03) next to the step titles. */
-@media (max-width: 700px) { .home-page .home-step-number { font-size: 13px; line-height: 1; } .home-page .home-approach-steps h3 { font-size: 20px; } .home-page .home-step-heading { gap: 9px; } }
+@media (max-width: 700px) { .home-page .home-step-number { font-size: 13px; line-height: 1; } .home-page .home-approach-steps h3 { font-size: 16px; font-weight: 500; } .home-page .home-step-heading { gap: 9px; } }
