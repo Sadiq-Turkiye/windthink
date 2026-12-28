@@ -161,7 +161,7 @@
   .home-team.home-section { padding-block: 36px; }
   .home-contact-inner { grid-template-columns: 1fr; gap: 20px; padding-block: 28px; }
   .home-contact h2 { font-size: 30px; }
-  .home-contact .home-link--solid { justify-self: start; }
+  .home-contact .home-link--solid { justify-self: end; }
   .home-contact-copy p { font-size: 15px; }
 }
 @media (max-width: 580px) {
