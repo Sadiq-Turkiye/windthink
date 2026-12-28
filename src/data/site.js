@@ -1,8 +1,8 @@
-// Only pages that exist: Partners, Our Approach and Project footprint are not pages of their own.
+// Only pages from the main menu: Partners, Our Approach and Project footprint are not pages of their own.
 export const CORPORATE_LINKS = [
-  { label: 'Corporate', href: '/corporate' },
   { label: 'About Us', href: '/about' },
-  { label: 'References', href: '/references' }
+  { label: 'References', href: '/references' },
+  { label: 'Contact Us', href: '/contact' }
 ]
 
 export const SERVICE_LINKS = [
