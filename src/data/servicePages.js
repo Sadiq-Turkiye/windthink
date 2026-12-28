@@ -81,11 +81,11 @@ export const SERVICE_PAGES = [
       { title: 'Power Curve Verification', image: 'power-curve', points: ['Power performance tests to IEC 61400-12', 'Site calibration and measurement set-up', 'Measured versus warranted power curve'] },
     ],
     steps: [
-      { title: 'Plan', text: 'Define the site and measurement campaign.' },
-      { title: 'Measure', text: 'Follow up resource data and quality.' },
-      { title: 'Evaluate', text: 'Assess wind conditions and energy yield.' },
+      { title: 'Measure', text: 'Plan the mast and collect quality-checked wind data.', icon: 'wind' },
+      { title: 'Assess', text: 'Turn measured wind into resource maps and energy yield.', icon: 'chart' },
+      { title: 'Verify', text: 'Test turbine output against the warranted power curve.', icon: 'check' },
     ],
-    feature: { title: 'Support throughout your wind project.', text: 'Technical review connects site conditions, measurement evidence and practical layout decisions.', image: 'wind-anemometer' },
+    feature: { title: 'Support throughout your wind project.', text: 'From the first measurement to the operating turbine, one team connects site data, energy yield and turbine performance.', image: 'wind-anemometer' },
     source: 'https://wind-think.com/en/wind-energy/',
   },
   {

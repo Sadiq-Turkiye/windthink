@@ -327,14 +327,14 @@ const scenes = {
     <path className="si-s thin" d="M146 60H155M146 120H155" />
     <rect className="si-w" x="155" y="86" width="84" height="5" rx="1" />
     <rect className="si-w" x="234" y="62" width="5" height="24" />
-    <g transform="translate(236.5 58)">
-      <g className="si-spin" style={{ animationDuration: '2.4s' }}>
-        {[0, 120, 240].map(a => <g key={a} transform={`rotate(${a})`}>
-          <path className="si-s" d="M0 0H22" />
-          <path className="si-w" d="M22-6A6 6 0 0 1 22 6Z" />
-        </g>)}
-      </g>
-      <circle className="si-k" r="3" />
+    <path className="si-s" d="M236.5 62V50" />
+    <g transform="translate(236.5 50)">
+      <path className="si-s" d="M-22 0H22" />
+      <path className="si-w" d="M-22-6A6 6 0 0 0-22 6Z" />
+      <circle className="si-w" cx="22" cy="0" r="6" />
+      <circle className="si-s thin" cx="22" cy="0" r="3" />
+      <path className="si-w" d="M-3.5-9H3.5V-4H-3.5Z" />
+      <circle className="si-k" r="2.6" />
     </g>
     <rect className="si-w" x="80" y="110" width="66" height="5" rx="1" />
     <rect className="si-w" x="85" y="92" width="4" height="18" />
@@ -342,27 +342,26 @@ const scenes = {
     <path className="si-w" d="M60 92L68 88V96Z" />
     <path className="si-w" d="M104 92L114 84V100Z" />
     <circle className="si-k" cx="87" cy="92" r="2.4" />
-    <text className="si-text sm" x="210" y="104">Anemometer</text>
+    <text className="si-text sm" x="208" y="104">Anemometer</text>
     <text className="si-text sm" x="66" y="126">Wind vane</text>
   </>,
 
   'wind-layout': () => {
     // Two rows run across the prevailing wind (from the west) along the ridge; the second row is
     // staggered and about eight rotor diameters downwind, so no turbine stands in another's wake.
-    const turbines = [[110, 36], [114, 70], [116, 104], [112, 138], [224, 53], [228, 87], [226, 121]]
+    const turbines = [[118, 36], [120, 69], [120, 102], [118, 135], [222, 52], [224, 85], [222, 118]]
     return <>
-      <g transform="rotate(-84 118 88)">
-        {[[118, 64], [92, 48], [66, 32], [40, 14]].map(([rx, ry], i) => <ellipse key={i} className={i === 3 ? 'si-l' : 'si-contour'} cx="118" cy="88" rx={rx} ry={ry} />)}
-      </g>
+      {[[44, 78], [31, 62], [18, 44]].map(([rx, ry], i) => <ellipse key={i} className="si-contour" cx="116" cy="86" rx={rx} ry={ry} />)}
+      <text className="si-text sm si-halo" x="128" y="12">Ridge</text>
       {turbines.map(([x, y], i) => <g key={i}>
-        <path className="si-wake" d={`M${x} ${y - 6}L${x + 60} ${y - 12}V${y + 12}L${x} ${y + 6}Z`} />
+        <path className="si-wake" d={`M${x + 1} ${y - 6}L${x + 46} ${y - 9}V${y + 9}L${x + 1} ${y + 6}Z`} />
         <path className="si-s" d={`M${x} ${y - 7}V${y + 7}`} />
         <circle className="si-k" cx={x} cy={y} r="2.6" />
-        <text className="si-text sm" x={x - 22} y={y + 2}>T0{i + 1}</text>
+        <text className="si-text sm si-halo" x={x - 21} y={y + 2.3}>T0{i + 1}</text>
       </g>)}
-      <path className="si-acc" d="M20 90H50" />
-      <Arrow x={54} y={90} />
-      <text className="si-text sm" x="18" y="82">Wind</text>
+      <path className="si-acc" d="M18 86H42" />
+      <Arrow x={46} y={86} />
+      <text className="si-text sm" x="18" y="78">Wind</text>
       <g transform="translate(296 30)">
         <path className="si-k" d="M0-12L5 4L0 1L-5 4Z" />
         <text className="si-text sm" x="-3" y="15">N</text>
@@ -394,9 +393,9 @@ const scenes = {
       <text className="si-text sm" x="156" y="122">Measured</text>
       <path className="si-acc-d" d="M146 132H154" />
       <text className="si-text sm" x="156" y="134">Warranted</text>
-      <Lattice x={242} top={66} bottom={150} w={6} />
-      <path className="si-s thin" d="M248 68H256M256 68V63" />
-      <path className="si-k" d="M253.6 63a2.2 2.2 0 1 0 0 .1ZM258.4 63a2.2 2.2 0 1 0 0 .1Z" />
+      <Lattice x={242} top={60} bottom={150} w={6} />
+      <path className="si-s thin" d="M248 62H256M256 62V57" />
+      <path className="si-k" d="M253.6 57a2.2 2.2 0 1 0 0 .1ZM258.4 57a2.2 2.2 0 1 0 0 .1Z" />
       <Turbine x={290} h={92} r={20} duration="7s" />
       <path className="si-acc" d="M228 44H246" />
       <Arrow x={250} y={44} />

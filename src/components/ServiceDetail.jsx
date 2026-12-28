@@ -1,4 +1,4 @@
-import { ArrowRight, FileSearch, Settings, ClipboardCheck } from 'lucide-react'
+import { ArrowRight, FileSearch, Settings, ClipboardCheck, Wind, ChartLine, BadgeCheck } from 'lucide-react'
 import { SERVICE_MEDIA, serviceEnquiryPath, getRelatedServices, servicePath } from '../data/servicePages.js'
 import HeroActions from './HeroActions.jsx'
 import ServiceIllustration from './ServiceIllustration.jsx'
@@ -14,6 +14,7 @@ export default function ServiceDetail({ service }) {
   if (!service) return <section className="container service-missing"><h1>Service not found</h1><a className="btn btn-solid" href="/services">All services <ArrowRight size={18} /></a></section>
   const enquiry = serviceEnquiryPath(service)
   const icons = [FileSearch, Settings, ClipboardCheck]
+  const namedIcons = { wind: Wind, chart: ChartLine, check: BadgeCheck }
   const related = getRelatedServices(service)
 
   return <article className="service-detail">
@@ -54,7 +55,7 @@ export default function ServiceDetail({ service }) {
         <h2 id="approach-heading">{service.approachTitle || 'Expertise through every project stage.'}</h2>
         <ol className="service-approach-steps">
           {service.steps.map((step, index) => {
-            const Icon = icons[index]
+            const Icon = namedIcons[step.icon] || icons[index]
             return <li key={step.title}><span className="service-approach-icon"><Icon size={29} strokeWidth={1.2} aria-hidden="true" /></span><div><h3>{step.title}</h3><p>{step.text}</p></div></li>
           })}
         </ol>
@@ -64,7 +65,7 @@ export default function ServiceDetail({ service }) {
     <section className="container service-feature">
       <ServiceImage image={service.feature.image} />
       <div>
-        <span className="service-feature-rule" aria-hidden="true" /><h2>{service.feature.title}</h2>
+        <h2>{service.feature.title}</h2>
         {[].concat(service.feature.text).map(text => <p key={text}>{text}</p>)}
         {service.feature.deliverables && <div className="service-deliverables">
           <h3>Key deliverables</h3>

@@ -229,3 +229,15 @@ main .service-detail-hero > .service-detail-image.is-illustration { background: 
 
 /* Shadows on the ground plane (solar rows, city buildings). */
 .si-shade { fill: #cfd8e2; }
+
+/* Labels drawn over lines keep a thin halo of the drawing's background. */
+.si-halo { paint-order: stroke; stroke: #f6f7f9; stroke-width: 1.6px; stroke-linejoin: round; }
+
+/* Scope cards in one row share their rows, so the bullet lists start at the same height
+   even when one title runs to two lines. */
+@supports (grid-template-rows: subgrid) {
+  .service-scope-card { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; }
+  .service-scope-body { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; align-content: start; }
+}
+
+@media (max-width: 580px) { html main .service-feature p { text-align: left; } }
