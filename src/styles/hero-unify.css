@@ -255,3 +255,11 @@ html:root main .hero-aligned .page-hero-actions.page-hero-actions { margin-top: 
   html:root main .contact-hero-actions > a.btn.hero-action.btn-ghost { background: var(--fill); border-color: var(--fill); color: #fff; }
   html:root main .contact-hero-actions > a.btn.hero-action.btn-ghost:is(:hover, :focus-visible, :active) { background: var(--fill-hover); border-color: var(--fill-hover); color: #fff; }
 }
+
+/* Phones: References and Contact intros, and the contact form consent text, justified like Who We Are. */
+@media (max-width: 580px) {
+  html:root main section.hero:is(.hero-references, .contact-hero) .hero-copy .intro,
+  html:root main .contact-form label.check > span:not(.box),
+  html:root main label.check > span:not(.box) { text-align: justify; text-align-last: start; hyphens: auto; -webkit-hyphens: auto; }
+  html:root main section.hero:is(.hero-references, .contact-hero) .hero-copy .intro { font-size: 16px; }
+}
