@@ -7,7 +7,7 @@ export const HOME_CATEGORIES = [
   { id: 'renewable-energy', name: 'Renewable energy', title: 'Start with the resource.', description: 'Understand the potential of your site and shape a sound foundation for your energy project.', model: 'campus', modelLabel: 'Isometric model of wind turbines, solar panels and electrical infrastructure' },
   { id: 'reliability', name: 'Reliability & asset integrity', title: 'Keep every turbine performing.', description: 'Identify reliability risks, protect critical components and extend the value of operating wind assets.', model: 'wind-turbine-reliability-assessment', modelLabel: 'Isometric model of a wind turbine linked to a reliability dashboard' },
   { id: 'engineering-design', name: 'Engineering', title: 'Bring every detail together.', description: 'Coordinated electrical, civil and geotechnical expertise for the systems your project depends on.', model: 'civil-geotechnical', modelLabel: 'Isometric foundation and structural engineering model' },
-  { id: 'project-advisory', name: 'Project advisory', title: 'Move forward with clarity.', description: 'Technical review and practical project support for developers, owners and lenders.', model: 'due-diligence', modelLabel: 'Technical review document and magnifying glass model' },
+  { id: 'project-advisory', name: 'Project advisory', model: 'due-diligence', modelLabel: 'Technical review document and magnifying glass model' },
 ].map(category => ({ ...category, href: `/services#${category.id}`, services: SERVICE_CATALOGUE.filter(service => service.category === category.id) }))
 
 export function homeMetadata(origin = 'https://wind-think.com') {

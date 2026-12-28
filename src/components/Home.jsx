@@ -75,7 +75,7 @@ export default function Home() {
           {HOME_CATEGORIES.map((category, index) => <div key={category.id} id={`wt-home-panel-${index}`} role="tabpanel" aria-labelledby={`wt-home-tab-${index}`} hidden={selected !== index} tabIndex={0} className="home-service-panel" data-scene={category.id}>
             <div className="home-service-model"><ServiceObject type={category.model} label={category.modelLabel} /></div>
             <div className="home-service-detail">
-              <h3>{category.title}</h3><p>{category.description}</p>
+              {category.title && <h3>{category.title}</h3>}{category.description && <p>{category.description}</p>}
               <ul>{category.services.map(service => <li key={service.id}><a href={service.href}>{service.name}<ArrowRight size={16} aria-hidden="true" /></a></li>)}</ul>
             </div>
           </div>)}
