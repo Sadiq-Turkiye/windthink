@@ -631,28 +631,31 @@ const scenes = {
   </>,
 
   'hydro-machinery': () => <>
-    {/* Water arrives through the penstock, spins the runner inside the spiral casing, then leaves
-        through the draft tube elbow into the tailwater. */}
-    <path className="si-m dash" d="M24 100H296" />
-    <ellipse className="si-w" cx="160" cy="76" rx="52" ry="10" />
-    <path className="si-w" d="M108 46V76A52 10 0 0 0 212 76V46" />
-    <ellipse className="si-w" cx="160" cy="46" rx="52" ry="10" />
-    <ellipse className="si-l" cx="160" cy="46" rx="20" ry="4" />
-    <path className="si-m" d={range(7, i => `M${118 + i * 14} 55V${83 - Math.abs(3 - i)}`).join('')} />
-    <rect className="si-w" x="155" y="86" width="10" height="28" />
-    <path className="si-tailwater" d="M14 150C20 148 26 151 32 149S40 150 46 149V176H14Z" />
-    <path className="si-water-sheet" d="M150 141L146 152Q146 158 138 158L44 154V174H150Q174 174 174 156L170 141Z" />
-    <path className="si-stream" d="M160 146C160 162 150 166 136 166L48 164" />
-    <path className="si-pipe" d="M206 128H304" />
-    <path className="si-stream" d="M304 128H210" />
-    <ellipse className="si-w" cx="160" cy="128" rx="50" ry="17" />
-    <path className="si-s thin" d="M126 120C140 112 182 112 200 124" />
-    <ellipse className="si-k" cx="160" cy="128" rx="16" ry="5" />
-    <text className="si-text sm" x="222" y="50">Generator</text>
-    <text className="si-text sm" x="218" y="148">Spiral casing</text>
-    <text className="si-text sm" x="70" y="150">Draft tube</text>
-    <text className="si-text sm" x="16" y="144">Tailwater</text>
-    <text className="si-text sm" x="252" y="122">Penstock</text>
+    {/* Section through a vertical Francis unit in its powerhouse: water comes down the penstock into the
+        spiral casing (cut on both sides of the runner), turns the runner and the shaft drives the
+        generator above; the water then leaves through the draft tube into the tailwater. */}
+    <path className="si-concrete" d="M70 70H306V172H70Z" />
+    <path className="si-s" d="M70 70H306" />
+    <rect className="si-w" x="118" y="28" width="84" height="40" rx="3" />
+    <path className="si-m" d={range(9, i => `M${126 + i * 9} 32V64`).join('')} />
+    <rect className="si-w" x="155" y="68" width="10" height="26" />
+    <path className="si-water-sheet" d="M222 88H306V112H222Z" />
+    <path className="si-stream" d="M304 100H226" />
+    <circle className="si-water-sheet" cx="206" cy="100" r="18" />
+    <circle className="si-water-sheet" cx="122" cy="100" r="12" />
+    <path className="si-water-sheet" d="M148 112L144 134Q142 150 126 152L70 148V170H150Q182 170 182 140L176 112Z" />
+    <path className="si-stream" d="M162 116C162 150 150 160 120 160L74 159" />
+    <path className="si-k" d="M136 92H188L180 112H144Z" />
+    <path className="si-tailwater" d="M14 140C20 138 26 141 32 139S44 140 50 139 62 141 70 139V172H14Z" />
+    <path className="si-ripple" d="M18 141c4-1.3 7 1.3 11 0s7 1.3 11 0 7 1.3 11 0 7 1.3 11 0" />
+    <rect className="si-soil" x="14" y="172" width="292" height="8" />
+    <path className="si-s" d="M14 172H306" />
+    <text className="si-text sm" x="210" y="44">Generator</text>
+    <text className="si-text sm" x="172" y="82">Shaft</text>
+    <text className="si-text sm" x="250" y="82">Penstock</text>
+    <text className="si-text sm" x="210" y="132">Spiral casing</text>
+    <text className="si-text sm" x="84" y="142">Draft tube</text>
+    <text className="si-text sm" x="18" y="132">Tailwater</text>
   </>,
 
   'urban-environment': () => <>
@@ -888,34 +891,35 @@ const scenes = {
   </>,
 
   'nacelle-cutaway': () => <>
-    {/* The rotor is seen edge-on: one blade points up, the other two point down at 120 degrees and
-        overlap, so they look half as long. The tower is shortened with a break line. */}
-    <path className="si-w" d="M188 104L186.6 128H201.4L200 104Z" />
-    <path className="si-s thin" d="M183 129l4-2.5 4 2.5 4-2.5 4 2.5 4-2.5 2 1.2M183 135l4-2.5 4 2.5 4-2.5 4 2.5 4-2.5 2 1.2" />
-    <path className="si-w" d="M186.2 136L184 172H204L201.8 136Z" />
-    <Ground y={172} />
-    <path className="si-w" d="M66 76C70 40 74 22 78 8L82 8C82 30 80 54 78 76Z" />
-    <path className="si-w" d="M70 84C72 100 74 112 77 124L81 124C81 112 80 98 80 84Z" />
-    <path className="si-w" d="M66 84C68 100 70 112 73 126L77 126C77 113 77 100 77 84Z" />
-    <path className="si-w" d="M92 58C74 60 60 70 56 80C60 90 74 100 92 102Z" />
-    <rect className="si-w" x="92" y="56" width="178" height="48" rx="8" />
-    <path className="si-s thin dash" d="M100 62H262M100 98H262" />
-    <path className="si-bus" d="M92 80H152" />
-    <rect className="si-w" x="104" y="68" width="14" height="24" rx="2" />
-    <circle className="si-s thin" cx="111" cy="80" r="4" />
-    <rect className="si-w" x="152" y="64" width="44" height="32" rx="3" />
-    <circle className="si-s thin" cx="166" cy="82" r="9" />
-    <circle className="si-s thin" cx="185" cy="74" r="5.5" />
-    <circle className="si-k" cx="166" cy="82" r="2" />
-    <path className="si-bus" d="M196 80H212" />
-    <rect className="si-k" x="203" y="76" width="4" height="8" />
-    <rect className="si-w" x="212" y="66" width="46" height="28" rx="6" />
-    <path className="si-m" d={range(7, i => `M${218 + i * 5.5} 70V90`).join('')} />
-    <path className="si-m" d="M111 68V40M174 64V40M235 66V40M128 80V118" />
-    <text className="si-text" x="92" y="36">Main bearing</text>
+    {/* Close-up of the top of the turbine, cut open from the side. The blades and the tower run on past
+        the edges of the picture; inside the nacelle the drivetrain runs from the hub to the generator. */}
+    <path className="si-w" d="M176 108L172 184H204L200 108Z" />
+    <rect className="si-k" x="170" y="104" width="36" height="5" rx="1.5" />
+    <path className="si-w" d="M73 64C71 40 72 18 75 -4H86C87 18 86 40 84 64Z" />
+    <path className="si-w" d="M73 102C71 126 72 158 75 184H86C87 158 86 126 84 102Z" />
+    <path className="si-w" d="M100 60C78 62 62 72 56 83C62 94 78 104 100 106Z" />
+    <circle className="si-s thin" cx="84" cy="83" r="7" />
+    <rect className="si-w" x="100" y="58" width="176" height="50" rx="10" />
+    <path className="si-m" d="M106 100H270" />
+    <path className="si-bus" d="M91 83H152" />
+    <rect className="si-w" x="110" y="70" width="14" height="26" rx="2" />
+    <circle className="si-s thin" cx="117" cy="83" r="4.5" />
+    <rect className="si-w" x="152" y="66" width="44" height="34" rx="3" />
+    <circle className="si-s thin" cx="168" cy="85" r="10" />
+    <circle className="si-s thin" cx="186" cy="75" r="5.5" />
+    <circle className="si-k" cx="168" cy="85" r="2" />
+    <path className="si-bus" d="M196 76H214" />
+    <rect className="si-k" x="203" y="72" width="4" height="8" />
+    <rect className="si-w" x="214" y="66" width="48" height="30" rx="6" />
+    <path className="si-m" d={range(7, i => `M${220 + i * 6} 70V92`).join('')} />
+    <path className="si-m" d="M117 70V40M174 66V40M238 66V40M136 83V122M188 106V136" />
+    <text className="si-text" x="98" y="36">Main bearing</text>
     <text className="si-text" x="160" y="36">Gearbox</text>
-    <text className="si-text" x="220" y="36">Generator</text>
-    <text className="si-text" x="114" y="126">Main shaft</text>
+    <text className="si-text" x="222" y="36">Generator</text>
+    <text className="si-text" x="118" y="132">Main shaft</text>
+    <text className="si-text" x="192" y="146">Yaw bearing</text>
+    <text className="si-text sm" x="18" y="20">Blade</text>
+    <text className="si-text sm" x="210" y="172">Tower</text>
   </>,
 
   'drivetrain-inspection': () => {

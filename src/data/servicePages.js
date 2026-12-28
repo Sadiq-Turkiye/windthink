@@ -75,9 +75,9 @@ export const SERVICE_PAGES = [
     description: 'Site development, measurement and energy assessment for informed wind-project decisions.',
     hero: 'wind-measurement',
     scope: [
-      { title: 'Project development', image: 'wind-measurement', points: ['Site selection and pre-feasibility', 'Measurement mast planning', 'Campaign installation coordination'] },
-      { title: 'Resource assessment', image: 'wind-anemometer', points: ['Monitoring and resource mapping', 'Yield, losses and uncertainty', 'Resource studies with MEGAJOULE'] },
-      { title: 'Layout & modelling', image: 'wind-layout', points: ['Micrositing and site suitability', 'WAsP and CFD wind modelling', 'Repowering, hybrids and storage'] },
+      { title: 'Wind Measurement Campaigns', image: 'wind-measurement', points: ['Site selection and pre-feasibility', 'Measurement mast planning', 'Campaign installation coordination'] },
+      { title: 'Wind Resource and Energy Yield Assessment', image: 'wind-anemometer', points: ['Monitoring and resource mapping', 'Yield, losses and uncertainty', 'Resource studies with MEGAJOULE'] },
+      { title: 'Power Curve Verification', image: 'wind-layout', points: ['Micrositing and site suitability', 'WAsP and CFD wind modelling', 'Repowering, hybrids and storage'] },
     ],
     steps: [
       { title: 'Plan', text: 'Define the site and measurement campaign.' },
