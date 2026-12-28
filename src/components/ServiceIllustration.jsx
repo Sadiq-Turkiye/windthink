@@ -1061,27 +1061,28 @@ const scenes = {
   </>,
 
   'turbine-maintenance': () => {
-    // Main-component exchange: the rotor is parked, the crawler crane's boom reaches above the hub
-    // and the component hangs beside the nacelle. The technician at the bottom gives the scale.
-    const a = [178, 132], b = [214, 6], n = 14, off = 5
+    // Main-component exchange: the rotor is parked with one blade up, the crawler crane's boom stays
+    // clear of the blades, and the component hangs from the hook beside the hub at nacelle height.
+    // The technician at the bottom gives the scale.
+    const a = [160, 124], b = [210, 4], n = 14, off = 5
     const len = Math.hypot(b[0] - a[0], b[1] - a[1]), ux = (b[0] - a[0]) / len, uy = (b[1] - a[1]) / len
     const px = -uy * off, py = ux * off
     const rail = (k, t) => [a[0] + (b[0] - a[0]) * t + px * k, a[1] + (b[1] - a[1]) * t + py * k].map(v => v.toFixed(1))
     let boom = `M${rail(0, 0)}L${rail(0, 1)}M${rail(1, 0)}L${rail(1, 1)}`
     for (let i = 0; i < n; i++) boom += `M${rail(i % 2, i / n)}L${rail((i + 1) % 2, (i + 1) / n)}`
     return <>
-      <Turbine x={252} h={124} r={34} still angle={60} />
+      <Turbine x={252} h={116} r={30} still angle={0} />
       <path className="si-s thin" d={boom} />
-      <path className="si-s thin" d="M216 7V20" />
-      <rect className="si-w" x="207" y="20" width="18" height="11" rx="2" />
-      <circle className="si-s thin" cx="216" cy="25.5" r="3" />
-      <path className="si-acc-d" d="M226 25.5H246" />
-      <path className="si-s thin" d="M172 124L196 70" />
-      <rect className="si-w" x="160" y="124" width="42" height="14" rx="2" />
-      <rect className="si-k" x="150" y="126" width="12" height="10" rx="1.5" />
-      <rect className="si-w" x="190" y="114" width="12" height="10" rx="1.5" />
-      <rect className="si-k" x="154" y="139" width="52" height="8" rx="4" />
-      <Person x={120} y={150} s={.6} />
+      <path className="si-s thin" d={`M${rail(0, 1)}L${rail(1, 1)}L217 5V30`} />
+      <rect className="si-w" x="208" y="30" width="18" height="11" rx="2" />
+      <circle className="si-s thin" cx="217" cy="35.5" r="3" />
+      <path className="si-acc-d" d="M228 35.5H239" />
+      <path className="si-s thin" d="M146 124L152 104L158 116" />
+      <rect className="si-k" x="134" y="126" width="12" height="10" rx="1.5" />
+      <rect className="si-w" x="144" y="124" width="44" height="14" rx="2" />
+      <rect className="si-w" x="176" y="112" width="12" height="12" rx="1.5" />
+      <rect className="si-k" x="140" y="139" width="52" height="8" rx="4" />
+      <Person x={96} y={150} s={.6} />
       <Ground />
     </>
   },
