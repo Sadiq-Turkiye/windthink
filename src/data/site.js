@@ -1,3 +1,10 @@
+// Only pages that exist: Partners, Our Approach and Project footprint are not pages of their own.
+export const CORPORATE_LINKS = [
+  { label: 'Corporate', href: '/corporate' },
+  { label: 'About Us', href: '/about' },
+  { label: 'References', href: '/references' }
+]
+
 export const SERVICE_LINKS = [
   { label: 'Wind Energy', href: '/services/wind-energy' },
   { label: 'Solar Energy', href: '/services/solar-energy' },

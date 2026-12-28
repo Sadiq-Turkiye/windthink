@@ -1,5 +1,5 @@
 import { Instagram, LinkedIn, Logo, Mail, Phone, Pin } from './Icons.jsx'
-import { CONTACT, SERVICE_LINKS, SOCIALS } from '../data/site.js'
+import { CONTACT, CORPORATE_LINKS, SERVICE_LINKS, SOCIALS } from '../data/site.js'
 import { LEGAL_PAGES, legalPath } from '../data/legal.js'
 import '../styles/legal.css'
 
@@ -23,6 +23,15 @@ export default function Footer() {
                   : <span key={label} className="is-inert" aria-label={label} role="img"><Icon /></span>
               })}
             </div>
+          </div>
+
+          <div className="footer-col">
+            <h4>CORPORATE</h4>
+            <ul>
+              {CORPORATE_LINKS.map((l) => (
+                <li key={l.label}><a href={l.href}>{l.label}</a></li>
+              ))}
+            </ul>
           </div>
 
           <div className="footer-col">
