@@ -172,7 +172,7 @@ section.container:is(.services-overview-hero, .service-detail-hero, .corporate-h
 @media (max-width: 850px) { .home-page .about-experience .section-head h2 { font-size: 28px; } }
 :root main.about-page .who p { hyphens: manual; -webkit-hyphens: manual; text-align: justify; text-align-last: start; }
 /* Phones: narrow lines leave wide gaps when justified, so align left. */
-@media (max-width: 580px) { :root main.about-page .who p { text-align: left; } }
+@media (max-width: 580px) { :root main.about-page .who p { text-align: justify; text-align-last: start; hyphens: auto; -webkit-hyphens: auto; font-size: 16px; } }
 
 /* References hero: the "+5 GW" counter, larger and centred in the space beside the heading. */
 @media (min-width: 1101px) {
