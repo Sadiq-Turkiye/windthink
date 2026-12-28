@@ -354,41 +354,50 @@ function Gear({ cx, cy, r, teeth, id }) {
 }
 
 function IntegrityModel({ id }) {
-  const [hx, hy] = P(70, 0, 140)
+  // A complete drivetrain on a test bed: hub, main bearing, main shaft, gearbox and generator in line.
+  // The main bearing is lifted out above its housing for inspection, and the magnifier examines a
+  // crack on the gearbox casing.
+  const ring = (x, yc, r) => sequence(25, i => { const t = i * Math.PI / 12; return P(x, r * Math.cos(t), yc + r * Math.sin(t)) }).map((v, i) => `${i ? 'L' : 'M'}${v[0].toFixed(1)},${v[1].toFixed(1)}`).join('') + 'Z'
+  const [lx, ly] = P(-6, 24, 40)
   return <Plinth id={id}>
-    <g className="so-explode-guides" stroke="#8397b1" strokeDasharray="3 5" fill="none">
-      <path d={`M${P(-62, 0, 48)}L${P(-62, 0, 118)}M${P(5, 0, 50)}L${P(5, 0, 118)}M${P(50, 0, 40)}L${P(50, 0, 118)}`} />
-    </g>
+    <Box id={id} x={-128} z={-26} w={236} d={52} y={4} h={8} top="side" front="navy" side="navy" />
+    <Box id={id} x={-126} z={-18} w={16} d={36} y={12} h={38} top="porcelain" front="silver" side="side" />
+    <Box id={id} x={-100} z={-16} w={22} d={32} y={12} h={30} top="porcelain" front="silver" side="side" />
+    <Box id={id} x={-78} z={-5} w={44} d={10} y={26} h={10} top="silver" front="silver" side="side" />
+    <Box id={id} x={-34} z={-24} w={56} d={48} y={12} h={52} top="porcelain" front="silver" side="side" />
+    <Gear id={id} cx={P(-6, 0, 64)[0]} cy={P(-6, 0, 64)[1]} r={17} teeth={16} />
+    <path className="so-crack" d={`M${P(-18, 24, 56)}L${P(-12, 24, 49)}L${P(-16, 24, 44)}L${P(-8, 24, 36)}L${P(-11, 24, 30)}`} />
+    <Box id={id} x={22} z={-4} w={14} d={8} y={34} h={8} top="silver" front="navy" side="navy" />
+    <Box id={id} x={36} z={-20} w={66} d={40} y={12} h={42} top="porcelain" front="porcelain" side="side" />
+    {sequence(9, i => <path key={i} className="so-fin" d={`M${P(42 + i * 7, 20.5, 48)}L${P(42 + i * 7, 20.5, 18)}`} />)}
+    <path className="so-etch" d={`M${P(-89, 0, 44)}L${P(-89, 0, 78)}`} strokeDasharray="3 4" />
     <g className="so-model-float so-animated">
-      <Box id={id} x={-80} z={-25} y={118} w={150} d={50} h={44} top="porcelain" front="silver" side="side" />
-      <ellipse className="so-face" cx={hx + 6} cy={hy} rx="11" ry="16" fill={material(id, 'porcelain')} stroke="#8092a8" />
-      <path className="so-face" d={`M${hx + 6} ${hy - 16}Q${hx + 34} ${hy} ${hx + 6} ${hy + 16}Z`} fill={material(id, 'silver')} stroke="#8092a8" strokeWidth=".7" />
-      <path className="so-face" d={`M${hx + 10} ${hy - 12}C${hx + 6} ${hy - 50} ${hx + 14} ${hy - 90} ${hx + 18} ${hy - 112}C${hx + 22} ${hy - 90} ${hx + 20} ${hy - 50} ${hx + 16} ${hy - 12}Z`} fill={material(id, 'porcelain')} stroke="#8496ae" strokeWidth=".7" />
+      <path className="so-face" d={ring(-89, 98, 19)} fill={material(id, 'silver')} stroke="#7d8fa6" strokeWidth=".8" />
+      <path className="so-face" d={ring(-89, 98, 11)} fill={material(id, 'navy')} stroke="#7d8fa6" strokeWidth=".6" />
+      {sequence(8, i => { const t = i * Math.PI / 4, [cx, cy] = P(-89, 15 * Math.cos(t), 98 + 15 * Math.sin(t)); return <circle key={i} cx={cx} cy={cy} r="2.2" fill="#f5f8fb" stroke="#7d8fa6" strokeWidth=".5" /> })}
     </g>
-    <Box id={id} x={-92} z={-18} y={4} w={56} d={36} h={40} top="porcelain" front="navy" side="side" />
-    {sequence(5, i => <path key={i} className="so-fin" d={`M${P(-86 + i * 10, 18.5, 38)}L${P(-86 + i * 10, 18.5, 10)}`} />)}
-    <Box id={id} x={-22} z={-22} y={4} w={52} d={44} h={44} top="porcelain" front="silver" side="side" />
-    <Gear id={id} cx={P(4, 0, 48)[0]} cy={P(4, 0, 48)[1]} r={20} teeth={16} />
-    <Box id={id} x={40} z={-14} y={4} w={18} d={28} h={34} top="porcelain" front="porcelain" side="navy" />
-    <g className="so-scan so-scan-small"><g transform={`translate(${P(20, 40, 20)[0] + 38} ${P(20, 40, 20)[1] + 22}) rotate(-32) scale(.55)`}>
+    <g className="so-scan so-scan-small"><g transform={`translate(${lx} ${ly}) rotate(-32) scale(.5)`}>
       <rect className="so-face" x="-7" y="32" width="15" height="83" rx="6" fill={material(id, 'navy')} stroke="#59718f" />
       <circle className="so-face" r="49" fill={material(id, 'silver')} stroke="#7d92ac" strokeWidth="1.4" />
-      <circle className="so-lens" r="39" fill="#d1e3ed" fillOpacity=".6" stroke="#f4f9fc" strokeWidth="3" />
+      <circle className="so-lens" r="39" fill="#d1e3ed" fillOpacity=".55" stroke="#f4f9fc" strokeWidth="3" />
       <path d="M-25 -14A29 29 0 0 1 15 -26" fill="none" stroke="white" strokeWidth="3" strokeLinecap="round" />
     </g></g>
   </Plinth>
 }
 
 function MaintenanceModel({ id }) {
+  // A working turbine with the service van at its base. Along the front of the site a lifetime bar
+  // fills in: years in operation (dark), remaining design life (mid) and the life extension (light).
+  const tiles = sequence(9, i => ({ x: -112 + i * 24, top: i < 4 ? 'navy' : i < 7 ? 'side' : 'porcelain' }))
   return <Plinth id={id} terrain>
-    <Turbine id={id} x={262} y={104} height={172} radius={76} delay="-3s" />
-    <g className="so-model-float so-animated" transform="translate(330 128) scale(.5)"><Document id={id} x={0} y={0} kind="checklist" /></g>
-    <g transform="translate(176 280) scale(.42)">
-      <ellipse className="so-face" cy="16" rx="101" ry="29" fill={material(id, 'side')} stroke="#9daec2" />
-      <path className="so-face" d="M-83 8C-82 -107 77 -108 82 8Q3 42 -83 8Z" fill={material(id, 'porcelain')} stroke="#93a5bb" />
-      <path className="so-face" d="M-14 -74Q0 -82 13 -74L21 14Q0 19 -22 14Z" fill={material(id, 'silver')} stroke="#9cafc2" />
-      <path className="so-face" d="M-102 13Q-3 46 102 12L102 21Q4 58 -102 22Z" fill={material(id, 'porcelain')} stroke="#8da3bb" />
-    </g>
+    <Turbine id={id} x={274} y={78} height={158} radius={70} delay="-3s" />
+    <Box id={id} x={20} z={18} w={42} d={24} y={4} h={22} top="porcelain" front="silver" side="side" />
+    <Box id={id} x={62} z={18} w={16} d={24} y={4} h={16} top="porcelain" front="porcelain" side="navy" />
+    <polygon className="so-face" points={points([P(78.5, 22, 17), P(78.5, 38, 17), P(78.5, 38, 11), P(78.5, 22, 11)])} fill={material(id, 'glass')} />
+    {[30, 68].map(x => <ellipse key={x} cx={P(x, 42.5, 4)[0]} cy={P(x, 42.5, 4)[1]} rx="5" ry="3.4" fill="#344760" />)}
+    {tiles.map((t, i) => <g key={i} className="so-life-tile" style={{ '--i': i }}>
+      <Box id={id} x={t.x} z={60} w={20} d={14} y={3} h={4} top={t.top} front="side" side="side" />
+    </g>)}
   </Plinth>
 }
 

@@ -190,7 +190,14 @@ main .services-overview section.container.services-overview-hero > .service-obje
 .so-data-link { animation: so-data 1s linear infinite; }
 @keyframes so-data { to { stroke-dashoffset: -8; } }
 @media (prefers-reduced-motion: reduce) {
+  :where(.service-object) .so-life-tile { animation: none !important; }
   :where(.service-object) :is(.so-rotor, .so-model-float, .so-air, .so-air path, .so-cable, .so-block, .so-water-flow, .so-foam, .so-scan, .so-gear, .so-bar, .so-badge-tick, .so-grow-bar, .so-trend, .so-trend-dot, .so-tick, .so-data-link, .so-power, .so-sunbeams path, .so-sun-glow, .so-sun-rays) { animation: none !important; }
   .so-trend-dot { opacity: 1; }
   .so-ripples path { animation: none; opacity: .6; }
 }
+
+/* Asset integrity: the crack on the gearbox casing. */
+.so-crack { fill: none; stroke: #202c47; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+/* Maintenance and lifetime: the lifetime bar fills in, year block by year block. */
+.so-life-tile { animation: so-life 10s ease-out calc(var(--i) * .4s) infinite both; }
+@keyframes so-life { 0% { opacity: 0; transform: translateY(-10px); } 6%, 84% { opacity: 1; transform: none; } 94%, 100% { opacity: 0; transform: none; } }
