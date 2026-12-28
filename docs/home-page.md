@@ -19,10 +19,7 @@ Tabs activate on click, touch or keyboard focus. Arrow keys, Home and End move t
 
 The existing motion hook provides section entrances only; the hero illustration stays still and does not follow the mouse. There are no continuous artwork animations or playback controls. Reduced motion and document visibility stop motion, and keyboard focus reveals supporting sections. Content remains visible when JavaScript is unavailable.
 
-## Verification and build
+## Build
 
-`tests/home.spec.js` checks six widths from 320 to 1920 pixels, unclipped text, separated hero copy/art, service categories, contact navigation, absence of the removed project showcase and automated accessibility for each category. `tests/home-motion.spec.js` checks keyboard/touch tabs, reduced motion, visibility, a still hero illustration, SVG references and route changes. `tests/who-visual.spec.js` covers the shared diagram.
 
-Build with `VITE_SITE_URL=https://zaidoalkhateeb.github.io`, then run `scripts/prerender-references.mjs`. The latter writes the homepage content, canonical URL, WebSite/WebPage structured data and sitemap entry. Run the homepage checks against the preview server with `PLAYWRIGHT_PRODUCTION=1` to include the JavaScript-disabled production check.
-
-Screenshots from the layout checks are saved under `artifacts/home-final-*.png`.
+Build with `VITE_SITE_URL=https://zaidoalkhateeb.github.io`, then run `scripts/prerender-references.mjs`. The latter writes the homepage content, canonical URL, WebSite/WebPage structured data and sitemap entry.

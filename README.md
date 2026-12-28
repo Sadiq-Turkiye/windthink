@@ -17,14 +17,11 @@ npm run dev -- --host 127.0.0.1
 - http://localhost:5173/references
 - http://localhost:5173/contact
 
-## Build and Check
+## Build
 
 ```sh
 npm run build
-npx playwright test
 ```
-
-The browser checks cover five viewport widths, image loading, navigation, service filters, project, partner and service dialogs, service-menu anchors, and consultation links. References also has checks for project URLs, browser history, keyboard focus, enquiry context, production HTML and automated axe accessibility scans at desktop/mobile widths. Screenshots are saved to `artifacts/`. Set `PLAYWRIGHT_BASE_URL` when using a different local port. The configured Chromium executable path is machine-specific; update `playwright.config.js` for another machine.
 
 The Home page adds interactive Energy, Engineering and Consultancy artwork, a 19-second turbine rotation, Pause/Play, reduced-motion support and subtle mouse parallax. Implementation details and verification notes are in [docs/home-page.md](docs/home-page.md).
 
