@@ -18,6 +18,9 @@ if (!/^https?:$/.test(new URL(origin).protocol)) throw new Error('VITE_SITE_URL 
 const manifest = JSON.parse(await readFile(path.join(root, 'dist/.vite/manifest.json'), 'utf8'))
 const entry = manifest['index.html']
 const appShell = await readFile(path.join(root, 'dist/index.html'), 'utf8')
+// Tab icons come from index.html, so every generated page shows the same ones.
+const icons = (appShell.match(/<link rel="(?:icon|apple-touch-icon)"[^>]*>/g) || []).join('\n')
+if (!icons) throw new Error('No tab icon links found in index.html')
 const server = await createServer({
   root,
   server: { middlewareMode: true },
@@ -44,6 +47,7 @@ try {
 <meta property="og:image" content="${escape(metadata.image)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#202344">
+${icons}
 <script id="reference-schema" type="application/ld+json">${JSON.stringify(metadata.structuredData).replace(/</g, '\\u003c')}</script>
 ${(entry.css || []).map(css => '<link rel="stylesheet" href="/' + escape(css) + '">').join('\n')}
 <script type="module" crossorigin src="/${escape(entry.file)}"></script>
@@ -79,6 +83,7 @@ ${(entry.css || []).map(css => '<link rel="stylesheet" href="/' + escape(css) + 
 <meta property="og:image" content="${escape(metadata.image)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#202344">
+${icons}
 <script id="${page.schemaId || 'service-schema'}" type="application/ld+json">${JSON.stringify(metadata.structuredData).replace(/</g, '\\u003c')}</script>
 ${(entry.css || []).map(css => '<link rel="stylesheet" href="/' + escape(css) + '">').join('\n')}
 <script type="module" crossorigin src="/${escape(entry.file)}"></script>
