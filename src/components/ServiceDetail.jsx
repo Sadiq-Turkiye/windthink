@@ -20,11 +20,7 @@ export default function ServiceDetail({ service }) {
   return <article className="service-detail">
     <section className="container service-detail-hero">
       <div className="service-detail-copy">
-        <nav className="service-breadcrumb" aria-label="Breadcrumb">
-          <ol><li><a href="/">Home</a></li><li><a href="/services">Services</a></li><li aria-current="page">{service.name}</li></ol>
-        </nav>
         <h1 className={service.name.length > 28 ? 'is-long-title' : undefined}>{service.headingLines ? service.headingLines.map(line => <span className="service-title-line" key={line}>{line}{' '}</span>) : service.name}</h1>
-        <p className="service-detail-subtitle">{service.subtitle}</p>
         <p className="service-detail-description">{service.description}</p>
         <HeroActions className="service-detail-actions"
           primary={{ label: 'Discuss your project', href: enquiry }}
