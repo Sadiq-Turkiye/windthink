@@ -512,6 +512,6 @@ export default function ServiceObject({ type, label }) {
 
 export function ServiceObjectHero() {
   return <div className="services-overview-hero-image service-object-hero">
-    <ServiceObject type="campus" label="Wind turbines, solar arrays and a transformer on a layered foundation. Assembled model view." />
+    <HeroScene label="An engineering landscape: wind turbines and a measurement mast on a ridge, a solar farm and a substation, linked by cables on layered ground" />
   </div>
 }
