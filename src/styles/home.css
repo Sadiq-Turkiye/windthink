@@ -313,5 +313,5 @@
   .home-page .home-hero h1 { order: 1; }
   .home-page .home-hero .home-hero-description { order: 2; margin-bottom: 0; }
   .home-page .home-hero .home-hero-figure { order: 3; margin: 8px auto 0; width: 100%; }
-  html:root main.home-page .home-hero .page-hero-actions.page-hero-actions, html:root .home-page .home-hero .page-hero-actions.page-hero-actions { order: 4; margin-top: 8px; }
+  html:root main.home-page .home-hero .page-hero-actions.page-hero-actions, html:root .home-page .home-hero .page-hero-actions.page-hero-actions { order: 4; margin-top: 20px; }
 }
