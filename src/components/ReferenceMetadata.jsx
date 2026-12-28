@@ -6,7 +6,7 @@ export default function ReferenceMetadata({ project, invalid }) {
     const origin = import.meta.env.VITE_SITE_URL || window.location.origin
     const metadata = referenceMetadata(project, origin)
     const previousTitle = document.title
-    document.title = invalid ? 'Project not found | WINDTHINK' : metadata.title
+    document.title = invalid ? 'WINDTHINK | Project not found' : metadata.title
     const undo = []
     function set(selector, tag, attrs) {
       const existing = document.head.querySelector(selector)

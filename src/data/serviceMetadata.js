@@ -5,7 +5,7 @@ export function serviceMetadata(service, origin = 'https://wind-think.com') {
   if (!service) return servicesOverviewMetadata(origin)
   const url = new URL(servicePath(service), origin).href
   return {
-    title: service.name + ' | WINDTHINK',
+    title: 'WINDTHINK | ' + service.name,
     description: service.subtitle + ' ' + service.description,
     url,
     image: new URL(serviceImagePath(service.hero), origin).href,
@@ -27,7 +27,7 @@ function servicesOverviewMetadata(origin) {
   const url = new URL('/services', origin).href
   const description = `Renewable energy, engineering design and project consultancy from one multidisciplinary team. Explore all ${SERVICE_CATALOGUE.length} WINDTHINK services.`
   return {
-    title: 'Services | WINDTHINK',
+    title: 'WINDTHINK | Services',
     description,
     url,
     image: new URL(serviceImagePath('services-overview'), origin).href,

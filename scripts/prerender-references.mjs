@@ -93,9 +93,9 @@ ${(entry.css || []).map(css => '<link rel="stylesheet" href="/' + escape(css) + 
   // LinkedIn see the right page without running JavaScript.
   const shareImage = new URL('/assets/home/turbine-hero-1600.webp', origin).href
   const shellPages = [
-    { route: 'about', title: 'About Us | WINDTHINK', description: 'WINDTHINK is a multidisciplinary engineering and consultancy team for energy projects, combining wind resource, electrical, civil, structural, geotechnical and financial expertise from greenfield to ready-to-build.' },
-    { route: 'contact', title: 'Contact Us | WINDTHINK', description: 'Talk to WINDTHINK about your renewable energy project. Visit our Istanbul office, call +90 212 497 09 82 or email info@wind-think.com.' },
-    ...LEGAL_PAGES.map(page => ({ route: page.id, title: page.title + ' | WINDTHINK', description: page.title + ' for the WINDTHINK website: how we handle your information and the terms for using this site.' })),
+    { route: 'about', title: 'WINDTHINK | About Us', description: 'WINDTHINK is a multidisciplinary engineering and consultancy team for energy projects, combining wind resource, electrical, civil, structural, geotechnical and financial expertise from greenfield to ready-to-build.' },
+    { route: 'contact', title: 'WINDTHINK | Contact Us', description: 'Talk to WINDTHINK about your renewable energy project. Visit our Istanbul office, call +90 212 497 09 82 or email info@wind-think.com.' },
+    ...LEGAL_PAGES.map(page => ({ route: page.id, title: 'WINDTHINK | ' + page.title, description: page.title + ' for the WINDTHINK website: how we handle your information and the terms for using this site.' })),
   ]
   for (const page of shellPages) {
     const url = new URL('/' + page.route, origin).href

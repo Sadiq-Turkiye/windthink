@@ -5,7 +5,7 @@ export function referenceMetadata(project, origin) {
   const path = project ? projectPath(project) : '/references'
   const url = new URL(path, origin).href
   return {
-    title: project ? project.name + ' | WINDTHINK References' : 'References | WINDTHINK',
+    title: project ? 'WINDTHINK | ' + project.name : 'WINDTHINK | References',
     description: project ? [project.scope, project.client, project.country, project.capacity].filter(Boolean).join('. ') + '.' : REFERENCE_DESCRIPTION,
     url,
     image: new URL(project ? project.image.src : '/assets/reference-hero-1280.webp', origin).href,
