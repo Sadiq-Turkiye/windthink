@@ -54,3 +54,6 @@
   .footprint-bar { flex-wrap: wrap; }
   .footprint-legend { margin-left: 0; width: 100%; }
 }
+
+/* Phones: only the "Explore by country" heading and count; the country tabs are left out. */
+@media (max-width: 700px) { .footprint-list ol { display: none; } .footprint-list-head { padding-bottom: 0; } .footprint-list { padding-bottom: 14px; } }
