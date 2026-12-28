@@ -263,3 +263,6 @@ html:root main .hero-aligned .page-hero-actions.page-hero-actions { margin-top: 
   html:root main label.check > span:not(.box) { text-align: justify; text-align-last: start; hyphens: auto; -webkit-hyphens: auto; }
   html:root main section.hero:is(.hero-references, .contact-hero) .hero-copy .intro { font-size: 16px; }
 }
+
+/* Phones: the contact page keeps the form only; the office map and the contact card are left out. */
+@media (max-width: 700px) { html:root main .map-section, html:root main .contact-grid > .info-card { display: none; } }

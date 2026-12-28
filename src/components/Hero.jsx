@@ -1,5 +1,6 @@
 import HeroActions from './HeroActions.jsx'
 import ContactHeroArt from './ContactHeroArt.jsx'
+import { CONTACT } from '../data/site.js'
 
 export default function Hero() {
   return (
@@ -24,7 +25,13 @@ export default function Hero() {
               if (box) box.scrollIntoView({ behavior: 'smooth', block: box.offsetHeight < window.innerHeight ? 'center' : 'start' })
               document.getElementById('name')?.focus({ preventScroll: true })
             } }}
-            secondary={{ label: 'Find our office', href: '#office' }}
+            secondary={{ label: 'Find our office', href: '#office', onClick: event => {
+              // Phones hide the map section, so the button opens the directions in Google Maps instead.
+              const office = document.getElementById('office')
+              if (office && office.offsetParent) return
+              event.preventDefault()
+              window.open(CONTACT.directions, '_blank', 'noopener,noreferrer')
+            } }}
           />
         </div>
 
