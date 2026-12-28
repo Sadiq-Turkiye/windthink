@@ -21,7 +21,8 @@ export const LEGAL_PAGES = [
         { list: [
           '**Enquiries.** The contact form on this website does not send your details to us or store them on a server. When you submit it, it prepares an email in your own email application, addressed to us. We only receive the information if you send that email. It contains your name, email address, company, country, the services you are interested in, your project description and anything else you choose to include.',
           '**Direct contact.** If you email or call us, we receive your contact details and the content of your message.',
-          '**Technical data.** This website is hosted on GitHub Pages. As with any website, the hosting provider receives technical information such as your IP address, browser type and the pages requested, so that it can deliver the site and keep it secure. We do not use analytics, advertising or tracking tools on this website.',
+          '**Technical data.** This website runs on a server operated by our web hosting provider and is delivered through Cloudflare, a content delivery and security service. As with any website, both receive technical information such as your IP address, browser type and the pages requested, so that they can deliver the site and keep it secure.',
+          '**Website statistics.** We use Cloudflare Web Analytics to understand how the website is used and how well it performs. A small script on each page sends Cloudflare technical information about your visit, such as the page viewed, the page that referred you, your browser and device type, and page loading times. It does not set cookies or store information in your browser. We do not use advertising tools or track you across other websites. See the [Cloudflare Privacy Policy](https://www.cloudflare.com/privacypolicy/) for details.',
           '**Embedded map.** The Contact page shows our office location using an embedded Google Map. When the map loads, Google receives technical information such as your IP address. See our [Cookie Policy](/cookie-policy) for details.',
         ] },
       ] },
@@ -29,6 +30,7 @@ export const LEGAL_PAGES = [
         'We use personal data only to:',
         { list: [
           'respond to your enquiry and discuss your project;',
+          'deliver, secure and improve this website;',
           'prepare proposals and manage our business relationship with you or your organisation;',
           'meet our legal, accounting and regulatory obligations.',
         ] },
@@ -39,14 +41,14 @@ export const LEGAL_PAGES = [
         { list: [
           'your explicit consent, which you give through the contact form and can withdraw at any time;',
           'the need to take steps at your request before entering into a contract, or to perform a contract;',
-          'our legitimate interest in responding to business enquiries and running our company;',
+          'our legitimate interest in responding to business enquiries, running our company, and keeping this website secure and working well;',
           'compliance with a legal obligation.',
         ] },
       ] },
       { id: 'sharing', title: 'Sharing your data', body: [
         'We share personal data only where necessary:',
         { list: [
-          'with service providers that support our operations, such as email and IT providers, under appropriate confidentiality obligations;',
+          'with service providers that support our operations, such as web hosting, website delivery and statistics (Cloudflare), email and IT providers, under appropriate confidentiality obligations;',
           'with partners or subcontractors working on your project, and only with your agreement;',
           'with authorities, courts or professional advisers when the law requires it.',
         ] },
@@ -72,7 +74,7 @@ export const LEGAL_PAGES = [
         'We use appropriate technical and organisational measures to protect personal data against loss, misuse and unauthorised access. No method of transmission over the internet is completely secure, so please avoid sending sensitive information by email.',
       ] },
       { id: 'changes', title: 'Changes to this policy', body: [
-        'We may update this policy from time to time. The date at the top of this page shows when it was last changed.',
+        'We may update this policy from time to time. The version published on this page is the one that applies.',
       ] },
       { id: 'contact', title: 'Contact', body: contactBlock },
     ],
@@ -85,10 +87,10 @@ export const LEGAL_PAGES = [
         'Cookies are small text files that a website stores on your device. Similar technologies, such as local storage, work in a comparable way. They can be used to make a site work, remember preferences or track visitors.',
       ] },
       { id: 'our-cookies', title: 'Cookies we set', body: [
-        'The WINDTHINK website does not set its own cookies. We do not use analytics, advertising or social media tracking cookies, and we do not store tracking information in your browser.',
+        'The WINDTHINK website does not set its own cookies. We do not use analytics, advertising or social media tracking cookies, and we do not store tracking information in your browser. The website statistics described in our [Privacy Policy](/privacy-policy) work without cookies.',
       ] },
       { id: 'third-party', title: 'Third-party services', body: [
-        'One page includes content from another provider, which may set its own cookies or use similar technologies:',
+        'This website uses the following services from other providers. Google Maps may set its own cookies or use similar technologies:',
         { table: {
           head: ['Provider', 'Where', 'Purpose', 'More information'],
           rows: [[
@@ -96,6 +98,11 @@ export const LEGAL_PAGES = [
             '[Contact page](/contact#office)',
             'Shows our office location on an embedded map. Google may set cookies and receives technical data such as your IP address when the map loads.',
             '[Google Privacy Policy](https://policies.google.com/privacy)',
+          ], [
+            'Cloudflare',
+            'All pages',
+            'Delivers and protects the website, and measures visits and page speed with Cloudflare Web Analytics. The statistics script does not set cookies. Cloudflare receives technical data such as your IP address.',
+            '[Cloudflare Privacy Policy](https://www.cloudflare.com/privacypolicy/)',
           ]],
         } },
         'Links to LinkedIn, Instagram and partner websites take you to those sites, where their own cookie policies apply.',
@@ -144,7 +151,7 @@ export const LEGAL_PAGES = [
         'Our [Privacy Policy](/privacy-policy) and [Cookie Policy](/cookie-policy) explain how we handle personal data and cookies.',
       ] },
       { id: 'changes', title: 'Changes to these terms', body: [
-        'We may update these terms at any time. The date at the top of this page shows when they were last changed. Continuing to use the website after a change means you accept the updated terms.',
+        'We may update these terms at any time. The version published on this page is the one that applies. Continuing to use the website after a change means you accept the updated terms.',
       ] },
       { id: 'law', title: 'Governing law', body: [
         'These terms are governed by the laws of the Republic of Türkiye. The courts and enforcement offices of Istanbul have jurisdiction over any dispute arising from them.',
