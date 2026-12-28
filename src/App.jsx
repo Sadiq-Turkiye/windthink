@@ -9,7 +9,6 @@ const WorldMap = lazy(() => import('./components/WorldMap.jsx'))
 import ContactHero from './components/Hero.jsx'
 import ContactSection from './components/ContactSection.jsx'
 import MapSection from './components/MapSection.jsx'
-import Corporate from './components/Corporate.jsx'
 import Home from './components/Home.jsx'
 import Services from './components/Services.jsx'
 import ServiceDetail from './components/ServiceDetail.jsx'
@@ -97,21 +96,25 @@ function Modal({ data, close }) {
   return <dialog ref={ref} className="detail-modal" onCancel={close} onClick={e => { if(e.target === e.currentTarget) close() }}><button className="close-button" onClick={close} aria-label="Close dialog"><X /></button>{data.service ? <><p className="eyebrow">{data.group}</p><h2>{data.service.name}</h2><p>{data.service.summary}</p><h3>What we deliver</h3><p>{data.service.detail}</p><a className="btn btn-solid" href={'mailto:info@wind-think.com?subject=' + encodeURIComponent('Service enquiry: ' + data.service.name)}>Discuss this service <ArrowRight size={18} /></a></> : data.partner ? <><p className="eyebrow">{data.category} partner</p><h2>{data.partner}</h2><p>Specialist expertise supporting coordinated renewable-energy project delivery.</p><a className="btn btn-solid" href={'mailto:info@wind-think.com?subject=' + encodeURIComponent('Partnership enquiry: ' + data.partner)}>Enquire about collaboration <ArrowRight size={18} /></a></> : <><h2>Start a conversation</h2><p>Talk to our team about your renewable energy project.</p><a className="contact-link" href="mailto:info@wind-think.com">info@wind-think.com <ArrowRight size={20} /></a><a className="contact-link" href="tel:+902124970982">+90 212 497 09 82</a><p>Anadolu Mah. Yıldırım Beyazıt Cad.<br />Karaduman Sk. No:1 D:3, Arnavutköy<br />Istanbul, Türkiye</p></>}</dialog>
 }
 export default function App() {
-  const path = window.location.pathname.replace(/\/$/, '')
+  const requestedPath = window.location.pathname.replace(/\/$/, '')
+  // The Corporate page was removed: its old address shows About Us.
+  const retiredCorporate = /^\/corporate(?:\.html)?$/.test(requestedPath)
+  if (retiredCorporate) window.history.replaceState(null, '', '/about' + window.location.search + window.location.hash)
+  const path = retiredCorporate ? '/about' : requestedPath
   const legal = getLegalPage(path.slice(1).replace(/\.html$/, ''))
-  const page = path === '' ? 'home' : legal ? 'legal' : path.startsWith('/services/') ? 'service-detail' : path.endsWith('corporate') ? 'corporate' : path.endsWith('contact') ? 'contact' : path.endsWith('services') ? 'services' : /^\/references(?:\/|$)/.test(path) ? 'references' : /^\/about(?:\.html)?$/.test(path) ? 'about' : 'not-found'
+  const page = path === '' ? 'home' : legal ? 'legal' : path.startsWith('/services/') ? 'service-detail' : path.endsWith('contact') ? 'contact' : path.endsWith('services') ? 'services' : /^\/references(?:\/|$)/.test(path) ? 'references' : /^\/about(?:\.html)?$/.test(path) ? 'about' : 'not-found'
   const requestedService = page === 'service-detail' ? path.slice('/services/'.length) : ''
   const retiredService = SERVICE_REDIRECTS[requestedService]
   const service = page === 'service-detail' ? getServicePage(retiredService || requestedService) : undefined
   // A retired service URL shows its replacement and corrects the address bar.
   if (retiredService && typeof window !== 'undefined') window.history.replaceState(null, '', '/services/' + retiredService + window.location.search + window.location.hash)
   const [modal, setModal] = useState(null)
-  useEffect(() => { if (!['references', 'home'].includes(page)) document.title = `${page === 'legal' ? legal.title : page === 'service-detail' ? service?.name || 'Service not found' : page === 'corporate' ? 'Corporate' : page === 'contact' ? 'Contact Us' : page === 'about' ? 'About Us' : page === 'services' ? 'Services' : page === 'not-found' ? 'Page not found' : 'References'} | WINDTHINK`; if(window.location.hash.length > 1) { const target = document.getElementById(decodeURIComponent(window.location.hash.slice(1))); if(target) requestAnimationFrame(() => target.scrollIntoView()) } const click = e => { const a = e.target.closest('a[href="#contact"]'); if(a && page !== 'contact') { e.preventDefault(); window.location.assign('/contact#contact') } }; document.addEventListener('click', click); return () => document.removeEventListener('click', click) }, [page, service, legal])
+  useEffect(() => { if (!['references', 'home'].includes(page)) document.title = `${page === 'legal' ? legal.title : page === 'service-detail' ? service?.name || 'Service not found' : page === 'contact' ? 'Contact Us' : page === 'about' ? 'About Us' : page === 'services' ? 'Services' : page === 'not-found' ? 'Page not found' : 'References'} | WINDTHINK`; if(window.location.hash.length > 1) { const target = document.getElementById(decodeURIComponent(window.location.hash.slice(1))); if(target) requestAnimationFrame(() => target.scrollIntoView()) } const click = e => { const a = e.target.closest('a[href="#contact"]'); if(a && page !== 'contact') { e.preventDefault(); window.location.assign('/contact#contact') } }; document.addEventListener('click', click); return () => document.removeEventListener('click', click) }, [page, service, legal])
   useServiceMetadata(service, page === 'services')
   return <>
     <Header />
     <main className={page === 'contact' ? 'contact-page' : page === 'about' ? 'about-page' : ''}>
-      {page === 'home' ? <Home /> : page === 'legal' ? <LegalPage page={legal} /> : page === 'services' ? <Services /> : page === 'service-detail' ? <ServiceDetail service={service} /> : page === 'corporate' ? <Corporate /> : page === 'not-found' ? <NotFound /> : page === 'contact' ? <><ContactHero /><ContactSection /><MapSection /></> : <>
+      {page === 'home' ? <Home /> : page === 'legal' ? <LegalPage page={legal} /> : page === 'services' ? <Services /> : page === 'service-detail' ? <ServiceDetail service={service} /> : page === 'not-found' ? <NotFound /> : page === 'contact' ? <><ContactHero /><ContactSection /><MapSection /></> : <>
         {page !== 'about' && <Hero page={page} />}
         {page === 'about' ? <About /> : <References />}
       </>}

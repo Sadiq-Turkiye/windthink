@@ -8,7 +8,6 @@ import { PROJECTS, projectPath } from '../src/data/projects.js'
 import { referenceMetadata } from '../src/data/referenceMetadata.js'
 import { SERVICE_PAGES, SERVICE_REDIRECTS, servicePath } from '../src/data/servicePages.js'
 import { serviceMetadata } from '../src/data/serviceMetadata.js'
-import { corporateMetadata } from '../src/data/corporate.js'
 import { homeMetadata } from '../src/data/home.js'
 import { LEGAL_PAGES, legalPath } from '../src/data/legal.js'
 
@@ -58,13 +57,11 @@ ${(entry.css || []).map(css => '<link rel="stylesheet" href="/' + escape(css) + 
   }
   const { default: ServiceDetail } = await server.ssrLoadModule('/src/components/ServiceDetail.jsx')
   const { default: Services } = await server.ssrLoadModule('/src/components/Services.jsx')
-  const { default: Corporate } = await server.ssrLoadModule('/src/components/Corporate.jsx')
   const { default: Home } = await server.ssrLoadModule('/src/components/Home.jsx')
   const contentPages = [
     { component: Home, route: '/', metadata: homeMetadata(origin), schemaId: 'home-schema' },
     { component: Services, route: '/services', metadata: serviceMetadata(undefined, origin) },
     ...SERVICE_PAGES.map(service => ({ component: ServiceDetail, props: { service }, route: servicePath(service), metadata: serviceMetadata(service, origin) })),
-    { component: Corporate, route: '/corporate', metadata: corporateMetadata(origin), schemaId: 'corporate-schema' },
   ]
   for (const page of contentPages) {
     const { metadata, route } = page
@@ -117,6 +114,14 @@ ${(entry.css || []).map(css => '<link rel="stylesheet" href="/' + escape(css) + 
     await writeFile(path.join(directory, 'index.html'), html)
     await writeFile(path.join(root, 'dist', page.route + '.html'), html)
   }
+  // The Corporate page was removed: its old address forwards to About Us.
+  {
+    const target = new URL('/about', origin).href
+    const html = '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Redirecting</title><link rel="canonical" href="' + escape(target) + '"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=' + escape(target) + '"><script>location.replace(' + JSON.stringify(target) + ' + location.hash)</script></head><body><a href="' + escape(target) + '">About Us</a></body></html>'
+    await mkdir(path.join(root, 'dist', 'corporate'), { recursive: true })
+    await writeFile(path.join(root, 'dist', 'corporate', 'index.html'), html)
+    await writeFile(path.join(root, 'dist', 'corporate.html'), html)
+  }
   // Retired service URLs: a static page that forwards to the replacement service.
   for (const [from, to] of Object.entries(SERVICE_REDIRECTS)) {
     const target = '/services/' + to
@@ -126,12 +131,11 @@ ${(entry.css || []).map(css => '<link rel="stylesheet" href="/' + escape(css) + 
     await writeFile(path.join(directory, 'index.html'), html)
     await writeFile(path.join(root, 'dist', 'services', from + '.html'), html)
   }
-  const urls = ['/', '/about', '/corporate', '/services', '/references', '/contact', ...LEGAL_PAGES.map(legalPath), ...PROJECTS.map(projectPath), ...SERVICE_PAGES.map(servicePath)]
+  const urls = ['/', '/about', '/services', '/references', '/contact', ...LEGAL_PAGES.map(legalPath), ...PROJECTS.map(projectPath), ...SERVICE_PAGES.map(servicePath)]
   await writeFile(path.join(root, 'dist/robots.txt'), 'User-agent: *\nAllow: /\n\nSitemap: ' + new URL('/sitemap.xml', origin).href + '\n')
   await writeFile(path.join(root, 'dist/sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + urls.map(url => '<url><loc>' + escape(new URL(url, origin).href) + '</loc></url>').join('') + '</urlset>')
   console.log('Pre-rendered References and ' + PROJECTS.length + ' project pages, with metadata and sitemap.')
   console.log('Pre-rendered the Services overview and ' + SERVICE_PAGES.length + ' service detail pages.')
-  console.log('Pre-rendered the Corporate overview.')
   console.log('Pre-rendered the Home page.')
   // The Partners page now lives on About Us: old links redirect there.
   console.log('Created static entry files for About, Contact and the ' + LEGAL_PAGES.length + ' legal pages, and a redirect from Partners.')
