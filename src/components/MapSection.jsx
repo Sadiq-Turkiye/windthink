@@ -18,7 +18,7 @@ export default function MapSection() {
     <section className="section map-section" id="office" tabIndex={-1} aria-label="Office location">
       <div className="container">
         <div className="section-head">
-          <h2>Visit us in İstanbul</h2>
+          <h2>Visit us in Istanbul</h2>
           <a className="btn btn-solid map-directions" href={CONTACT.directions} target="_blank" rel="noopener noreferrer" aria-label="Get directions to the WINDTHINK office in Google Maps (opens in a new tab)">
             <Navigation aria-hidden="true" />
             Get directions
@@ -29,7 +29,7 @@ export default function MapSection() {
           <span className="map-loading">Loading map…</span>
           <iframe
             className="live-map"
-            title="Map showing the WINDTHINK office in Arnavutköy, İstanbul"
+            title="Map showing the WINDTHINK office in Arnavutköy, Istanbul"
             src={EMBED}
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"

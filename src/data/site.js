@@ -21,9 +21,9 @@ export const SOCIALS = [
 ]
 
 export const CONTACT = {
-  office: 'İstanbul Headquarters',
-  address: ['Anadolu Mah. Yıldırım Beyazıt Cad.', 'Karaduman Sk. No:1 D:3, Arnavutköy', 'İstanbul, Türkiye'],
-  city: 'İstanbul, Türkiye',
+  office: 'Istanbul Headquarters',
+  address: ['Anadolu Mah. Yıldırım Beyazıt Cad.', 'Karaduman Sk. No:1 D:3, Arnavutköy', 'Istanbul, Türkiye'],
+  city: 'Istanbul, Türkiye',
   phone: '+90 212 497 09 82',
   phoneHref: 'tel:+902124970982',
   whatsappHref: '',

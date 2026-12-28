@@ -23,7 +23,7 @@ export function homeMetadata(origin = 'https://wind-think.com') {
         { '@type': 'WebSite', '@id': `${url}#website`, name: 'WINDTHINK', url },
         { '@type': 'Organization', '@id': `${url}#organization`, name: 'WINDTHINK', url, email: 'info@wind-think.com', telephone: '+90 212 497 09 82',
           description: 'Multidisciplinary engineering and consultancy for renewable energy projects.',
-          address: { '@type': 'PostalAddress', streetAddress: 'Anadolu Mah. Yıldırım Beyazıt Cad. Karaduman Sk. No:1 D:3', addressLocality: 'Arnavutköy', addressRegion: 'İstanbul', addressCountry: 'TR' },
+          address: { '@type': 'PostalAddress', streetAddress: 'Anadolu Mah. Yıldırım Beyazıt Cad. Karaduman Sk. No:1 D:3', addressLocality: 'Arnavutköy', addressRegion: 'Istanbul', addressCountry: 'TR' },
           sameAs: ['https://www.linkedin.com/company/windthink/', 'https://www.instagram.com/wind_think/'] },
         { '@type': 'WebPage', '@id': `${url}#webpage`, name: 'WINDTHINK | Renewable Energy Engineering', url, isPartOf: { '@id': `${url}#website` }, about: { '@id': `${url}#organization` } },
       ],

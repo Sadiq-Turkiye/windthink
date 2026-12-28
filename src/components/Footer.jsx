@@ -56,7 +56,7 @@ export default function Footer() {
               </li>
               <li>
                 <span className="ico"><Pin /></span>
-                <a href={CONTACT.directions} target="_blank" rel="noopener noreferrer" aria-label="WINDTHINK office in İstanbul, Türkiye: directions in Google Maps">{CONTACT.city}</a>
+                <a href={CONTACT.directions} target="_blank" rel="noopener noreferrer" aria-label="WINDTHINK office in Istanbul, Türkiye: directions in Google Maps">{CONTACT.city}</a>
               </li>
             </ul>
           </div>

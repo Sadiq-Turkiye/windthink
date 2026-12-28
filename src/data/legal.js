@@ -13,7 +13,7 @@ export const LEGAL_PAGES = [
     title: 'Privacy Policy',
     sections: [
       { id: 'who-we-are', title: 'Who we are', body: [
-        `This website is operated by WINDTHINK, an engineering and consultancy company for renewable energy projects based in İstanbul, Türkiye. WINDTHINK is the data controller for the personal data described in this policy.`,
+        `This website is operated by WINDTHINK, an engineering and consultancy company for renewable energy projects based in Istanbul, Türkiye. WINDTHINK is the data controller for the personal data described in this policy.`,
         ...contactBlock,
       ] },
       { id: 'what-we-collect', title: 'What we collect', body: [
@@ -147,7 +147,7 @@ export const LEGAL_PAGES = [
         'We may update these terms at any time. The date at the top of this page shows when they were last changed. Continuing to use the website after a change means you accept the updated terms.',
       ] },
       { id: 'law', title: 'Governing law', body: [
-        'These terms are governed by the laws of the Republic of Türkiye. The courts and enforcement offices of İstanbul have jurisdiction over any dispute arising from them.',
+        'These terms are governed by the laws of the Republic of Türkiye. The courts and enforcement offices of Istanbul have jurisdiction over any dispute arising from them.',
       ] },
       { id: 'contact', title: 'Contact', body: contactBlock },
     ],
