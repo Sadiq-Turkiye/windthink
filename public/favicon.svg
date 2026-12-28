@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <!-- WT from the WINDTHINK wordmark: WIND's W in grey, THINK's T in white, on the brand navy. -->
-  <rect width="100" height="100" rx="20" fill="#1c204c"/>
-  <clipPath id="c"><rect x="0" y="27" width="100" height="46"/></clipPath>
-  <g clip-path="url(#c)" fill="none" stroke-width="8" stroke-linejoin="miter" stroke-miterlimit="10">
-    <path d="M6 18 17 82 29 24 41 82 52 18" stroke="#aba9a9"/>
-    <path d="M55 31H93M74 27V80" stroke="#fff"/>
+  <!-- WT from the WINDTHINK wordmark, in the header logo's colours: grey W, navy T, no background. -->
+  <style>.t{stroke:#1c204c}@media (prefers-color-scheme:dark){.t{stroke:#fff}}</style>
+  <clipPath id="c"><rect x="0" y="18" width="100" height="64"/></clipPath>
+  <g clip-path="url(#c)" fill="none" stroke-width="10" stroke-linejoin="miter" stroke-miterlimit="10">
+    <path d="M1 6 14.5 92 28 24 41.5 92 55 6" stroke="#aba9a9"/>
+    <path class="t" d="M58 23H99M78.5 18V90"/>
   </g>
 </svg>
