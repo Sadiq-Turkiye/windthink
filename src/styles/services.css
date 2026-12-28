@@ -124,3 +124,6 @@ main .services-overview .service-catalogue-grid .service-help p { margin: 12px 0
 .service-help-button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { main .services-overview .service-catalogue-grid .service-help, .service-help-button svg { transition: none; } }
 @media (min-width: 581px) { main .services-overview .service-catalogue-grid .service-help { justify-content: center; } .service-help-button { margin-top: 4px; } }
+
+/* Phones: the "Not sure where to start?" box is left out. */
+@media (max-width: 700px) { .services-overview .service-help { display: none; } }
