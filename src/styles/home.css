@@ -286,7 +286,7 @@
   transition: background-color .2s ease;
 }
 .home-page .home-service-detail .home-service-links li a:hover { background: #f4f6f9; text-decoration: none; }
-.home-service-link-number { font-size: 12px; color: #8a97aa; letter-spacing: .04em; }
+.home-service-link-number { font-size: 12px; color: #68768a; letter-spacing: .04em; } /* 4.6:1 on white (WCAG AA) */
 .home-service-link-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
 .home-service-link-name { font-size: 17px; font-weight: 500; line-height: 1.35; color: var(--ink); }
 .home-service-link-summary { font-size: 13.5px; line-height: 1.45; color: #5d6b80; text-wrap: pretty; }
