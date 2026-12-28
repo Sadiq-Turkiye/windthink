@@ -47,7 +47,7 @@ function Hero({ page }) {
   </section>
 }
 function About() { return <>
-  <section className="container who" id="who"><div><h1 className="who-title">Who We Are</h1><p>WIND THINK is a multidisciplinary engineering and consultancy service provider specialising in energy projects. Our goal is to be a trusted, one-stop engineering partner, delivering comprehensive solutions across the entire project lifecycle.</p><p>We combine wind resource assessment, electrical, civil, structural, geotechnical and financial expertise to transform complex requirements into practical, reliable and economically viable solutions.</p><p>Through engineering excellence, innovation and technical expertise, we help our clients minimise risks, optimise project performance and deliver sustainable energy solutions worldwide.</p></div><WhoVisual /></section>
+  <section className="container who" id="who"><div><h1 className="who-title">Who We Are</h1><p>WIND THINK is a multidisciplinary engineering and consultancy provider specialising in energy projects, and a trusted, one-stop partner across the entire project lifecycle.</p><p>We combine wind resource, electrical, civil, structural, geotechnical and financial expertise to deliver practical, reliable and economically viable solutions that minimise risk and optimise project performance.</p></div><WhoVisual /></section>
   <AboutTimeline />
   <Suspense fallback={<section className="project-footprint" id="project-footprint" aria-busy="true" style={{ minHeight: 640 }} />}><WorldMap /></Suspense>
   <PartnerGrid />
