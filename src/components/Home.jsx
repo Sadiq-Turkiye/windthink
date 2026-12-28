@@ -76,7 +76,11 @@ export default function Home() {
             <div className="home-service-model"><ServiceObject type={category.model} label={category.modelLabel} /></div>
             <div className="home-service-detail">
               {category.title && <h3>{category.title}</h3>}{category.description && <p>{category.description}</p>}
-              <ul>{category.services.map(service => <li key={service.id}><a href={service.href}>{service.name}<ArrowRight size={16} aria-hidden="true" /></a></li>)}</ul>
+              <ul className="home-service-links">{category.services.map((service, i) => <li key={service.id}><a href={service.href}>
+                <span className="home-service-link-number" aria-hidden="true">0{i + 1}</span>
+                <span className="home-service-link-text"><span className="home-service-link-name">{service.name}</span><span className="home-service-link-summary">{service.summary}</span></span>
+                <span className="home-service-link-arrow" aria-hidden="true"><ArrowRight size={16} /></span>
+              </a></li>)}</ul>
             </div>
           </div>)}
         </div>
