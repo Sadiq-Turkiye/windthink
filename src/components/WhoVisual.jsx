@@ -7,7 +7,7 @@ const DISCIPLINES = [
   { id: 'wind', label: 'Wind assessment', Icon: Wind, x: 400, y: 42, href: '/services/wind-energy' },
   { id: 'electrical', label: 'Electrical', Icon: Zap, x: 668, y: 132, href: '/services/electrical-engineering' },
   { id: 'civil', label: 'Civil', Icon: Building2, x: 668, y: 318, href: '/services/civil-geotechnical' },
-  { id: 'structural', label: 'PCV', Icon: Columns3, x: 400, y: 408, href: '/services/project-contract-management' },
+  { id: 'structural', label: 'PCV', Icon: Columns3, x: 400, y: 408, href: '/services/wind-energy' },
   { id: 'geotechnical', label: 'Geotechnical', Icon: Layers, x: 132, y: 318, href: '/services/civil-geotechnical' },
   { id: 'financial', label: 'Financial', Icon: ChartNoAxesCombined, x: 132, y: 132, href: '/services/lenders-engineering' },
 ]

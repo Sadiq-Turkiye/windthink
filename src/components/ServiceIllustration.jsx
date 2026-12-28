@@ -372,6 +372,41 @@ const scenes = {
     </>
   },
 
+  'power-curve': () => {
+    // Power performance test: binned measurements are plotted against the warranted power curve
+    // (cut-in, rated power, cut-out); the mast stands two to four rotor diameters upwind of the turbine.
+    const x = v => 40 + v * 6.8, y = p => 150 - p * 104
+    const p = v => v < 3 ? 0 : v >= 25 ? 0 : v >= 12.5 ? 1 : 1 / (1 + Math.exp(-(v - 8.6) * .95))
+    const curve = range(51, i => { const v = i * .5; return `${i ? 'L' : 'M'}${x(v).toFixed(1)} ${y(v >= 12.5 ? 1 : p(v)).toFixed(1)}` }).join('') + `V${y(0)}`
+    const measured = [[4, -.01], [5, -.02], [6, .01], [7, -.03], [8, -.04], [9, -.02], [10, -.03], [11, -.02], [12, -.01], [13, 0], [14, -.01], [16, 0], [18, -.01]]
+    return <>
+      <path className="si-s thin" d="M40 34V150H222" />
+      {[0, 5, 10, 15, 20, 25].map(v => <g key={v}><path className="si-m" d={`M${x(v)} 150v3`} /><text className="si-text sm" x={x(v) - 2.5} y="161">{v}</text></g>)}
+      <path className="si-m dash" d={`M40 ${y(1)}H${x(25)}`} />
+      <path className="si-acc-d" d={curve} />
+      {measured.map(([v, d]) => <circle key={v} className="si-acc-dot" cx={x(v)} cy={y(Math.min(1, p(v) + d))} r="2.2" />)}
+      <text className="si-text sm" x="100" y="171">Wind speed (m/s)</text>
+      <text className="si-text sm" transform="translate(32 112) rotate(-90)">Power</text>
+      <text className="si-text sm" x={x(3) - 6} y={y(0) - 5}>Cut-in</text>
+      <text className="si-text sm" x={x(13.5)} y={y(1) - 6}>Rated power</text>
+      <text className="si-text sm" x={x(21)} y={y(0) - 5}>Cut-out</text>
+      <circle className="si-acc-dot" cx="150" cy="120" r="2.2" />
+      <text className="si-text sm" x="156" y="122">Measured</text>
+      <path className="si-acc-d" d="M146 132H154" />
+      <text className="si-text sm" x="156" y="134">Warranted</text>
+      <Lattice x={242} top={66} bottom={150} w={6} />
+      <path className="si-s thin" d="M248 68H256M256 68V63" />
+      <path className="si-k" d="M253.6 63a2.2 2.2 0 1 0 0 .1ZM258.4 63a2.2 2.2 0 1 0 0 .1Z" />
+      <Turbine x={290} h={92} r={20} duration="7s" />
+      <path className="si-acc" d="M228 44H246" />
+      <Arrow x={250} y={44} />
+      <text className="si-text sm" x="226" y="38">Wind</text>
+      <path className="si-s thin" d="M245 162H290M245 159V165M290 159V165" />
+      <text className="si-text sm" x="256" y="172">2–4 D</text>
+      <Ground x1={232} />
+    </>
+  },
+
   'solar-array': () => {
     // Side view: sunlight arrives from the upper left, every row tilts up toward it, and each row's
     // shadow falls behind it. The rows are spaced so a shadow never reaches the next row.
@@ -1118,6 +1153,7 @@ export const SERVICE_ILLUSTRATION_LABELS = {
   'wind-measurement': 'Met mast · wind measurement',
   'wind-anemometer': 'Anemometer & wind vane',
   'wind-layout': 'Wind farm layout plan',
+  'power-curve': 'Power curve verification',
   'solar-array': 'Photovoltaic array',
   'solar-measurement': 'Solar irradiance station',
   'solar-inverters': 'Inverter station · DC to AC',

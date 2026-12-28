@@ -7,6 +7,7 @@ export const SERVICE_MEDIA = {
   'electrical-drawings': 'Illustration of an electrical single-line diagram from 132 kV grid to 33 kV feeders',
   'wind-measurement': 'Illustration of a guyed meteorological mast with anemometers and wind vanes at several heights',
   'wind-anemometer': 'Illustration of a rotating cup anemometer and a wind vane mounted on a measurement mast',
+  'power-curve': 'Illustration of a measured power curve plotted against the warranted curve, with a measurement mast set two to four rotor diameters upwind of the turbine',
   'wind-layout': 'Illustration of a wind farm layout plan with two staggered rows across the prevailing wind, their wakes, terrain contours and north arrow',
   'solar-array': 'Illustration of photovoltaic rows tilted toward the sun, each casting its shadow behind it',
   'solar-measurement': 'Illustration of a solar measurement station with a horizontal and a plane-of-array pyranometer, temperature shield, data logger and a panel facing the sun',
@@ -75,9 +76,9 @@ export const SERVICE_PAGES = [
     description: 'Site development, measurement and energy assessment for informed wind-project decisions.',
     hero: 'wind-measurement',
     scope: [
-      { title: 'Wind Measurement Campaigns', image: 'wind-measurement', points: ['Site selection and pre-feasibility', 'Measurement mast planning', 'Campaign installation coordination'] },
-      { title: 'Wind Resource and Energy Yield Assessment', image: 'wind-anemometer', points: ['Monitoring and resource mapping', 'Yield, losses and uncertainty', 'Resource studies with MEGAJOULE'] },
-      { title: 'Power Curve Verification', image: 'wind-layout', points: ['Micrositing and site suitability', 'WAsP and CFD wind modelling', 'Repowering, hybrids and storage'] },
+      { title: 'Wind Measurement Campaigns', image: 'wind-measurement', points: ['Measurement mast planning and siting', 'Campaign installation coordination', 'Data monitoring and quality control'] },
+      { title: 'Wind Resource and Energy Yield Assessment', image: 'wind-layout', points: ['Wind resource mapping with WAsP and CFD', 'Energy yield, losses and uncertainty', 'Resource studies with MEGAJOULE'] },
+      { title: 'Power Curve Verification', image: 'power-curve', points: ['Power performance tests to IEC 61400-12', 'Site calibration and measurement set-up', 'Measured versus warranted power curve'] },
     ],
     steps: [
       { title: 'Plan', text: 'Define the site and measurement campaign.' },

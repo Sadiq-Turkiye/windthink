@@ -21,7 +21,6 @@ export default function Corporate() {
     <section className="container corporate-hero">
       <div className="corporate-hero-copy">
         <nav className="service-breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">Corporate</li></ol></nav>
-        <p className="eyebrow">Get to know WINDTHINK</p>
         <h1>Corporate</h1>
         <p className="corporate-subtitle">The expertise behind your project.</p>
         <p className="corporate-intro">Discover our company, explore our project experience and meet the partners we work with.</p>
