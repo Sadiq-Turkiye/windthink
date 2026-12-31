@@ -10,7 +10,7 @@ export default function ReferenceStaticPage({ project }) {
   </main>
   return <main className="container references section">
     <h1>Proven work, measurable impact</h1>
-    <p className="intro">Selected wind-energy, engineering and due-diligence assignments delivered across markets and project stages.</p>
+    <p className="intro">Selected wind energy, engineering and due diligence assignments delivered across markets and project stages.</p>
     <HeroActions primary={{ label: 'Explore projects', href: '#projects' }} />
     <div className="references-head"><h2 id="projects" tabIndex={-1}>Selected references</h2><p>Our experience spans over 5 GW of wind energy projects. Due to client confidentiality obligations, only selected references are presented below.</p></div>
     <div className="project-grid">{PROJECTS.map(item => <ProjectCard key={item.slug} project={item} />)}</div>

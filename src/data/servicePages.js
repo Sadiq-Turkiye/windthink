@@ -76,9 +76,9 @@ export const SERVICE_PAGES = [
     description: 'Site development, measurement and energy assessment for informed wind-project decisions.',
     hero: 'wind-measurement',
     scope: [
-      { title: 'Wind Measurement Campaigns', image: 'wind-measurement', points: ['Measurement mast planning and siting', 'Campaign installation coordination', 'Data monitoring and quality control'] },
-      { title: 'Wind Resource and Energy Yield Assessment', image: 'wind-layout', points: ['Wind resource mapping with WAsP and CFD', 'Energy yield, losses and uncertainty', 'Resource studies with MEGAJOULE'] },
-      { title: 'Power Curve Verification', image: 'power-curve', points: ['Power performance tests to IEC 61400-12', 'Site calibration and measurement set-up', 'Measured versus warranted power curve'] },
+      { title: 'Wind measurement campaigns', image: 'wind-measurement', points: ['Measurement mast planning and siting', 'Campaign installation coordination', 'Data monitoring and quality control'] },
+      { title: 'Wind resource and energy yield assessment', image: 'wind-layout', points: ['Wind resource mapping with WAsP and CFD', 'Energy yield, losses and uncertainty', 'Resource studies with MEGAJOULE'] },
+      { title: 'Power curve verification', image: 'power-curve', points: ['Power performance tests to IEC 61400-12', 'Site calibration and measurement set-up', 'Measured versus warranted power curve'] },
     ],
     steps: [
       { title: 'Measure', text: 'Plan the mast and collect quality-checked wind data.', icon: 'wind' },
@@ -260,7 +260,7 @@ export const SERVICE_PAGES = [
     headingLines: ['Wind Turbine', 'Reliability Assessment'],
     enquiryService: 'Wind Turbine Reliability Assessment',
     subtitle: 'Identify reliability risks. Minimise downtime. Improve availability.',
-    description: 'WindThink provides engineering assessments of wind turbine reliability through the analysis of operational data, failure history and performance indicators. We support wind farm owners and operators in identifying recurring operational issues, understanding reliability risks and improving asset performance.',
+    description: 'WINDTHINK provides engineering assessments of wind turbine reliability through the analysis of operational data, failure history and performance indicators. We support wind farm owners and operators in identifying recurring operational issues, understanding reliability risks and improving asset performance.',
     hero: 'turbine-scada',
     scopeTitle: 'Our scope of services.',
     scope: [
@@ -278,7 +278,7 @@ export const SERVICE_PAGES = [
       title: 'Improving operational reliability.',
       text: [
         'Understanding how and why wind turbines experience operational interruptions is essential to improving long-term asset performance.',
-        'WindThink translates operational data into engineering insights that support informed maintenance decisions, reduce exposure to unexpected failures and help maximise energy production.',
+        'WINDTHINK translates operational data into engineering insights that support informed maintenance decisions, reduce exposure to unexpected failures and help maximise energy production.',
       ],
       deliverables: ['Wind Turbine Reliability Assessment Report', 'Availability and Downtime Analysis', 'Reliability KPI Evaluation', 'Prioritised Improvement Recommendations'],
       image: 'fleet-benchmark',
@@ -291,7 +291,7 @@ export const SERVICE_PAGES = [
     headingLines: ['Asset Integrity &', 'Failure Analysis'],
     enquiryService: 'Asset Integrity & Failure Analysis',
     subtitle: 'Understand failures. Identify root causes. Protect critical components.',
-    description: 'WindThink provides engineering assessments to evaluate wind turbine component condition, investigate failure mechanisms and identify potential integrity risks. Our approach supports asset owners and operators in addressing recurring failures and making informed repair and replacement decisions.',
+    description: 'WINDTHINK provides engineering assessments to evaluate wind turbine component condition, investigate failure mechanisms and identify potential integrity risks. Our approach supports asset owners and operators in addressing recurring failures and making informed repair and replacement decisions.',
     hero: 'nacelle-cutaway',
     scopeTitle: 'Our scope of services.',
     scope: [
@@ -309,7 +309,7 @@ export const SERVICE_PAGES = [
       title: 'Protecting critical wind turbine components.',
       text: [
         'Major component failures can result in significant repair costs, prolonged downtime and substantial production losses.',
-        'WindThink supports asset integrity management through engineering investigations and risk-based assessments, helping clients understand component condition and determine appropriate intervention strategies.',
+        'WINDTHINK supports asset integrity management through engineering investigations and risk-based assessments, helping clients understand component condition and determine appropriate intervention strategies.',
       ],
       deliverables: ['Asset Integrity Assessment Report', 'Root Cause Analysis Report', 'Component Risk and Criticality Matrix', 'Corrective Action Recommendations'],
       image: 'vibration-analysis',
@@ -322,7 +322,7 @@ export const SERVICE_PAGES = [
     headingLines: ['Maintenance Optimisation', '& Lifetime Extension'],
     enquiryService: 'Maintenance Optimisation & Lifetime Extension',
     subtitle: 'Optimise maintenance. Manage lifecycle costs. Extend asset value.',
-    description: 'WindThink supports wind farm owners and operators in developing maintenance strategies that balance reliability, operational expenditure and long-term asset performance. Our engineering assessments help clients plan maintenance interventions, evaluate remaining asset life and support long-term investment decisions.',
+    description: 'WINDTHINK supports wind farm owners and operators in developing maintenance strategies that balance reliability, operational expenditure and long-term asset performance. Our engineering assessments help clients plan maintenance interventions, evaluate remaining asset life and support long-term investment decisions.',
     hero: 'turbine-maintenance',
     scopeTitle: 'Our scope of services.',
     scope: [
@@ -340,7 +340,7 @@ export const SERVICE_PAGES = [
       title: 'Maximising long-term asset value.',
       text: [
         'As wind turbines age, maintenance requirements, component degradation and operational risks become increasingly important to project profitability.',
-        'WindThink helps clients evaluate maintenance alternatives, anticipate future expenditure and determine appropriate strategies for continued operation, component replacement and potential lifetime extension.',
+        'WINDTHINK helps clients evaluate maintenance alternatives, anticipate future expenditure and determine appropriate strategies for continued operation, component replacement and potential lifetime extension.',
       ],
       deliverables: ['Maintenance Strategy Assessment Report', 'O&M Optimisation Recommendations', 'Remaining Useful Life Assessment', 'Lifetime Extension Feasibility Report', 'Long-Term Asset Management Plan'],
       image: 'lifetime-plan',

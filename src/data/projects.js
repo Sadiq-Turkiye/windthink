@@ -23,11 +23,11 @@ export const PROJECTS = [
     title: 'Wind Resource Assessment and Technical Due Diligence for 25 MW Ivan Sedlo WEPP',
     country: 'Bosnia and Herzegovina',
     capacity: '25 MW',
-    sections: [{ title: 'Brief Description', items: [
+    sections: [{ title: 'Brief description', items: [
       'Wind Resource Measurement Campaign Review',
-      'Wind farm Layout Review',
+      'Wind Farm Layout Review',
       'Energy Yield Calculation Review',
-      'Independent Energy yield calculation',
+      'Independent Energy Yield Calculation',
     ] }],
   },
   {
@@ -41,9 +41,9 @@ export const PROJECTS = [
     logo: '/assets/sab-logo-trim.png',
     logoAlt: 'SAB WindTeam logo',
     client: 'SAB-WIND TEAM',
-    title: 'Consultancy services for Review of turbine supply agreement for Rohrsheim Wind Farm',
+    title: 'Consultancy Services for Review of Turbine Supply Agreement for Rohrsheim Wind Farm',
     country: 'Germany',
-    sections: [{ title: 'Brief description/Deliverables', text: 'Review and commenting of Turbine supply agreement for a wind farm' }],
+    sections: [{ title: 'Brief description / Deliverables', text: 'Review and commenting of turbine supply agreement for a wind farm' }],
   },
   {
     slug: "gaziosmanpasa",
@@ -102,18 +102,18 @@ export const PROJECTS = [
     logo: '/assets/guris-logo-trim.jpg',
     logoAlt: 'GURIS construction and engineering logo',
     client: 'GÜRİŞ İNŞAAT VE MÜHENDİSLİK A.Ş.',
-    title: 'Owner’s Engineering Services in Project Development and Evaluation Services for 151,2 MW Volovets Wind Energy Power Project',
+    title: 'Owner’s Engineering Services in Project Development and Evaluation Services for 151.2 MW Volovets Wind Energy Power Project',
     country: 'Ukraine',
-    capacity: '151,2 MW',
+    capacity: '151.2 MW',
     sections: [{ title: 'Brief description', items: [
-      'Evaluation of the AEP results provided to the CLIENT by 4 different WTG models.',
+      'Evaluation of the AEP results provided to the client by 4 different WTG models.',
       'Proposal of the number of met masts and their height, number of sensors to install and assembly scheme on the masts',
       'Supervision of met mast instrumentation',
       'Operation of wind measurement campaigns',
       'Individual calculation of AEP results including uncertainty and losses for 5 WTG models and 1 hub-height.',
-      'Evaluation of technical documentation provided by WTG suppliers for each offered mode',
+      'Evaluation of technical documentation provided by WTG suppliers for each offered model',
       'Layout optimisation based on the proposed WTG model.',
-    ] }, { title: 'Design Review', items: [
+    ] }, { title: 'Design review', items: [
       'Review of preliminary (PS) electrical design',
       'Review of electrical implementation (WD) design',
       'Review of electrical as-built design',
@@ -130,7 +130,7 @@ export const PROJECTS = [
     logo: '/assets/sanko-standalone.svg',
     logoAlt: 'SANKO Enerji logo',
     client: 'SANKO ENERJİ',
-    title: 'Owner’s Engineering Services in Project Development and Evaluation Services for 73.6MW',
+    title: 'Owner’s Engineering Services in Project Development and Evaluation Services for 73.6 MW',
     summary: 'Güney-1 Wind Energy Power Project',
     country: 'Türkiye',
     capacity: '73.6 MW',
@@ -141,7 +141,7 @@ export const PROJECTS = [
       'Operation of wind measurement campaigns',
       'Weekly review meetings for project evolution and status follow-up, planned in advance, for one-year period.',
       'Evaluation of any new wind farm project in the scope of technical due diligence',
-      'Participation in meetings with third parties such as wind turbine manufacturers and or other related service providers',
+      'Participation in meetings with third parties such as wind turbine manufacturers and/or other related service providers',
     ] }],
   },
 ]

@@ -54,7 +54,7 @@ export default function Header() {
   return (
     <header className={scrolled ? 'site-header is-scrolled' : 'site-header'} id="top" ref={headerRef}>
       <div className="container header-inner">
-        <a href="/" className="logo" aria-label="WindThink home">
+        <a href="/" className="logo" aria-label="WINDTHINK home">
           <span aria-hidden="true"><Logo /></span>
         </a>
 

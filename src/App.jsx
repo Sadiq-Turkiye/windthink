@@ -46,7 +46,7 @@ function Hero({ page }) {
   </section>
 }
 function About() { return <>
-  <section className="container who" id="who"><div><h1 className="who-title">Who We Are</h1><p>WIND THINK is a multidisciplinary engineering and consultancy provider specialising in energy projects, and a trusted, one-stop partner across the entire project lifecycle.</p><p>We combine wind resource, electrical, civil, structural, geotechnical and financial expertise to deliver practical, reliable and economically viable solutions that minimise risk and optimise project performance.</p></div><WhoVisual /></section>
+  <section className="container who" id="who"><div><h1 className="who-title">Who We Are</h1><p>WINDTHINK is a multidisciplinary engineering and consultancy provider specialising in energy projects, and a trusted, one-stop partner across the entire project lifecycle.</p><p>We combine wind resource, electrical, civil, structural, geotechnical and financial expertise to deliver practical, reliable and economically viable solutions that minimise risk and optimise project performance.</p></div><WhoVisual /></section>
   <AboutTimeline />
   <Suspense fallback={<section className="project-footprint" id="project-footprint" aria-busy="true" style={{ minHeight: 640 }} />}><WorldMap /></Suspense>
   <PartnerGrid />
@@ -87,7 +87,7 @@ function NotFound() {
     <p className="eyebrow">404</p>
     <h1>Page not found</h1>
     <p className="intro">The page you are looking for does not exist or has been removed.</p>
-    <HeroActions primary={{ label: 'Back to home', href: '/' }} secondary={{ label: 'About us', href: '/about' }} />
+    <HeroActions primary={{ label: 'Back to home', href: '/' }} secondary={{ label: 'About Us', href: '/about' }} />
   </section>
 }
 function Modal({ data, close }) {

@@ -9,7 +9,7 @@ export default function Footer() {
       <div className="container">
         <div className="footer-grid">
           <div className="footer-brand">
-            <a href="/" className="logo" aria-label="WindThink home"><Logo light /></a>
+            <a href="/" className="logo" aria-label="WINDTHINK home"><Logo light /></a>
             <p>
               Engineering and consultancy
               <br />

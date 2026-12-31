@@ -90,7 +90,7 @@ export default function Home() {
     <section className="home-approach home-section" aria-labelledby="home-approach-heading" data-home-reveal="initial">
       <div className="container">
         <div className="home-section-heading">
-          <div><h2 id="home-approach-heading">Support From Concept To Completion.</h2></div>
+          <div><h2 id="home-approach-heading">Support from concept to completion.</h2></div>
         </div>
         <ol className="home-approach-steps">{OVERVIEW_STEPS.map((step, index) => <li key={step.title}>
           <div className="home-step-heading"><span className="home-step-number" aria-hidden="true">0{index + 1}</span><h3>{step.title}</h3></div>
@@ -102,7 +102,7 @@ export default function Home() {
     <section className="container home-team home-section" aria-labelledby="home-team-heading" data-home-reveal="initial">
       <div className="home-team-copy">
         <h2 id="home-team-heading">One team.<br />A complete perspective.</h2>
-        <p>We bring together wind resource, electrical, civil, structural, geotechnical and Financial expertise to turn complex project requirements into practical, coordinated solutions.</p>
+        <p>We bring together wind resource, electrical, civil, structural, geotechnical and financial expertise to turn complex project requirements into practical, coordinated solutions.</p>
         <p>From early assessment and design to technical review and delivery, we help developers, owners and lenders make informed decisions, with clear communication across every workstream.</p>
       </div>
       <WhoVisual />
