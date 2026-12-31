@@ -9,7 +9,12 @@ import AnimatedTurbine from './AnimatedTurbine.jsx'
 import { getProject, projectPath } from '../data/projects.js'
 import { getServicePage } from '../data/servicePages.js'
 
-const EMPTY = { name: '', email: '', company: '', country: '', service: '', message: '', consent: false }
+// Web3Forms receives the enquiry and emails it to the address its access key was created for.
+// The key is public by design; set VITE_WEB3FORMS_KEY in .env before building.
+const FORM_ENDPOINT = 'https://api.web3forms.com/submit'
+const FORM_ACCESS_KEY = import.meta.env.VITE_WEB3FORMS_KEY || ''
+
+const EMPTY ={ name: '', email: '', company: '', country: '', service: '', message: '', consent: false }
 
 function validate(values) {
   const errors = {}
@@ -31,17 +36,21 @@ export default function ContactSection() {
     message: referenceProject ? 'I would like to discuss a project similar to ' + referenceProject.name + '.' : '',
   }))
   const [errors, setErrors] = useState({})
-  const [sent, setSent] = useState(false)
+  // idle | sending | sent | failed
+  const [status, setStatus] = useState('idle')
+  const [sentTo, setSentTo] = useState('')
+  const [botcheck, setBotcheck] = useState(false)
 
   const update = (field) => (e) => {
     const value = e.target.type === 'checkbox' ? e.target.checked : e.target.value
     setValues((v) => ({ ...v, [field]: value }))
     setErrors((err) => (err[field] ? { ...err, [field]: undefined } : err))
-    setSent(false)
+    if (status !== 'sending') setStatus('idle')
   }
 
-  const onSubmit = (e) => {
+  const onSubmit = async (e) => {
     e.preventDefault()
+    if (status === 'sending') return
     const found = validate(values)
     setErrors(found)
     if (Object.keys(found).length > 0) {
@@ -51,9 +60,34 @@ export default function ContactSection() {
     }
     const subject = referenceProject ? 'Enquiry related to ' + referenceProject.name : values.company.trim() ? `Project enquiry: ${values.company.trim()}` : 'Project enquiry'
     const country = COUNTRIES.find(c => c.code === values.country)?.name || ''
-    const body = `Full name: ${values.name}\nEmail: ${values.email}\nCompany: ${values.company}\nCountry: ${country}\nServices: ${values.service}\n\nProject description:\n${values.message}`
-    window.location.href = `${CONTACT.emailHref}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
-    setSent(true)
+    setStatus('sending')
+    try {
+      const res = await fetch(FORM_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          access_key: FORM_ACCESS_KEY,
+          subject: `${subject} (website form)`,
+          from_name: 'WINDTHINK website',
+          botcheck,
+          'Full name': values.name.trim(),
+          email: values.email.trim(),
+          Company: values.company.trim(),
+          Country: country || 'Not given',
+          Services: values.service,
+          'Project description': values.message.trim() || 'Not given',
+          ...(referenceProject ? { 'Related reference': referenceProject.name } : {}),
+        }),
+      })
+      const result = await res.json().catch(() => ({}))
+      if (!res.ok || !result.success) throw new Error(result.message || `HTTP ${res.status}`)
+      setSentTo(values.email.trim())
+      setValues({ ...EMPTY })
+      setStatus('sent')
+    } catch (err) {
+      console.error('Enquiry could not be sent:', err)
+      setStatus('failed')
+    }
   }
 
   const fieldClass = (name) => (errors[name] ? 'field has-error' : 'field')
@@ -174,22 +208,33 @@ export default function ContactSection() {
               <label className={errors.consent ? 'check has-error' : 'check'}>
                 <input id="consent" name="consent" type="checkbox" checked={values.consent} onChange={update('consent')} />
                 <span className="box" aria-hidden="true" />
-                <span>I agree that WINDTHINK may use my details solely to respond to my enquiry. These details will be emailed to <a href={CONTACT.emailHref}><strong>{CONTACT.email}</strong></a> and will not be used for any other purpose. See our <a href="/privacy-policy">Privacy Policy</a>.</span>
+                <span>I agree that WINDTHINK may use my details solely to respond to my enquiry. These details will be sent to <a href={CONTACT.emailHref}><strong>{CONTACT.email}</strong></a> through our form provider and will not be used for any other purpose. See our <a href="/privacy-policy">Privacy Policy</a>.</span>
               </label>
               {errors.consent && <small className="err err-block">{errors.consent}</small>}
 
+              {/* Spam trap: hidden from people, filled in by bots; Web3Forms rejects the message when it is ticked. */}
+              <input type="checkbox" name="botcheck" className="form-botcheck" tabIndex={-1} autoComplete="off" aria-hidden="true"
+                checked={botcheck} onChange={(e) => setBotcheck(e.target.checked)} />
+
               <div className="form-foot">
-                <button type="submit" className="btn btn-solid btn-send">
-                  SEND MESSAGE
+                <button type="submit" className="btn btn-solid btn-send" disabled={status === 'sending'} aria-busy={status === 'sending'}>
+                  {status === 'sending' ? 'SENDING…' : 'SEND MESSAGE'}
                   <ArrowRight />
                 </button>
               </div>
 
-              {sent && (
-                <p className="form-success" role="status">
-                  We&rsquo;ve opened a pre-filled draft in your email app &mdash; send it from there and we&rsquo;ll come back to you. Nothing is sent from this page, and your answers stay here if you need them.
-                </p>
-              )}
+              <div role="status" aria-live="polite">
+                {status === 'sent' && (
+                  <p className="form-success">
+                    Thank you, your message has been sent. We&rsquo;ll reply to {sentTo} as soon as we can.
+                  </p>
+                )}
+                {status === 'failed' && (
+                  <p className="form-failure">
+                    Sorry, your message could not be sent. Please try again, or email us at <a href={CONTACT.emailHref}>{CONTACT.email}</a>.
+                  </p>
+                )}
+              </div>
             </form>
           </div>
         </div>

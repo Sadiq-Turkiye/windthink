@@ -19,7 +19,7 @@ export const LEGAL_PAGES = [
       { id: 'what-we-collect', title: 'What we collect', body: [
         'We keep the personal data we collect to a minimum.',
         { list: [
-          '**Enquiries.** The contact form on this website does not send your details to us or store them on a server. When you submit it, it prepares an email in your own email application, addressed to us. We only receive the information if you send that email. It contains your name, email address, company, country, the services you are interested in, your project description and anything else you choose to include.',
+          '**Enquiries.** When you submit the contact form, your name, email address, company, country, the services you are interested in and your project description are sent to Web3Forms, our form provider, which forwards them to us by email. Web3Forms also receives technical information such as your IP address. See the [Web3Forms Privacy Policy](https://web3forms.com/privacy) for details.',
           '**Direct contact.** If you email or call us, we receive your contact details and the content of your message.',
           '**Technical data.** This website runs on a server operated by our web hosting provider and is delivered through Cloudflare, a content delivery and security service. As with any website, both receive technical information such as your IP address, browser type and the pages requested, so that they can deliver the site and keep it secure.',
           '**Website statistics.** We use Cloudflare Web Analytics to understand how the website is used and how well it performs. A small script on each page sends Cloudflare technical information about your visit, such as the page viewed, the page that referred you, your browser and device type, and page loading times. It does not set cookies or store information in your browser. We do not use advertising tools or track you across other websites. See the [Cloudflare Privacy Policy](https://www.cloudflare.com/privacypolicy/) for details.',
@@ -48,7 +48,7 @@ export const LEGAL_PAGES = [
       { id: 'sharing', title: 'Sharing your data', body: [
         'We share personal data only where necessary:',
         { list: [
-          'with service providers that support our operations, such as web hosting, website delivery and statistics (Cloudflare), email and IT providers, under appropriate confidentiality obligations;',
+          'with service providers that support our operations, such as web hosting, website delivery and statistics (Cloudflare), contact form delivery (Web3Forms), email and IT providers, under appropriate confidentiality obligations;',
           'with partners or subcontractors working on your project, and only with your agreement;',
           'with authorities, courts or professional advisers when the law requires it.',
         ] },

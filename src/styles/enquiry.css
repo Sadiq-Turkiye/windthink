@@ -22,6 +22,10 @@
 
 .enquiry-form .form-foot{display:flex;align-items:center;justify-content:flex-start;gap:18px;flex-wrap:wrap}
 .enquiry-form .form-success{font-size:13.5px;line-height:1.6}
+.form-failure{font-size:13.5px;line-height:1.6;padding:14px;background:#f8eff0;color:#7e2734;margin-top:20px;border-left:2px solid #a23242}
+.form-failure a{text-decoration:underline;color:inherit}
+.btn-send:disabled{cursor:progress;opacity:.75}
+.form-botcheck{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none}
 /* Icons stay brand marks until a profile URL exists, so they must not read as links. */
 .socials .is-inert{display:inline-flex;cursor:default;color:inherit}
 .socials a{transition:transform .18s ease}
