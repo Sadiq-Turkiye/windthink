@@ -2,8 +2,9 @@ import { useEffect, useState } from 'react'
 import { Navigation } from 'lucide-react'
 import { CONTACT } from '../data/site.js'
 
-/* Google Maps "Share -> Embed a map" iframe for the office address: keyless, drops a pin on the place. */
-const EMBED = 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3002.594904941553!2d28.741667!3d41.187002!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14caabc0380a72ff%3A0xfa9302fc01ecdd24!2zxLBzbGFtYmV5LCBZxLFsZMSxcsSxbSBCZXlhesSxdCBDZC4gMTktMSBEOjMsIDM0Mjc1IEFybmF2dXRrw7Z5L8Swc3RhbmJ1bCwgVMO8cmtpeWU!5e0!3m2!1sen!2str!4v1789242254847!5m2!1sen!2str'
+/* Keyless Google Maps embed that searches the written office address, so the pin and its label match the
+   address on the page. (The old embed pointed at a nearby Google place labelled "İslambey, Yıldırım Beyazıt Cd. 19-1".) */
+const EMBED = 'https://maps.google.com/maps?q=' + encodeURIComponent(CONTACT.mapQuery) + '&hl=en&z=17&output=embed'
 
 export default function MapSection() {
   const [loaded, setLoaded] = useState(false)

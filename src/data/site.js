@@ -20,6 +20,9 @@ export const SOCIALS = [
   { label: 'Instagram', href: 'https://www.instagram.com/wind_think/' }
 ]
 
+// The office address as Google Maps finds it; the map on the Contact page and the directions links both use it.
+const MAP_QUERY = 'Karaduman Sk. No:1, Anadolu, 34275 Arnavutköy/İstanbul, Türkiye'
+
 export const CONTACT = {
   office: 'Istanbul Headquarters',
   address: ['Anadolu Mah. Yıldırım Beyazıt Cad.', 'Karaduman Sk. No:1 D:3, Arnavutköy', 'Istanbul, Türkiye'],
@@ -29,6 +32,6 @@ export const CONTACT = {
   whatsappHref: '',
   email: 'info@wind-think.com',
   emailHref: 'mailto:info@wind-think.com',
-  // Route to the same point as the map pin on the Contact page.
-  directions: 'https://www.google.com/maps/dir/?api=1&destination=41.187002%2C28.741667&travelmode=driving'
+  mapQuery: MAP_QUERY,
+  directions: 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(MAP_QUERY) + '&travelmode=driving'
 }
