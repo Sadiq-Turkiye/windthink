@@ -1,6 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="167 167 920 920">
-  <!-- WT logo mark: grey W, navy T whose bar is cut along the W's last stroke, on white so the navy reads on dark tab bars. -->
-  <rect x="167" y="167" width="920" height="920" rx="120" fill="#fff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="187 187 880 880">
+  <!-- WT logo mark: grey W, navy T whose bar is cut along the W's last stroke, no background. -->
   <path fill="#9e9e9e" d="M202 431H271L369 677 476 431H496L598 682 675 489H744L616 822H580L485 563 388 822H353Z"/>
   <path fill="#091667" d="M697 431H1051V490H902V822H829V490H675Z"/>
 </svg>
